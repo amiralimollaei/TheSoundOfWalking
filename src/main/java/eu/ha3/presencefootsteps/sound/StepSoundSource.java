@@ -5,6 +5,7 @@ import java.util.Optional;
 import eu.ha3.presencefootsteps.PresenceFootsteps;
 import eu.ha3.presencefootsteps.sound.generator.Locomotion;
 import eu.ha3.presencefootsteps.sound.generator.StepSoundGenerator;
+import eu.ha3.presencefootsteps.util.PlayerUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -40,8 +41,7 @@ public interface StepSoundSource {
             SoundEngine engine = PresenceFootsteps.getInstance().getEngine();
 
             Minecraft client = Minecraft.getInstance();
-            boolean isSinglePlayer = client.getSingleplayerServer() != null && client.getSingleplayerServer().isPublished();
-            if (!isSinglePlayer && client.hasSingleplayerServer()) {
+            if (!PlayerUtil.isUnpublishedSingleplayer(client) && client.hasSingleplayerServer()) {
                 return true;// Allow footsteps when in lan and multiplayer
             }
             if (!engine.getConfig().isExclusiveMode() && !(entity instanceof Player)) {

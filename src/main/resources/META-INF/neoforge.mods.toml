@@ -1,0 +1,37 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+issueTrackerURL = "${repositoryUrl}/issues"
+
+[[mods]]
+modId = "${modId}"
+version = "${version}"
+displayName = "${name}"
+description = "${description}"
+displayURL = "${modrinthUrl}"
+logoFile = "${icon}"
+authors = "Hurricaaane (Ha3), Sollace, AmirAli Mollaei"
+
+[features.${modId}]
+javaVersion = "[${javaVersion},)"
+
+[[mixins]]
+config = "presencefootsteps.mixin.json"
+
+[[dependencies.${modId}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraftVersion}]"
+side = "CLIENT"
+
+[[dependencies.${modId}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoForgeVersion},)"
+side = "CLIENT"
+
+[[dependencies.${modId}]]
+modId = "yet_another_config_lib_v3"
+type = "required"
+versionRange = "[${yaclVersion},)"
+side = "CLIENT"

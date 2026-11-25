@@ -29,7 +29,9 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+//? if >=26.2 {
 import net.minecraft.world.entity.EntityTypes;
+//?}
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -66,7 +68,11 @@ public record Isolator (
     }
 
     public Lookup<BlockState> blocks(EntityType<?> sourceType) {
+        //? if >=26.2 {
         if (sourceType == EntityTypes.PLAYER) {
+        //?} else {
+        /*if (sourceType == EntityType.PLAYER) {*/
+        //?}
             return globalBlocks();
         }
         return blocks.getOrDefault(sourceType, globalBlocks());

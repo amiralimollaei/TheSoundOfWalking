@@ -8,6 +8,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
 public interface PlayerUtil {
+    static boolean isUnpublishedSingleplayer(Minecraft client) {
+        var server = client.getSingleplayerServer();
+        return server != null && !server.isPublished();
+    }
+
     static boolean isClientPlayer(Entity entity) {
         Player client = Minecraft.getInstance().player;
 

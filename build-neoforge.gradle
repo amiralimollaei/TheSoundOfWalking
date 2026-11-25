@@ -1,0 +1,24 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.148'
+    id 'com.modrinth.minotaur' version '2.10.0'
+}
+
+apply from: rootProject.file('gradle/variant.gradle')
+
+neoForge {
+    version = property('neoforge_version')
+    runs {
+        client { client() }
+    }
+    mods {
+        presencefootsteps { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    implementation "dev.isxander:yet-another-config-lib:${property('yacl_version')}"
+}
+
+repositories {
+    mavenCentral()
+}

@@ -8,19 +8,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Commit
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           submodules: recursive
-      - name: Fetch Tags
-        run: git fetch --unshallow --tags -f
+      - name: Verify release tag
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          version=$(awk -F= '$1 ~ /^[[:space:]]*mod_version$/ { print $2 }' gradle.properties)
+          if [ "$RELEASE_TAG" != "$version" ]; then
+            echo "Release tag '$RELEASE_TAG' must match mod_version '$version'." >&2
+            exit 1
+          fi
       - name: Set up JDK
-        uses: actions/setup-java@v1
+        uses: actions/setup-java@v4
         with:
-          java-version: 21
+          distribution: temurin
+          java-version: 25
       - name: Publish Modrinth Jar
         env:
           MODRINTH_KEY: ${{ secrets.MODRINTH_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        uses: eskatos/gradle-command-action@v1
-        with:
-          arguments: modrinth
+        # TODO: we support only select versions for now, the others are scaffolds, they don't compile
+        run: ./gradlew :26.1-fabric:modrinth :26.2-fabric:modrinth

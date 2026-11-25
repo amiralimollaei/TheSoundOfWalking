@@ -1,0 +1,130 @@
+import groovy.json.JsonOutput
+
+apply plugin: 'maven-publish'
+
+def minecraftVersion = sc.current.version
+def neoForge = project.name.endsWith('-neoforge')
+def loader = neoForge ? 'neoforge' : 'fabric'
+def javaVersion = (findProperty('java_version') ?: '25').toInteger()
+def modId = property('mod_id').toString()
+if (!(modId ==~ /[a-z][a-z0-9_]*/)) {
+    throw new GradleException("mod_id must match [a-z][a-z0-9_]*: ${modId}")
+}
+def modDisplayName = providers.gradleProperty('displayname').get()
+def repositoryUrl = property('repository_url')
+def modrinthId = property('modrinth_project_id')
+
+version = rootProject.version
+group = rootProject.group
+def releaseVersion = version.toString()
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
+    withSourcesJar()
+}
+
+def artifactSuffix = "mc${minecraftVersion}" + (neoForge ? '-neoforge' : '')
+base {
+    archivesName = "${property('archive_name')}-${artifactSuffix}"
+}
+
+repositories {
+    maven {
+        name = 'YACL'
+        url = 'https://maven.isxander.dev/releases'
+    }
+}
+
+def metadata = [
+    modId: modId,
+    version: releaseVersion,
+    minecraftVersion: minecraftVersion,
+    javaVersion: javaVersion,
+    name: modDisplayName,
+    description: project.description,
+    repositoryUrl: repositoryUrl,
+    modrinthUrl: "https://modrinth.com/project/${modrinthId}",
+    icon: property('mod_icon')
+]
+if (neoForge) {
+    metadata += [
+        neoForgeVersion: property('neoforge_version'),
+        yaclVersion: property('yacl_version')
+    ]
+} else {
+    metadata += [
+        loaderVersion: ">=${property('loader_version')}",
+        fabricVersion: ">=${property('fabric_version')}",
+        yaclVersion: ">=${property('yacl_version')}",
+        modmenuVersion: ">=${property('modmenu_version')}"
+    ]
+}
+metadata = metadata.collectEntries { key, value ->
+    [key, JsonOutput.toJson(value.toString())[1..-2]]
+}
+def escapedName = metadata.name
+
+def runtimeMetadata = [ID: modId, NAME: modDisplayName, VERSION: releaseVersion]
+def generatedMetadataDir = layout.buildDirectory.dir('generated/sources/modMetadata/java/main')
+def generateModMetadata = tasks.register('generateModMetadata') {
+    inputs.properties(runtimeMetadata)
+    def outputFile = generatedMetadataDir.map { it.file('eu/ha3/presencefootsteps/ModMetadata.java') }
+    outputs.file(outputFile)
+    doLast {
+        def file = outputFile.get().asFile
+        file.parentFile.mkdirs()
+        def constants = runtimeMetadata.collect { key, value ->
+            "    static final String ${key} = ${JsonOutput.toJson(value)};"
+        }.join('\n')
+        file.setText("""package eu.ha3.presencefootsteps;
+
+final class ModMetadata {
+${constants}
+
+    private ModMetadata() {}
+}
+""", 'UTF-8')
+    }
+}
+sourceSets.main.java.srcDir(generatedMetadataDir)
+tasks.named('compileJava') { dependsOn(generateModMetadata) }
+tasks.named('sourcesJar') { dependsOn(generateModMetadata) }
+
+processResources {
+    inputs.properties(metadata)
+    filteringCharset = 'UTF-8'
+    exclude(neoForge ? 'fabric.mod.json' : 'META-INF/neoforge.mods.toml')
+    filesMatching(neoForge ? 'META-INF/neoforge.mods.toml' : 'fabric.mod.json') {
+        expand(metadata) { escapeBackslash = true }
+    }
+    filesMatching('assets/presencefootsteps/lang/*.json') {
+        filter { String line -> line.replace('@MOD_NAME@', escapedName) }
+    }
+    from rootProject.file('LICENSE')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('modrinth') {
+    onlyIf { !(releaseVersion ==~ /\d+\.\d+\.\d+-beta(?:[.+].*)?/) }
+}
+
+modrinth {
+    token = System.env.MODRINTH_KEY
+    projectId = modrinthId
+    versionNumber = releaseVersion + (releaseVersion.contains('+') ? '.' : '+') + artifactSuffix.replace('-', '.')
+    versionName = "${modDisplayName} ${releaseVersion} for Minecraft ${minecraftVersion}" + (neoForge ? ' (NeoForge)' : '')
+    changelog = "[Changelog](${repositoryUrl}/releases/tag/${releaseVersion})"
+    loaders = [loader]
+    gameVersions = [minecraftVersion]
+    uploadFile = tasks.named(plugins.hasPlugin('net.fabricmc.fabric-loom-remap') ? 'remapJar' : 'jar').get()
+    dependencies {
+        required.project '1eAoo2KR' // YACL
+        if (!neoForge) {
+            required.project 'P7dR8mSH' // Fabric API
+            optional.project 'mOgUt4GM' // Mod Menu
+        }
+    }
+}

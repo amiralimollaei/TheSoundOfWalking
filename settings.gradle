@@ -6,10 +6,30 @@ pluginManagement {
             url = 'https://maven.fabricmc.net/'
         }
         maven {
-            name = 'Jitpack'
-            url = 'https://jitpack.io'
+            name = 'NeoForge'
+            url = 'https://maven.neoforged.net/releases'
+            content { includeGroupByRegex('net\\.neoforged(\\..*)?') }
         }
         gradlePluginPortal()
     }
 }
-rootProject.name = 'PresenceFootstepsLite'
+plugins {
+    id 'dev.kikugie.stonecutter' version '0.9.8'
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+def rootProperties = new Properties()
+file('gradle.properties').withInputStream { rootProperties.load(it) }
+rootProject.name = rootProperties.getProperty('archive_name')
+
+stonecutter {
+    kotlinController = false
+    centralScript = 'build.gradle'
+    create(getRootProject()) {
+        def games = ['1.21.1', '26.1', '26.2', '26.3']
+        versions(games.collectEntries { [("${it}-fabric".toString()): it] })
+        vcsVersion = '26.2-fabric'
+        versions(games.collectEntries { [("${it}-neoforge".toString()): it] })
+                .buildscript('build-neoforge.gradle')
+    }
+}

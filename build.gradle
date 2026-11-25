@@ -1,107 +1,37 @@
-buildscript {
-    dependencies {
-        classpath 'com.github.dexman545:Outlet:1.6.1'
-    }
-}
 plugins {
-    id "net.fabricmc.fabric-loom" version "1.15-SNAPSHOT"
-    id 'maven-publish'
-    id 'com.modrinth.minotaur' version '2.+'
-    id 'org.ajoberstar.reckon' version '0.13.1'
-}
-apply plugin: 'io.github.dexman545.outlet'
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
-    }
-    withSourcesJar()
+    id 'net.fabricmc.fabric-loom' version '1.15.5' apply false
+    id 'net.fabricmc.fabric-loom-remap' version '1.15.5' apply false
+    id 'com.modrinth.minotaur' version '2.10.0'
 }
 
-group = project.group
+def minecraftVersion = sc.current.version
+def remapped = minecraftVersion == '1.21.1'
+apply plugin: (remapped ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom')
 
-base {
-    archivesName = project.name
-}
-
-reckon {
-    scopeFromProp()
-    stageFromProp('beta', 'rc', 'final')
-}
-
-outlet {
-    allowSnapshotsForProject = true
-    mcVersionRange = project.minecraft_version_range
-}
-
-System.out.println "Outlet MC Versions: ${outlet.mcVersions()}"
+apply from: rootProject.file('gradle/variant.gradle')
 
 repositories {
-    flatDir { dirs 'lib' }
+    // Prevent Loom's exclusive Central rule from hiding Mojang's FreeType build.
+    mavenCentral {
+        name = 'MavenCentralLWJGL'
+        content { includeGroup('org.lwjgl') }
+    }
+    flatDir { dirs rootProject.file('lib') }
     mavenLocal()
     maven { name 'modmenu'; url 'https://maven.terraformersmc.com/releases' }
-    maven {name 'Xander Maven'; url 'https://maven.isxander.dev/releases' }
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    api "net.fabricmc:fabric-loader:${project.loader_version}"
-
-    api fabricApi.module("fabric-api-base", project.fabric_version)
-    api fabricApi.module("fabric-lifecycle-events-v1", project.fabric_version)
-    api fabricApi.module("fabric-key-mapping-api-v1", project.fabric_version)
-    api fabricApi.module("fabric-screen-api-v1", project.fabric_version)
-    api fabricApi.module("fabric-resource-loader-v0", project.fabric_version)
-    api fabricApi.module("fabric-block-api-v1", project.fabric_version)
-    api fabricApi.module("fabric-transitive-access-wideners-v1", project.fabric_version)
-
-    implementation "dev.isxander:yet-another-config-lib:${project.yacl_version}"
-    implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
-}
-
-processResources {
-    inputs.property "version", project.version.toString()
-
-    filesMatching("fabric.mod.json") {
-        expand "version": project.version.toString(),
-                "minecraftVersion": project.minecraft_version_range,
-                "loaderVersion": ">=${project.loader_version}",
-                "fabricVersion": ">=${project.fabric_version}",
-                "yaclVersion": ">=${project.yacl_version}",
-                "modmenuVersion": ">=${project.modmenu_version}",
-                "name": "${project.displayname}",
-                "description": "${project.description}"
-    }
-
-    from 'LICENSE'
-}
-
-tasks.withType(JavaCompile) {
-    options.encoding = "UTF-8"
-}
-
-tasks.modrinth {
-    onlyIf {
-      def stage = version.version.stage.value
-      stage == null || stage.name != 'beta'
-    }
-}
-
-modrinth {
-    token = System.env.MODRINTH_KEY
-    projectId = project.modrinth_project_id
-    //featured = true
-    versionNumber = version.toString()
-    versionName = project.name + '-' + version
-    changelog = "[Changelog](https://github.com/amiralimollaei/Presence-Footsteps-Lite/releases/tag/${version.toString()})"
-    loaders = ['fabric', 'quilt']
-    uploadFile = jar
-    outlet.mcVersions().each{ver ->
-      gameVersions.add ver
-    }
-    dependencies {
-      required.project 'P7dR8mSH' // Fabric API
-      required.project '1eAoo2KR' // Yet Another Config Lib
-      optional.project 'mOgUt4GM' // ModMenu
+    minecraft "com.mojang:minecraft:${minecraftVersion}"
+    api "net.fabricmc:fabric-loader:${property('loader_version')}"
+    if (remapped) {
+        mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${property('fabric_version')}"
+        modImplementation "dev.isxander:yet-another-config-lib:${property('yacl_version')}"
+        modImplementation "com.terraformersmc:modmenu:${property('modmenu_version')}"
+    } else {
+        implementation "net.fabricmc.fabric-api:fabric-api:${property('fabric_version')}"
+        implementation "dev.isxander:yet-another-config-lib:${property('yacl_version')}"
+        implementation "com.terraformersmc:modmenu:${property('modmenu_version')}"
     }
 }

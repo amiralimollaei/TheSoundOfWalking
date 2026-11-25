@@ -1,16 +1,6 @@
 # Presence-Footsteps Lite
-[![Build Status](https://github.com/amiralimollaei/Presence-Footsteps-Lite/actions/workflows/gradle-build.yml/badge.svg)](https://github.com/MineLittlePony/Kirin/actions/workflows/gradle-build.yml)
-[![Version](https://img.shields.io/github/v/release/amiralimollaei/Presence-Footsteps-Lite)](https://github.com/Sollace/Presence-Footsteps/releases/latest)
-![License](https://img.shields.io/github/license/amiralimollaei/Presence-Footsteps-Lite)
-![](https://img.shields.io/badge/api-fabric-orange.svg)
 
-_..An Overly complicated Sound Mod... Made slightly less complicated!_
-
-A fork of Sollace's fork of Presence-Footsteps that removes overly complicated dependencies, therefore is easier to maintain and significantly faster to update to newer minecraft versions.
-
----
-
-This is the continuation of Huricaaan (Ha3)'s original mod, maintained and updated to the latest version of Minecraft. All previous features have been restored and some new ones added, with new development promised for the future on the opensource github profile!
+Based on the original work by Hurricaaane (Ha3) and later work by Sollace.
 
 ---
 

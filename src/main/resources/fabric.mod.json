@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "presencefootsteps",
+  "id": "${modId}",
   "version": "${version}",
   "name": "${name}",
   "description": "${description}",
@@ -8,11 +8,11 @@
     "Hurricaaane (Ha3)", "Sollace", "AmirAli Mollaei"
   ],
   "contact": {
-    "sources": "https://github.com/amiralimollaei/Presence-Footsteps-Lite",
-    "issues": "https://github.com/amiralimollaei/Presence-Footsteps-Lite/issues"
+    "sources": "${repositoryUrl}",
+    "issues": "${repositoryUrl}/issues"
   },
   "license": "MIT",
-  "icon": "logo.png",
+  "icon": "${icon}",
   "environment": "client",
   "entrypoints": {
     "client": [
@@ -28,7 +28,7 @@
   "depends": {
     "minecraft": "${minecraftVersion}",
     "fabricloader": "${loaderVersion}",
-    "java": ">=21",
+    "java": ">=${javaVersion}",
     "fabric-api": "${fabricVersion}",
     "yet_another_config_lib_v3": "${yaclVersion}"
   },
@@ -39,8 +39,8 @@
     "modmenu": {
       "links": {
         "modmenu.discord": "https://discord.gg/BFmZU9kUbR",
-        "modmenu.github_releases": "https://github.com/amiralimollaei/Presence-Footsteps-Lite/releases",
-        "modmenu.modrinth": "https://modrinth.com/mod/presence-footsteps-lite"
+        "modmenu.github_releases": "${repositoryUrl}/releases",
+        "modmenu.modrinth": "${modrinthUrl}"
       },
       "update_checker": true
     }

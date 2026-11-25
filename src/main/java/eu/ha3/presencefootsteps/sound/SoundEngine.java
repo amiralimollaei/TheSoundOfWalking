@@ -122,10 +122,9 @@ public class SoundEngine implements PreparableReloadListener {
     }
 
     public boolean isActive(Minecraft client) {
-        boolean isSinglePlayer = client.getSingleplayerServer() != null && client.getSingleplayerServer().isPublished();
         return hasData()
                 && config.getEnabled()
-                && (isSinglePlayer || config.getEnabledMP());
+                && (PlayerUtil.isUnpublishedSingleplayer(client) || config.getEnabledMP());
     }
 
     private Stream<? extends Entity> getTargets(final Entity cameraEntity) {

@@ -65,7 +65,7 @@ public class MotionTracker {
             motionY = ply.getDeltaMovement().y;
             motionZ = ply.getDeltaMovement().z;
 
-            if (Minecraft.getInstance().getSingleplayerServer() != null && Minecraft.getInstance().getSingleplayerServer().isPublished()) {
+            if (PlayerUtil.isUnpublishedSingleplayer(Minecraft.getInstance())) {
                 distanceTraveled = ply.moveDist;
                 fallDistance = ply.fallDistance;
             } else {

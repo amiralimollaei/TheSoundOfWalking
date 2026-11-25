@@ -18,8 +18,6 @@ import org.lwjgl.glfw.GLFW;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
-import eu.ha3.mc.quick.update.UpdateChecker;
-import eu.ha3.mc.quick.update.UpdaterConfig;
 import eu.ha3.presencefootsteps.sound.SoundEngine;
 import eu.ha3.presencefootsteps.util.Edge;
 import net.fabricmc.api.ClientModInitializer;
@@ -32,14 +30,12 @@ import net.minecraft.server.packs.PackType;
 public class PresenceFootsteps implements ClientModInitializer {
     public static final Logger logger = LogManager.getLogger("PFSolver");
 
-    private static final String MODID = "presencefootsteps";
     private static final KeyMapping.Category KEY_BINDING_CATEGORY = KeyMapping.Category.register(id("category"));
-    private static final String UPDATER_ENDPOINT = "https://raw.githubusercontent.com/Sollace/Presence-Footsteps/master/version/latest.json";
 
-    public static final Component MOD_NAME = Component.translatable("mod.presencefootsteps.name");
+    public static final Component MOD_NAME = Component.literal(ModMetadata.NAME);
 
     public static Identifier id(String name) {
-        return Identifier.fromNamespaceAndPath(MODID, name);
+        return Identifier.fromNamespaceAndPath(ModMetadata.ID, name);
     }
 
     private static PresenceFootsteps instance;
@@ -52,14 +48,6 @@ public class PresenceFootsteps implements ClientModInitializer {
     private final PFConfig config = new PFConfig(pfFolder.resolve("userconfig.json"));
     private final SoundEngine engine = new SoundEngine(config);
     private final PFDebugHud debugHud = new PFDebugHud(engine);
-
-    private final UpdaterConfig updaterConfig = new UpdaterConfig(pfFolder.resolve("updater.json"));
-    private final UpdateChecker updater = new UpdateChecker(updaterConfig, MODID, UPDATER_ENDPOINT, (newVersion, _) -> {
-        showSystemToast(
-                Component.translatable("pf.update.title"),
-                Component.translatable("pf.update.text", newVersion.version().getFriendlyString(), newVersion.minecraft().getFriendlyString())
-        );
-    });
 
     private final KeyMapping optionsKeyBinding = new KeyMapping("key.presencefootsteps.settings", InputConstants.Type.KEYSYM, InputConstants.KEY_F10, KEY_BINDING_CATEGORY);
     private final KeyMapping toggleKeyBinding = new KeyMapping("key.presencefootsteps.toggle", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, KEY_BINDING_CATEGORY);
@@ -94,13 +82,8 @@ public class PresenceFootsteps implements ClientModInitializer {
         return optionsKeyBinding;
     }
 
-    public UpdateChecker getUpdateChecker() {
-        return updater;
-    }
-
     @Override
     public void onInitializeClient() {
-        updaterConfig.load();
         config.load();
 
         KeyMappingHelper.registerKeyMapping(optionsKeyBinding);
@@ -112,18 +95,22 @@ public class PresenceFootsteps implements ClientModInitializer {
 
     private void onTick(Minecraft client) {
         Optional.ofNullable(client.player).filter(e -> !e.isRemoved()).ifPresent(cameraEntity -> {
+            //? if >=26.2 {
             if (client.gui.screen() == null) {
+            //?} else {
+            /*if (client.screen == null) {*/
+            //?}
                 if (optionsKeyBinding.isDown()) {
+                    //? if >=26.2 {
                     client.gui.setScreen(new PFOptionsScreen().build(client.gui.screen()));
+                    //?} else {
+                    /*client.setScreen(new PFOptionsScreen().build(client.screen));*/
+                    //?}
                 }
                 toggler.accept(toggleKeyBinding.isDown());
             }
 
             engine.onFrame(client, cameraEntity);
-
-            if (!FabricLoader.getInstance().isModLoaded("modmenu")) {
-                updater.attempt();
-            }
         });
     }
 
@@ -137,7 +124,11 @@ public class PresenceFootsteps implements ClientModInitializer {
 
     public void showSystemToast(Component title, Component body) {
         Minecraft client = Minecraft.getInstance();
+        //? if >=26.2 {
         client.gui.toastManager().addToast(new SystemToast(SystemToast.SystemToastId.PACK_LOAD_FAILURE, title, body));
+        //?} else {
+        /*client.getToastManager().addToast(SystemToast.multiline(client, SystemToast.SystemToastId.PACK_LOAD_FAILURE, title, body));*/
+        //?}
     }
 
     public void saveAndReloadConfig() {

@@ -6,14 +6,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Commit
-        uses: actions/checkout@v2
-      - name: Fetch Tags
-        run: git fetch --unshallow --tags -f
+        uses: actions/checkout@v4
       - name: Set up JDK
-        uses: actions/setup-java@v1
+        uses: actions/setup-java@v4
         with:
-          java-version: 21
+          distribution: temurin
+          java-version: 25
       - name: Build Gradle
-        uses: eskatos/gradle-command-action@v1
-        with:
-          arguments: check
+        # TODO: we support only select versions for now, the others are scaffolds, they don't compile
+        run: ./gradlew :26.1-fabric:assemble :26.2-fabric:assemble

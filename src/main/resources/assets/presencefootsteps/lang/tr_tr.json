@@ -1,6 +1,6 @@
 {
-	"key.presencefootsteps.settings": "Presence Footsteps Ayarları",
-	"menu.pf.title": "Presence Footsteps (Kendini Gösteren Ayak Adımları) Seçenekleri",
+	"key.presencefootsteps.settings": "@MOD_NAME@ Ayarları",
+	"menu.pf.title": "@MOD_NAME@ Seçenekleri",
 	"menu.pf.multiplayer": "Mod",
 	"menu.pf.multiplayer.true": "Çok Oyunculu",
 	"menu.pf.multiplayer.false": "Tek Oyunculu",
@@ -19,8 +19,6 @@
 	"menu.pf.report.concise": "Özetli rapor",
 	"pf.report.save": "Dosya %s olarak kaydedildi",
 	"pf.report.error": "Rapor oluşturulamadı: %s",
-	"pf.update.title": "Bir Güncelleme Var",
-	"pf.update.text": "Presence Footsteps %s%d (mc%s için)",
 	
 	"subtitles.pf.footsteps": "Ayak adımları",
 	"subtitles.pf.wood_squeak": "Tahta gıcırdıyor",

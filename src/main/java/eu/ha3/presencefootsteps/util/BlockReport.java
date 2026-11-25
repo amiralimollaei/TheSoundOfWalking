@@ -28,7 +28,11 @@ public interface BlockReport {
 
     static CompletableFuture<?> execute(UnsafeConsumer<Path> action, String baseName, String ext) {
         Minecraft client = Minecraft.getInstance();
+        //? if >=26.2 {
         ChatComponent hud = client.gui.hud.getChat();
+        //?} else {
+        /*ChatComponent hud = client.gui.getChat();*/
+        //?}
         return CompletableFuture.supplyAsync(() -> {
             try {
                 Path loc = getUniqueFileName(FabricLoader.getInstance().getConfigDir().resolve("presencefootsteps"), baseName, ext);
