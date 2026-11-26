@@ -19,6 +19,7 @@ import eu.ha3.presencefootsteps.PresenceFootsteps;
  */
 public abstract class JsonFile {
     private transient final Gson gson = new GsonBuilder()
+            //~ if >1.21.1 'ignored' -> '_'
             .registerTypeAdapter(getClass(), (InstanceCreator<JsonFile>)_ -> this)
             .setPrettyPrinting()
             .create();

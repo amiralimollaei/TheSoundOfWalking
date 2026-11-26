@@ -33,7 +33,8 @@ public enum Locomotion {
     private final String translationKey = "menu.pf.stance." + name().toLowerCase(Locale.ROOT);
 
     Locomotion() {
-        constructor = (_, _) -> Optional.empty();
+        //~ if >1.21.1 'entity, engine' -> '_, _'
+        constructor = (entity, engine) -> Optional.empty();
     }
 
     Locomotion(BiFunction<LivingEntity, SoundEngine, StepSoundGenerator> gen) {

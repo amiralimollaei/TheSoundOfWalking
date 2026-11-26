@@ -97,6 +97,11 @@ processResources {
     filesMatching(neoForge ? 'META-INF/neoforge.mods.toml' : 'fabric.mod.json') {
         expand(metadata) { escapeBackslash = true }
     }
+    if (minecraftVersion > '1.21.1') {
+        filesMatching('presencefootsteps.mixin.json') {
+            filter { String line -> line.trim() == '"MDebugScreenOverlay",' ? null : line }
+        }
+    }
     filesMatching('assets/presencefootsteps/lang/*.json') {
         filter { String line -> line.replace('@MOD_NAME@', escapedName) }
     }

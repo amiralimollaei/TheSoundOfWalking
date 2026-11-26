@@ -9,6 +9,17 @@ stonecutter.active '26.2-fabric'
 stonecutter.parameters {
     constants['fabric'] = current.project.endsWith('-fabric')
     constants['neoforge'] = current.project.endsWith('-neoforge')
+
+    replacements.string(current.version != '1.21.1') {
+        replace('ResourceLocation', 'Identifier')
+        replace('net.minecraft.Util', 'net.minecraft.util.Util')
+        replace('getStepSound().getLocation()', 'getStepSound().location()')
+        replace('SoundEvent::getLocation', 'SoundEvent::location')
+        replace('ResourceKey::location', 'ResourceKey::identifier')
+        replace('net.minecraft.world.entity.vehicle.Boat', 'net.minecraft.world.entity.vehicle.boat.Boat')
+        replace('net.minecraft.world.entity.vehicle.AbstractMinecart', 'net.minecraft.world.entity.vehicle.minecart.AbstractMinecart')
+        replace('net.minecraft.world.entity.animal.horse.AbstractHorse', 'net.minecraft.world.entity.animal.equine.AbstractHorse')
+    }
 }
 
 if (Boolean.getBoolean('idea.sync.active')) {

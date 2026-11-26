@@ -17,7 +17,8 @@ public abstract class MClientPlayNetworkHandler {
         method = "handleSoundEvent(Lnet/minecraft/network/protocol/game/ClientboundSoundPacket;)V",
         at = @At(
             value = "INVOKE",
-            target = "net/minecraft/client/multiplayer/ClientLevel.playSeededSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FFJ)V",
+            //~ if >1.21.1 'world/entity/player/Player;' -> 'world/entity/Entity;'
+            target = "Lnet/minecraft/client/multiplayer/ClientLevel;playSeededSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FFJ)V",
             shift = Shift.BEFORE),
         cancellable = true)
     public void onHandleSoundEffect(ClientboundSoundPacket packet, CallbackInfo info) {

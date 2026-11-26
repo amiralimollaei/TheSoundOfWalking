@@ -20,9 +20,16 @@ import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
+//? if >1.21.1 {
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.Profiler;
 import net.minecraft.util.profiling.ProfilerFiller;
+//?} else {
+/*import java.util.HashMap;
+import com.google.gson.JsonSyntaxException;
+import com.google.gson.stream.JsonToken;
+import com.mojang.serialization.JsonOps;*/
+//?}
 
 public interface ResourceUtils {
     static boolean forEach(Identifier id, ResourceManager manager, Consumer<Reader> consumer) {
@@ -52,6 +59,7 @@ public interface ResourceUtils {
         }).filter(Objects::nonNull);
     }
     static <T> Map<Identifier, T> loadAll(Identifier directory, ResourceManager manager, Codec<T> codec) {
+        //? if >1.21.1 {
         var listener = new SimpleJsonResourceReloadListener<T>(codec, FileToIdConverter.json(directory.getPath())) {
             @Override
             public Map<Identifier, T> prepare(ResourceManager manager, ProfilerFiller profiler) {
@@ -64,6 +72,26 @@ public interface ResourceUtils {
             }
         };
         return listener.prepare(manager, Profiler.get());
+        //?} else {
+        /*var finder = FileToIdConverter.json(directory.getPath());
+        Map<Identifier, T> decoded = new HashMap<>();
+        finder.listMatchingResources(manager).forEach((file, resource) -> {
+            Identifier id = finder.fileToId(file);
+            try (JsonReader reader = new JsonReader(resource.openAsReader())) {
+                // JsonParser.parseReader forces lenient parsing on this Gson version.
+                var json = Streams.parse(reader);
+                if (reader.peek() != JsonToken.END_DOCUMENT) {
+                    throw new JsonSyntaxException("Did not consume the entire document");
+                }
+                var result = codec.parse(JsonOps.INSTANCE, json);
+                result.error().ifPresent(error -> PresenceFootsteps.logger.error("Failed to parse {} from {}: {}", id, file, error.message()));
+                result.result().ifPresent(value -> decoded.put(id, value));
+            } catch (Exception e) {
+                PresenceFootsteps.logger.error("Failed to parse {} from {}", id, file, e);
+            }
+        });
+        return decoded;*/
+        //?}
     }
 
     @SuppressWarnings("unchecked")

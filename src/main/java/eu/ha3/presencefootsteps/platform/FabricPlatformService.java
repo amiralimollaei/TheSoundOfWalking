@@ -7,13 +7,18 @@ import java.util.function.Consumer;
 import eu.ha3.presencefootsteps.PFDebugHud;
 import eu.ha3.presencefootsteps.sound.SoundEngine;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+//? if >1.21.1 {
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.minecraft.client.gui.components.debug.DebugScreenEntries;
+//?} else {
+/*import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;*/
+//?}
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.MappingResolver;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 
@@ -34,19 +39,27 @@ final class FabricPlatformService implements PlatformService {
         }
     }
 
+    //? if >1.21.1 {
     @Override
     public KeyMapping.Category createKeyMappingCategory(Identifier id) {
         return KeyMapping.Category.register(id);
     }
+    //?}
 
     @Override
     public void registerClientHooks(Consumer<Minecraft> onTick, SoundEngine engine, PFDebugHud debugHud,
             KeyMapping optionsKey, KeyMapping toggleKey) {
+        //? if >1.21.1 {
         KeyMappingHelper.registerKeyMapping(optionsKey);
         KeyMappingHelper.registerKeyMapping(toggleKey);
-        ClientTickEvents.END_CLIENT_TICK.register(onTick::accept);
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(SoundEngine.ID, engine);
         DebugScreenEntries.register(PFDebugHud.ID, debugHud);
+        //?} else {
+        /*KeyBindingHelper.registerKeyBinding(optionsKey);
+        KeyBindingHelper.registerKeyBinding(toggleKey);
+        ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(engine);*/
+        //?}
+        ClientTickEvents.END_CLIENT_TICK.register(onTick::accept);
     }
 }
 //?}

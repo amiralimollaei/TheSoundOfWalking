@@ -18,12 +18,18 @@ import eu.ha3.presencefootsteps.world.SoundsKey;
 import eu.ha3.presencefootsteps.world.Substrates;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.core.BlockPos;
+//? if >1.21.1 {
 import net.minecraft.core.component.DataComponents;
+//?}
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
+//? if >1.21.1 {
 import net.minecraft.world.item.equipment.Equippable;
+//?} else {
+/*import net.minecraft.world.item.Equipable;*/
+//?}
 
 class TerrestrialStepSoundGenerator implements StepSoundGenerator {
     // Footsteps
@@ -351,8 +357,13 @@ class TerrestrialStepSoundGenerator implements StepSoundGenerator {
     protected void playStep(Association association, State eventType) {
         if (engine.getConfig().getEnabledFootwear()) {
 
+            //? if >1.21.1 {
             Equippable equipable = entity.getItemBySlot(EquipmentSlot.FEET).get(DataComponents.EQUIPPABLE);
+            //?} else {
+            /*Equipable equipable = Equipable.get(entity.getItemBySlot(EquipmentSlot.FEET));*/
+            //?}
             if (equipable != null) {
+                //~ if >1.21.1 getEquipSound -> equipSound
                 SoundsKey bootSound = engine.getIsolator().primitives().getAssociation(equipable.equipSound().value(), Substrates.DEFAULT);
                 if (bootSound.isEmitter()) {
                     engine.getIsolator().acoustics().playStep(association, eventType, Options.singular("volume_percentage", 0.5F));

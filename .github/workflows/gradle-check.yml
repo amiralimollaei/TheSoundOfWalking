@@ -13,5 +13,4 @@ jobs:
           distribution: temurin
           java-version: 25
       - name: Build Gradle
-        # TODO: we support only select versions for now, the others are scaffolds, they don't compile
-        run: ./gradlew :26.1-fabric:assemble :26.2-fabric:assemble
+        run: ./gradlew build

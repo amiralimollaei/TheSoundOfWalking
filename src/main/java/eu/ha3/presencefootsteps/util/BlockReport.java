@@ -42,12 +42,15 @@ public interface BlockReport {
                 throw new RuntimeException("Could not generate report", e);
             }
         }, Util.ioPool()).thenAcceptAsync(loc -> {
+            //~ if >1.21.1 'hud.addMessage' -> 'hud.addClientSystemMessage'
             hud.addClientSystemMessage(Component.translatable("pf.report.save", Component.literal(loc.getFileName().toString()).withStyle(s -> s
+                    //~ if >1.21.1 'new ClickEvent(ClickEvent.Action.OPEN_FILE, loc.toString())' -> 'new ClickEvent.OpenFile(loc.toString())'
                     .withClickEvent(new ClickEvent.OpenFile(loc.toString()))
                     .withUnderlined(true)))
                 .withStyle(s -> s
                     .withColor(ChatFormatting.GREEN)));
         }, client).exceptionallyAsync(e -> {
+            //~ if >1.21.1 'hud.addMessage' -> 'hud.addClientSystemMessage'
             hud.addClientSystemMessage(Component.translatable("pf.report.error", e.getMessage()).withStyle(s -> s.withColor(ChatFormatting.RED)));
             return null;
         }, client);

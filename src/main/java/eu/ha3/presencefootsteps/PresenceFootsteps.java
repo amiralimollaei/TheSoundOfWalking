@@ -26,7 +26,11 @@ import eu.ha3.presencefootsteps.util.Edge;
 public class PresenceFootsteps {
     public static final Logger logger = LogManager.getLogger("PFSolver");
 
+    //? if >1.21.1 {
     private static final KeyMapping.Category KEY_BINDING_CATEGORY = PlatformService.INSTANCE.createKeyMappingCategory(id("category"));
+    //?} else {
+    /*private static final String KEY_BINDING_CATEGORY = "key.category.presencefootsteps.category";*/
+    //?}
 
     public static final String MOD_ID = ModMetadata.ID;
     public static final Component MOD_NAME = Component.literal(ModMetadata.NAME);
@@ -125,8 +129,10 @@ public class PresenceFootsteps {
         Minecraft client = Minecraft.getInstance();
         //? if >=26.2 {
         client.gui.toastManager().addToast(new SystemToast(SystemToast.SystemToastId.PACK_LOAD_FAILURE, title, body));
-        //?} else {
+        //?} else if >1.21.1 {
         /*client.getToastManager().addToast(SystemToast.multiline(client, SystemToast.SystemToastId.PACK_LOAD_FAILURE, title, body));*/
+        //?} else {
+        /*client.getToasts().addToast(SystemToast.multiline(client, SystemToast.SystemToastId.PACK_LOAD_FAILURE, title, body));*/
         //?}
     }
 

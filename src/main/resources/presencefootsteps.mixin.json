@@ -10,6 +10,7 @@
       "IEntity",
       "ILivingEntity",
       "MClientPlayNetworkHandler",
+      "MDebugScreenOverlay",
       "MLivingEntity",
       "MSoundSystem"
     ]

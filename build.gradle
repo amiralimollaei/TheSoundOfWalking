@@ -49,6 +49,8 @@ dependencies {
     api "net.fabricmc:fabric-loader:${property('loader_version')}"
     if (remapped) {
         mappings loom.officialMojangMappings()
+        // Remapped Loom resolves an older Mixin than Fabric Loader 0.19.3 requires.
+        runtimeOnly "net.fabricmc:sponge-mixin:${property('mixin_version')}"
         modImplementation "net.fabricmc.fabric-api:fabric-api:${property('fabric_version')}"
         modImplementation "dev.isxander:yet-another-config-lib:${property('yacl_version')}"
         modImplementation "com.terraformersmc:modmenu:${property('modmenu_version')}"

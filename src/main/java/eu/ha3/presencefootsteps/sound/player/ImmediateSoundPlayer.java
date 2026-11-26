@@ -40,8 +40,10 @@ public final class ImmediateSoundPlayer implements SoundPlayer {
         Minecraft mc = Minecraft.getInstance();
         //? if >=26.2 {
         double distance = mc.gameRenderer.mainCamera().position().distanceToSqr(location.position());
-        //?} else {
+        //?} else if >1.21.1 {
         /*double distance = mc.gameRenderer.getMainCamera().position().distanceToSqr(location.position());*/
+        //?} else {
+        /*double distance = mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(location.position());*/
         //?}
 
         volume *= engine.getVolumeForSource(location);
@@ -49,6 +51,7 @@ public final class ImmediateSoundPlayer implements SoundPlayer {
 
         StepSoundGenerator generator = ((StepSoundSource) location).getStepGenerator(engine).orElse(null);
         if (generator != null) {
+            //~ if >1.21.1 getTimer -> getDeltaTracker
             float tickDelta = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
             volume *= generator.getLocalVolume(tickDelta);
             pitch *= generator.getLocalPitch(tickDelta);

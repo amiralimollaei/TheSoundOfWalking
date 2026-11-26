@@ -1,0 +1,26 @@
+package eu.ha3.presencefootsteps.mixins;
+
+//? if 1.21.1 {
+/*import java.util.List;
+
+import eu.ha3.presencefootsteps.PresenceFootsteps;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.DebugScreenOverlay;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(DebugScreenOverlay.class)
+abstract class MDebugScreenOverlay {
+    @Inject(method = "getGameInformation", at = @At("RETURN"))
+    private void appendStatus(CallbackInfoReturnable<List<String>> info) {
+        info.getReturnValue().addAll(PresenceFootsteps.getInstance().getDebugHud().statusLines(Minecraft.getInstance()));
+    }
+
+    @Inject(method = "getSystemInformation", at = @At("RETURN"))
+    private void appendTarget(CallbackInfoReturnable<List<String>> info) {
+        PresenceFootsteps.getInstance().getDebugHud().appendTargetLines(Minecraft.getInstance(), info.getReturnValue());
+    }
+}*/
+//?}

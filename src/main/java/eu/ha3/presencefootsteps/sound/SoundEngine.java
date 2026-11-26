@@ -27,17 +27,25 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+//? if >1.21.1 {
 import net.minecraft.util.profiling.Profiler;
+//?} else {
+/*import net.minecraft.world.entity.animal.Dolphin;
+import net.minecraft.world.entity.animal.Squid;*/
+//?}
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+//? if >1.21.1 {
 import net.minecraft.world.entity.animal.AgeableWaterCreature;
+//?}
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Shulker;
@@ -46,12 +54,20 @@ import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import eu.ha3.presencefootsteps.world.PFSolver;
 
+//? if 1.21.1 && fabric {
+/*public class SoundEngine implements net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener {*/
+//?} else {
 public class SoundEngine implements PreparableReloadListener {
+//?}
     public static final Identifier ID = PresenceFootsteps.id("sounds");
     private static final Set<Identifier> BLOCKED_PLAYER_SOUNDS = Set.of(
+            //~ if >1.21.1 getLocation -> location
             SoundEvents.PLAYER_SWIM.location(),
+            //~ if >1.21.1 getLocation -> location
             SoundEvents.PLAYER_SPLASH.location(),
+            //~ if >1.21.1 getLocation -> location
             SoundEvents.PLAYER_BIG_FALL.location(),
+            //~ if >1.21.1 getLocation -> location
             SoundEvents.PLAYER_SMALL_FALL.location()
     );
 
@@ -131,7 +147,11 @@ public class SoundEngine implements PreparableReloadListener {
         final List<? extends Entity> entities = cameraEntity.level().getEntities((Entity)null, cameraEntity.getBoundingBox().inflate(16), e -> {
             return e instanceof LivingEntity
                     && !config.isIgnoredForFootsteps(e.getType())
+                    //? if >1.21.1 {
                     && !(e instanceof AgeableWaterCreature)
+                    //?} else {
+                    /*&& !(e instanceof Dolphin || e instanceof Squid)*/
+                    //?}
                     && !(e instanceof Shulker
                             || e instanceof ArmorStand
                             || e instanceof Boat
@@ -192,20 +212,39 @@ public class SoundEngine implements PreparableReloadListener {
         }
 
         var stepAtPos = world.getBlockState(BlockPos.containing(packet.getX(), packet.getY() - 1, packet.getZ())).getSoundType().getStepSound();
-        var sound = Either.unwrap(event.unwrap().mapBoth(i -> i.identifier(), i -> i.location()));
+        var sound = Either.unwrap(event.unwrap().mapBoth(ResourceKey::identifier, SoundEvent::location));
 
         return BLOCKED_PLAYER_SOUNDS.contains(sound)
+                //~ if >1.21.1 getLocation -> location
                 || (packet.getSource() == SoundSource.PLAYERS && sound.equals(stepAtPos.location()));
     }
 
+    //? if 1.21.1 && fabric {
+    /*@Override
+    public Identifier getFabricId() {
+        return ID;
+    }*/
+    //?}
+
     @Override
+    //? if >1.21.1 {
     public CompletableFuture<Void> reload(SharedState store, Executor prepareExecutor, PreparableReloadListener.PreparationBarrier fence, Executor applyExecutor) {
-        return fence.wait(Unit.INSTANCE).thenRunAsync(() -> {
-            ProfilerFiller profiler = Profiler.get();
-            profiler.push("Reloading PF Sounds");
-            reloadEverything(store.resourceManager());
+        return fence.wait(Unit.INSTANCE).thenRunAsync(() -> reloadResources(store.resourceManager(), Profiler.get()), applyExecutor);
+    }
+    //?} else {
+    /*public CompletableFuture<Void> reload(PreparationBarrier fence, ResourceManager manager, ProfilerFiller preparationProfiler,
+            ProfilerFiller applyProfiler, Executor prepareExecutor, Executor applyExecutor) {
+        return fence.wait(Unit.INSTANCE).thenRunAsync(() -> reloadResources(manager, applyProfiler), applyExecutor);
+    }*/
+    //?}
+
+    private void reloadResources(ResourceManager manager, ProfilerFiller profiler) {
+        profiler.push("Reloading PF Sounds");
+        try {
+            reloadEverything(manager);
+        } finally {
             profiler.pop();
-        }, applyExecutor);
+        }
     }
 
     public void reloadEverything(ResourceManager manager) {

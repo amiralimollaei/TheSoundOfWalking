@@ -140,11 +140,12 @@ public record StateLookup(Map<String, Bucket> substrates) implements Lookup.Data
     }
 
     private static String getTagData(BlockState state) {
+        //~ if >1.21.1 getTags -> 'typeHolder().tags'
         return state.typeHolder().tags().map(TagKey::location).map(Identifier::toString).collect(Collectors.joining(","));
     }
 
     private interface Bucket {
-
+        //~ if >1.21.1 'ignored' -> '_'
         Bucket EMPTY = _ -> Key.NULL;
 
         default void add(Key key) {}
@@ -188,6 +189,8 @@ public record StateLookup(Map<String, Bucket> substrates) implements Lookup.Data
             }
 
             private Bucket getTile(BlockState state) {
+                //~ if >1.21.1 'getBlockHolder().unwrapKey().get().location()' -> 'typeHolder().unwrapKey().get().identifier()'
+                //~ if >1.21.1 'ignored' -> '_'
                 return blocks.computeIfAbsent(state.typeHolder().unwrapKey().get().identifier(), _ -> {
                     for (Identifier tag : tags.keySet()) {
                         if (state.is(TagKey.create(Registries.BLOCK, tag))) {

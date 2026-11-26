@@ -18,6 +18,7 @@ public class PrimitiveLookup extends AbstractSubstrateLookup<SoundEvent> {
 
     @Override
     protected Identifier getId(SoundEvent key) {
+        //~ if >1.21.1 getLocation -> location
         return key.location();
     }
 

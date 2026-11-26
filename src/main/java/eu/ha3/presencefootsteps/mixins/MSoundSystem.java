@@ -20,6 +20,7 @@ abstract class MSoundSystem {
     @ModifyReturnValue(method = "calculateVolume(Lnet/minecraft/client/resources/sounds/SoundInstance;)F", at = @At("RETURN"))
     private float adjustSoundVolume(float volume, SoundInstance sound) {
         if (sound instanceof ImmediateSoundPlayer.UncappedSoundInstance t) {
+            //~ if >1.21.1 getSoundSourceVolume -> getFinalSoundSourceVolume
             return Mth.clamp(sound.getVolume() * options.getFinalSoundSourceVolume(sound.getSource()), 0, t.getMaxVolume());
         }
         return volume;

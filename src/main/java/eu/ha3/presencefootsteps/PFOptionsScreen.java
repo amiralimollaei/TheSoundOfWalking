@@ -8,7 +8,9 @@ import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
+//? if >1.21.1 {
 import com.google.gson.FormattingStyle;
+//?}
 import com.google.gson.internal.Streams;
 import com.google.gson.stream.JsonWriter;
 import com.mojang.serialization.JsonOps;
@@ -166,7 +168,11 @@ class PFOptionsScreen {
                                                                 PresenceFootsteps.logger.error("Error whilst exporting acoustic: {}", error);
                                                             }).ifPresent(json -> {
                                                                 try (var writer = new JsonWriter(Files.newBufferedWriter(loc.resolve(acoustic.getKey().toLowerCase(Locale.ROOT) + ".json")))) {
+                                                                    //? if >1.21.1 {
                                                                     writer.setFormattingStyle(FormattingStyle.PRETTY);
+                                                                    //?} else {
+                                                                    /*writer.setIndent("  ");*/
+                                                                    //?}
                                                                     Streams.write(json, writer);
                                                                 } catch (IOException e) {
                                                                     PresenceFootsteps.logger.error("Error whilst exporting acoustics", e);

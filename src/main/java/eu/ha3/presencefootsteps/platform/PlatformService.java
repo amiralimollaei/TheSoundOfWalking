@@ -17,7 +17,9 @@ public interface PlatformService {
 
     String unmapClassName(String runtimeName);
 
+    //? if >1.21.1 {
     KeyMapping.Category createKeyMappingCategory(Identifier id);
+    //?}
 
     void registerClientHooks(Consumer<Minecraft> onTick, SoundEngine engine, PFDebugHud debugHud,
             KeyMapping optionsKey, KeyMapping toggleKey);
