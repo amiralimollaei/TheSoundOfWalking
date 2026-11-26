@@ -10,6 +10,29 @@ apply plugin: (remapped ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabri
 
 apply from: rootProject.file('gradle/variant.gradle')
 
+loom {
+    runs {
+        client {
+            name "${project.name} - Client"
+            appendProjectPathToConfigName.set(false)
+            ideConfigGenerated true
+        }
+    }
+}
+
+def loomModule = "${rootProject.name}.${project.name}.main".toString()
+def ideaModule = "${rootProject.name}.${project.name.replace('.', '_')}.main".toString()
+tasks.named('ideaSyncTask') {
+    doLast {
+        def profile = outputs.files.singleFile
+        def xml = profile.getText('UTF-8')
+        def corrected = xml.replace("<module name=\"${loomModule}\"", "<module name=\"${ideaModule}\"")
+        if (corrected != xml) {
+            profile.setText(corrected, 'UTF-8')
+        }
+    }
+}
+
 repositories {
     // Prevent Loom's exclusive Central rule from hiding Mojang's FreeType build.
     mavenCentral {
