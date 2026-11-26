@@ -2,7 +2,6 @@ package eu.ha3.presencefootsteps.util;
 
 import java.io.InputStreamReader;
 import java.io.Reader;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
@@ -15,7 +14,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.internal.Streams;
 import com.google.gson.stream.JsonReader;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.JsonOps;
 
 import eu.ha3.presencefootsteps.PresenceFootsteps;
 import net.minecraft.resources.FileToIdConverter;
@@ -23,6 +21,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.profiling.Profiler;
+import net.minecraft.util.profiling.ProfilerFiller;
 
 public interface ResourceUtils {
     static boolean forEach(Identifier id, ResourceManager manager, Consumer<Reader> consumer) {
@@ -52,9 +52,18 @@ public interface ResourceUtils {
         }).filter(Objects::nonNull);
     }
     static <T> Map<Identifier, T> loadAll(Identifier directory, ResourceManager manager, Codec<T> codec) {
-        Map<Identifier, T> results = new HashMap<>();
-        SimpleJsonResourceReloadListener.scanDirectory(manager, FileToIdConverter.json(directory.getPath()), JsonOps.INSTANCE, codec, results);
-        return results;
+        var listener = new SimpleJsonResourceReloadListener<T>(codec, FileToIdConverter.json(directory.getPath())) {
+            @Override
+            public Map<Identifier, T> prepare(ResourceManager manager, ProfilerFiller profiler) {
+                return super.prepare(manager, profiler);
+            }
+
+            @Override
+            protected void apply(Map<Identifier, T> resources, ResourceManager manager, ProfilerFiller profiler) {
+                throw new UnsupportedOperationException("This listener only prepares resources");
+            }
+        };
+        return listener.prepare(manager, Profiler.get());
     }
 
     @SuppressWarnings("unchecked")

@@ -1,0 +1,24 @@
+package eu.ha3.presencefootsteps.platform;
+
+import java.nio.file.Path;
+import java.util.function.Consumer;
+
+import eu.ha3.presencefootsteps.PFDebugHud;
+import eu.ha3.presencefootsteps.sound.SoundEngine;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
+
+public interface PlatformService {
+    //~ if fabric NeoForgePlatformService -> FabricPlatformService
+    PlatformService INSTANCE = new FabricPlatformService();
+
+    Path getConfigDir();
+
+    String unmapClassName(String runtimeName);
+
+    KeyMapping.Category createKeyMappingCategory(Identifier id);
+
+    void registerClientHooks(Consumer<Minecraft> onTick, SoundEngine engine, PFDebugHud debugHud,
+            KeyMapping optionsKey, KeyMapping toggleKey);
+}

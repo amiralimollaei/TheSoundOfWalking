@@ -8,7 +8,11 @@ apply from: rootProject.file('gradle/variant.gradle')
 neoForge {
     version = property('neoforge_version')
     runs {
-        client { client() }
+        client {
+            client()
+            // TODO: remove this once YACL stops producing the damn warning
+            systemProperty 'neoforge.warnings.logofile.hide', 'true'
+        }
     }
     mods {
         presencefootsteps { sourceSet sourceSets.main }

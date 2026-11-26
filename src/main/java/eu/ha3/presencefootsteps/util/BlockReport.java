@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import com.google.gson.stream.JsonWriter;
-import net.fabricmc.loader.api.FabricLoader;
+import eu.ha3.presencefootsteps.platform.PlatformService;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -35,7 +35,7 @@ public interface BlockReport {
         //?}
         return CompletableFuture.supplyAsync(() -> {
             try {
-                Path loc = getUniqueFileName(FabricLoader.getInstance().getConfigDir().resolve("presencefootsteps"), baseName, ext);
+                Path loc = getUniqueFileName(PlatformService.INSTANCE.getConfigDir().resolve("presencefootsteps"), baseName, ext);
                 action.accept(loc);
                 return loc;
             } catch (Exception e) {

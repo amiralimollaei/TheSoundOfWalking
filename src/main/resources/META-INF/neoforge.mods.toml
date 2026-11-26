@@ -9,6 +9,8 @@ version = "${version}"
 displayName = "${name}"
 description = "${description}"
 displayURL = "${modrinthUrl}"
+iconFile = "${icon}"
+# Keep logoFile for older NeoForge versions.
 logoFile = "${icon}"
 authors = "Hurricaaane (Ha3), Sollace, AmirAli Mollaei"
 

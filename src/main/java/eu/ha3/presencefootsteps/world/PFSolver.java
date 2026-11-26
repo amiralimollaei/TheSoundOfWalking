@@ -128,6 +128,7 @@ public class PFSolver implements Solver {
         BlockPos.MutableBlockPos mutableFootPos = footPos.mutable();
 
         if (feetDistanceToCenter > 1) {
+            //~ if >26.2 'BlockPos.withinManhattan' -> 'BlockPos.withinBoxByManhattanDistance'
             for (BlockPos underfootPos : BlockPos.withinManhattan(footPos, (int)feetDistanceToCenter, 2, (int)feetDistanceToCenter)) {
                 mutableFootPos.set(underfootPos);
                 Association assos = findAssociation(associations, ply, collider, underfootPos, mutableFootPos);

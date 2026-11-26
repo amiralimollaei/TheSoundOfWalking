@@ -1,0 +1,53 @@
+package eu.ha3.presencefootsteps.platform;
+
+//? if neoforge {
+/*import java.nio.file.Path;
+import java.util.function.Consumer;
+
+import eu.ha3.presencefootsteps.PFDebugHud;
+import eu.ha3.presencefootsteps.PresenceFootsteps;
+import eu.ha3.presencefootsteps.sound.SoundEngine;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterDebugEntriesEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.common.NeoForge;
+
+final class NeoForgePlatformService implements PlatformService {
+    @Override
+    public Path getConfigDir() {
+        return FMLPaths.CONFIGDIR.get();
+    }
+
+    @Override
+    public String unmapClassName(String runtimeName) {
+        // NeoForge already uses Mojang class names at runtime.
+        return runtimeName;
+    }
+
+    @Override
+    public KeyMapping.Category createKeyMappingCategory(Identifier id) {
+        return new KeyMapping.Category(id);
+    }
+
+    @Override
+    public void registerClientHooks(Consumer<Minecraft> onTick, SoundEngine engine, PFDebugHud debugHud,
+            KeyMapping optionsKey, KeyMapping toggleKey) {
+        IEventBus modBus = ModList.get().getModContainerById(PresenceFootsteps.MOD_ID).orElseThrow().getEventBus();
+        modBus.addListener((RegisterKeyMappingsEvent event) -> {
+            event.registerCategory(optionsKey.getCategory());
+            event.register(optionsKey);
+            event.register(toggleKey);
+        });
+        modBus.addListener((AddClientReloadListenersEvent event) -> event.addListener(SoundEngine.ID, engine));
+        modBus.addListener((RegisterDebugEntriesEvent event) -> event.register(PFDebugHud.ID, debugHud));
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> onTick.accept(Minecraft.getInstance()));
+    }
+}*/
+//?}

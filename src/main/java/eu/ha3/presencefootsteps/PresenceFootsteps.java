@@ -7,35 +7,32 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.lwjgl.glfw.GLFW;
+//? if <=26.2 {
+ import org.lwjgl.glfw.GLFW;
+//?}
 
 import com.mojang.blaze3d.platform.InputConstants;
 
+import eu.ha3.presencefootsteps.platform.PlatformService;
 import eu.ha3.presencefootsteps.sound.SoundEngine;
 import eu.ha3.presencefootsteps.util.Edge;
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
-import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.server.packs.PackType;
 
-public class PresenceFootsteps implements ClientModInitializer {
+public class PresenceFootsteps {
     public static final Logger logger = LogManager.getLogger("PFSolver");
 
-    private static final KeyMapping.Category KEY_BINDING_CATEGORY = KeyMapping.Category.register(id("category"));
+    private static final KeyMapping.Category KEY_BINDING_CATEGORY = PlatformService.INSTANCE.createKeyMappingCategory(id("category"));
 
+    public static final String MOD_ID = ModMetadata.ID;
     public static final Component MOD_NAME = Component.literal(ModMetadata.NAME);
 
     public static Identifier id(String name) {
-        return Identifier.fromNamespaceAndPath(ModMetadata.ID, name);
+        return Identifier.fromNamespaceAndPath(MOD_ID, name);
     }
 
     private static PresenceFootsteps instance;
@@ -44,13 +41,14 @@ public class PresenceFootsteps implements ClientModInitializer {
         return instance;
     }
 
-    private final Path pfFolder = FabricLoader.getInstance().getConfigDir().resolve("presencefootsteps");
+    private final Path pfFolder = PlatformService.INSTANCE.getConfigDir().resolve("presencefootsteps");
     private final PFConfig config = new PFConfig(pfFolder.resolve("userconfig.json"));
     private final SoundEngine engine = new SoundEngine(config);
     private final PFDebugHud debugHud = new PFDebugHud(engine);
-
+    //~ if >26.2 'InputConstants.Type.KEYSYM' -> 'InputConstants.Type.KEYBOARD'
     private final KeyMapping optionsKeyBinding = new KeyMapping("key.presencefootsteps.settings", InputConstants.Type.KEYSYM, InputConstants.KEY_F10, KEY_BINDING_CATEGORY);
-    private final KeyMapping toggleKeyBinding = new KeyMapping("key.presencefootsteps.toggle", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, KEY_BINDING_CATEGORY);
+    //~ if >26.2 'InputConstants.Type.KEYSYM' -> 'InputConstants.Type.KEYBOARD'
+    private final KeyMapping toggleKeyBinding = new KeyMapping("key.presencefootsteps.toggle", InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), KEY_BINDING_CATEGORY);
     private final Edge toggler = new Edge(z -> {
         if (z) {
             config.setDisabled(!config.getDisabled());
@@ -62,8 +60,7 @@ public class PresenceFootsteps implements ClientModInitializer {
     private boolean prevEnabled = config.getEnabled();
 
 
-    public PresenceFootsteps() {
-        instance = this;
+    private PresenceFootsteps() {
     }
 
     public PFDebugHud getDebugHud() {
@@ -82,15 +79,17 @@ public class PresenceFootsteps implements ClientModInitializer {
         return optionsKeyBinding;
     }
 
-    @Override
-    public void onInitializeClient() {
-        config.load();
-
-        KeyMappingHelper.registerKeyMapping(optionsKeyBinding);
-        KeyMappingHelper.registerKeyMapping(toggleKeyBinding);
-        ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
-        ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(SoundEngine.ID, engine);
-        DebugScreenEntries.register(PFDebugHud.ID, debugHud);
+    public static void initializeClient() {
+        if (instance != null) {return;}
+        instance = new PresenceFootsteps();
+        instance.config.load();
+        PlatformService.INSTANCE.registerClientHooks(
+                instance::onTick,
+                instance.engine,
+                instance.debugHud,
+                instance.optionsKeyBinding,
+                instance.toggleKeyBinding
+        );
     }
 
     private void onTick(Minecraft client) {

@@ -1,5 +1,6 @@
 package eu.ha3.presencefootsteps;
 
+//? if fabric {
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
 
@@ -9,3 +10,4 @@ public class PFModMenuFactory implements ModMenuApi {
         return new PFOptionsScreen()::build;
     }
 }
+//?}
