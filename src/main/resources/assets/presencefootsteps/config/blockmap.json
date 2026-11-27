@@ -64,8 +64,42 @@
 	"minecraft:polished_tuff_stairs": "marble",
 	"minecraft:polished_tuff_wall.bigger": "marble",
 
+	"minecraft:sulfur": "sulfur",
+	"minecraft:sulfur_slab": "sulfur",
+	"minecraft:sulfur_stairs": "sulfur",
+	"minecraft:sulfur_wall.bigger": "sulfur",
+	"minecraft:potent_sulfur": "potentsulfur",
+
+	"minecraft:polished_sulfur": "sulfur,marble",
+	"minecraft:polished_sulfur_slab": "sulfur,marble",
+	"minecraft:polished_sulfur_stairs": "sulfur,marble",
+	"minecraft:polished_sulfur_wall.bigger": "sulfur,marble",
+
+	"minecraft:sulfur_bricks": "sulfur,brickstone",
+	"minecraft:sulfur_brick_slab": "sulfur,brickstone",
+	"minecraft:sulfur_brick_stairs": "sulfur,brickstone",
+	"minecraft:sulfur_brick_wall.bigger": "sulfur,brickstone",
+	"minecraft:chiseled_sulfur": "sulfur,brickstone",
+
+	"minecraft:cinnabar": "cinnabar",
+	"minecraft:cinnabar_slab": "cinnabar",
+	"minecraft:cinnabar_stairs": "cinnabar",
+	"minecraft:cinnabar_wall.bigger": "cinnabar",
+
+	"minecraft:polished_cinnabar": "cinnabar,marble",
+	"minecraft:polished_cinnabar_slab": "cinnabar,marble",
+	"minecraft:polished_cinnabar_stairs": "cinnabar,marble",
+	"minecraft:polished_cinnabar_wall.bigger": "cinnabar,marble",
+
+	"minecraft:cinnabar_bricks": "cinnabar,brickstone",
+	"minecraft:cinnabar_brick_slab": "cinnabar,brickstone",
+	"minecraft:cinnabar_brick_stairs": "cinnabar,brickstone",
+	"minecraft:cinnabar_brick_wall.bigger": "cinnabar,brickstone",
+	"minecraft:chiseled_cinnabar": "cinnabar,brickstone",
+
 	"#minecraft:planks": "wood",
 	"minecraft:pale_oak_planks": "softwood",
+	"minecraft:poplar_slab": "wood",
 
 	"minecraft:bedrock": "bedrock",
 	"#minecraft:sand": "sand",
@@ -100,6 +134,7 @@
 	"minecraft:mangrove_log": "wood",
 	"minecraft:cherry_log": "wood",
 	"minecraft:pale_oak_log": "softwood",
+	"minecraft:poplar_log": "wood",
 
 	"minecraft:creaking_heart": "softwood,creaking",
 
@@ -112,6 +147,7 @@
 	"minecraft:stripped_mangrove_log": "wood,stone",
 	"minecraft:stripped_cherry_log": "wood,stone",
 	"minecraft:stripped_pale_oak_log": "softwood,stone",
+	"minecraft:stripped_poplar_log": "wood,stone",
 
 	"minecraft:stripped_oak_wood": "wood,stone",
 	"minecraft:stripped_spruce_wood": "wood,stone",
@@ -122,6 +158,7 @@
 	"minecraft:stripped_mangrove_wood": "wood,stone",
 	"minecraft:stripped_cherry_wood": "wood,stone",
 	"minecraft:stripped_pale_oak_wood": "softwood,stone",
+	"minecraft:stripped_poplar_wood": "wood,stone",
 
 	"minecraft:oak_wood": "wood",
 	"minecraft:spruce_wood": "wood",
@@ -132,6 +169,7 @@
 	"minecraft:mangrove_wood": "wood",
 	"minecraft:cherry_wood": "wood",
 	"minecraft:pale_oak_wood": "softwood",
+	"minecraft:poplar_wood": "wood",
 
 	"#minecraft:leaves": "leaves",
 	"minecraft:pale_oak_leaves": "softleaves",
@@ -188,6 +226,10 @@
 	"minecraft:firefly_bush.messy": "MESSY_GROUND",
 	"minecraft:firefly_bush.foliage": "brush",
 
+	"minecraft:red_shrub": "NOT_EMITTER",
+	"minecraft:red_shrub.messy": "MESSY_GROUND",
+	"minecraft:red_shrub.foliage": "brush",
+
 	"minecraft:seagrass": "NOT_EMITTER",
 	"minecraft:seagrass.messy": "MESSY_GROUND",
 	"minecraft:seagrass.foliage": "mud",
@@ -202,6 +244,8 @@
 	"minecraft:piston": "stonemachine",
 
 	"#minecraft:wool": "rug",
+	"#minecraft:wool_slabs": "rug",
+	"#minecraft:wool_stairs": "rug",
 
 	"minecraft:dandelion": "NOT_EMITTER",
 
@@ -393,6 +437,8 @@
 	"minecraft:dripstone_block": "sandstone,ore",
 	"minecraft:pointed_dripstone": "ore",
 	"minecraft:pointed_dripstone.foliage": "ore",
+	"minecraft:sulfur_spike": "sulfur,ore",
+	"minecraft:sulfur_spike.foliage": "sulfur,ore",
 
 	"minecraft:sculk": "organic_solid",
 	"minecraft:sculk_catalyst": "organic_solid",
@@ -456,6 +502,7 @@
 	"minecraft:brown_mushroom_block": "mushroom",
 	"minecraft:red_mushroom_block": "mushroom",
 	"minecraft:mushroom_stem": "mushroom",
+	"minecraft:shelf_mushroom": "mushroom",
 	"minecraft:ochre_froglight": "mushroom",
 	"minecraft:pearlescent_froglight": "mushroom",
 	"minecraft:verdant_froglight": "mushroom",
@@ -767,6 +814,8 @@
 	"minecraft:green_concrete": "stone",
 	"minecraft:red_concrete": "stone",
 	"minecraft:black_concrete": "stone",
+	"#minecraft:concrete_slabs": "stone",
+	"#minecraft:concrete_stairs": "stone",
 
 	"minecraft:white_concrete_powder": "sand",
 	"minecraft:orange_concrete_powder": "sand",
@@ -973,6 +1022,7 @@
 	"#candle_cakes.foliage": "brickstone",
 
 	"#minecraft:beds": "rug",
+	"minecraft:straw_bed": "straw",
 
 	"minecraft:nether_wart": "NOT_EMITTER",
 	"minecraft:nether_wart.foliage": "organic,mushroom",
