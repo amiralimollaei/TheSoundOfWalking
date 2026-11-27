@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.config;
+package io.github.amiralimollaei.mods.thesoundofwalking.config;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -10,7 +10,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.InstanceCreator;
 
-import eu.ha3.presencefootsteps.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
 
 /**
  * Very simple file loaded from and to json.

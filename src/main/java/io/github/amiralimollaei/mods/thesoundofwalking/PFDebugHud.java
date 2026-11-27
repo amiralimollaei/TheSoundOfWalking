@@ -1,14 +1,14 @@
-package eu.ha3.presencefootsteps;
+package io.github.amiralimollaei.mods.thesoundofwalking;
 
 import java.util.*;
 
 import org.jetbrains.annotations.Nullable;
 
-import eu.ha3.presencefootsteps.api.DerivedBlock;
-import eu.ha3.presencefootsteps.sound.SoundEngine;
-import eu.ha3.presencefootsteps.sound.generator.Locomotion;
-import eu.ha3.presencefootsteps.world.PrimitiveLookup;
-import eu.ha3.presencefootsteps.world.SoundsKey;
+import io.github.amiralimollaei.mods.thesoundofwalking.api.DerivedBlock;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.PrimitiveLookup;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.SoundsKey;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 //? if >1.21.1 {

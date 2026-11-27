@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.mixins;
+package io.github.amiralimollaei.mods.thesoundofwalking.mixins;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import eu.ha3.presencefootsteps.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 

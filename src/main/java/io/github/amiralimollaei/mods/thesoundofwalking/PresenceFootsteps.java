@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps;
+package io.github.amiralimollaei.mods.thesoundofwalking;
 
 import java.nio.file.Path;
 import java.util.Optional;
@@ -19,9 +19,9 @@ import org.apache.logging.log4j.Logger;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
-import eu.ha3.presencefootsteps.platform.PlatformService;
-import eu.ha3.presencefootsteps.sound.SoundEngine;
-import eu.ha3.presencefootsteps.util.Edge;
+import io.github.amiralimollaei.mods.thesoundofwalking.platform.PlatformService;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.Edge;
 
 public class PresenceFootsteps {
     public static final Logger logger = LogManager.getLogger("PFSolver");

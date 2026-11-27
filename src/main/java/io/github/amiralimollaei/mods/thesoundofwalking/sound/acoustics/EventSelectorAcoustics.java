@@ -1,8 +1,8 @@
-package eu.ha3.presencefootsteps.sound.acoustics;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics;
 
-import eu.ha3.presencefootsteps.sound.Options;
-import eu.ha3.presencefootsteps.sound.State;
-import eu.ha3.presencefootsteps.sound.player.SoundPlayer;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.Options;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.State;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.player.SoundPlayer;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.LivingEntity;
 

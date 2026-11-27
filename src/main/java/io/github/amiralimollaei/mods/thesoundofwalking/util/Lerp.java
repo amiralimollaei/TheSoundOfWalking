@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.util;
+package io.github.amiralimollaei.mods.thesoundofwalking.util;
 
 import net.minecraft.util.Mth;
 

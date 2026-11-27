@@ -1,25 +1,23 @@
-package eu.ha3.presencefootsteps.sound.player;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.player;
 
 import java.util.Random;
 
 import com.google.gson.JsonObject;
 
-import eu.ha3.presencefootsteps.sound.Isolator;
-import eu.ha3.presencefootsteps.sound.pack.LegacySoundPack;
-import eu.ha3.presencefootsteps.sound.pack.SoundPack;
-import eu.ha3.presencefootsteps.util.PlayerUtil;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.Isolator;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.PlayerUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import eu.ha3.presencefootsteps.sound.Options;
-import eu.ha3.presencefootsteps.sound.SoundEngine;
-import eu.ha3.presencefootsteps.sound.StepSoundSource;
-import eu.ha3.presencefootsteps.sound.generator.StepSoundGenerator;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.Options;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.StepSoundSource;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.StepSoundGenerator;
 
 /**
  * A Library that can also play sounds and default footsteps.

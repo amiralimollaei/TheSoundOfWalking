@@ -1,9 +1,9 @@
-package eu.ha3.presencefootsteps.mixins;
+package io.github.amiralimollaei.mods.thesoundofwalking.mixins;
 
 //? if 1.21.1 {
 /*import java.util.List;
 
-import eu.ha3.presencefootsteps.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.DebugScreenOverlay;
 import org.spongepowered.asm.mixin.Mixin;

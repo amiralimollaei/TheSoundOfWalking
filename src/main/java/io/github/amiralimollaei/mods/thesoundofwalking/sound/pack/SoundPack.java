@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.sound.pack;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.pack;
 
 import java.io.Reader;
 import java.util.function.BiConsumer;
@@ -11,8 +11,8 @@ import org.jetbrains.annotations.Nullable;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
 
-import eu.ha3.presencefootsteps.PresenceFootsteps;
-import eu.ha3.presencefootsteps.sound.acoustics.Acoustic;
+import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.Acoustic;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.resources.Identifier;
 

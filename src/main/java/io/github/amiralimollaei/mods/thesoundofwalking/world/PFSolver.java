@@ -1,8 +1,8 @@
-package eu.ha3.presencefootsteps.world;
+package io.github.amiralimollaei.mods.thesoundofwalking.world;
 
-import eu.ha3.presencefootsteps.compat.ContraptionCollidable;
-import eu.ha3.presencefootsteps.sound.SoundEngine;
-import eu.ha3.presencefootsteps.util.PlayerUtil;
+import io.github.amiralimollaei.mods.thesoundofwalking.compat.ContraptionCollidable;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.PlayerUtil;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.core.BlockPos;

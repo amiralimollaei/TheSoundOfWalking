@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.sound.acoustics;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics;
 
 import java.util.Map;
 import java.util.function.BiFunction;
@@ -12,9 +12,9 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 
-import eu.ha3.presencefootsteps.sound.Options;
-import eu.ha3.presencefootsteps.sound.State;
-import eu.ha3.presencefootsteps.sound.player.SoundPlayer;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.Options;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.State;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.player.SoundPlayer;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMaps;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.world.entity.LivingEntity;

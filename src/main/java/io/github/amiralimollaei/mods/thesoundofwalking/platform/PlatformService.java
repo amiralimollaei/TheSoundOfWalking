@@ -1,10 +1,10 @@
-package eu.ha3.presencefootsteps.platform;
+package io.github.amiralimollaei.mods.thesoundofwalking.platform;
 
 import java.nio.file.Path;
 import java.util.function.Consumer;
 
-import eu.ha3.presencefootsteps.PFDebugHud;
-import eu.ha3.presencefootsteps.sound.SoundEngine;
+import io.github.amiralimollaei.mods.thesoundofwalking.PFDebugHud;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;

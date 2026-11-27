@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.util;
+package io.github.amiralimollaei.mods.thesoundofwalking.util;
 
 import java.util.Random;
 
@@ -7,7 +7,7 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import eu.ha3.presencefootsteps.sound.Options;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.Options;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.Mth;
 

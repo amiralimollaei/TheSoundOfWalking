@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.config;
+package io.github.amiralimollaei.mods.thesoundofwalking.config;
 
 import java.util.Locale;
 import java.util.function.Predicate;

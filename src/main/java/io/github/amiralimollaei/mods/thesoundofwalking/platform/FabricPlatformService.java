@@ -1,11 +1,11 @@
-package eu.ha3.presencefootsteps.platform;
+package io.github.amiralimollaei.mods.thesoundofwalking.platform;
 
 //? if fabric {
 import java.nio.file.Path;
 import java.util.function.Consumer;
 
-import eu.ha3.presencefootsteps.PFDebugHud;
-import eu.ha3.presencefootsteps.sound.SoundEngine;
+import io.github.amiralimollaei.mods.thesoundofwalking.PFDebugHud;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 //? if >1.21.1 {
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;

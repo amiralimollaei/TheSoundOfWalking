@@ -1,13 +1,13 @@
-package eu.ha3.presencefootsteps.sound.generator;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.generator;
 
-import eu.ha3.presencefootsteps.sound.State;
-import eu.ha3.presencefootsteps.util.MathUtil;
-import eu.ha3.presencefootsteps.world.SoundsKey;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.State;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.MathUtil;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.SoundsKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import eu.ha3.presencefootsteps.config.Variator;
-import eu.ha3.presencefootsteps.sound.Options;
-import eu.ha3.presencefootsteps.sound.SoundEngine;
+import io.github.amiralimollaei.mods.thesoundofwalking.config.Variator;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.Options;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 
 class WingedStepSoundGenerator extends TerrestrialStepSoundGenerator {
     protected boolean isFalling = false;

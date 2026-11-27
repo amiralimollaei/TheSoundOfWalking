@@ -1,11 +1,11 @@
-package eu.ha3.presencefootsteps.sound.player;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.player;
 
 import java.util.List;
 import java.util.Random;
 
-import eu.ha3.presencefootsteps.PresenceFootsteps;
-import eu.ha3.presencefootsteps.sound.Options;
-import eu.ha3.presencefootsteps.util.MathUtil;
+import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.Options;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.MathUtil;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.entity.LivingEntity;
 

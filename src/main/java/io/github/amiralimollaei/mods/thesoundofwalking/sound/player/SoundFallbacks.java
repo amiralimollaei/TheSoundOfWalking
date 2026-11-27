@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.sound.player;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.player;
 
 import java.util.ArrayDeque;
 import java.util.HashMap;
@@ -8,9 +8,9 @@ import java.util.Map;
 
 import com.mojang.serialization.Codec;
 
-import eu.ha3.presencefootsteps.PresenceFootsteps;
-import eu.ha3.presencefootsteps.sound.pack.SoundPack;
-import eu.ha3.presencefootsteps.sound.pack.SoundPack.SoundEvents;
+import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack.SoundEvents;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.resources.Identifier;
 

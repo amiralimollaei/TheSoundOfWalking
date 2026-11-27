@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.world;
+package io.github.amiralimollaei.mods.thesoundofwalking.world;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;

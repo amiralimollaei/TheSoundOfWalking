@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps;
+package io.github.amiralimollaei.mods.thesoundofwalking;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -20,12 +20,12 @@ import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 
-import eu.ha3.presencefootsteps.config.EntitySelector;
-import eu.ha3.presencefootsteps.sound.acoustics.Acoustic;
-import eu.ha3.presencefootsteps.sound.acoustics.AcousticsFile;
-import eu.ha3.presencefootsteps.sound.generator.Locomotion;
-import eu.ha3.presencefootsteps.util.BlockReport;
-import eu.ha3.presencefootsteps.util.ResourceUtils;
+import io.github.amiralimollaei.mods.thesoundofwalking.config.EntitySelector;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.Acoustic;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.AcousticsFile;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.BlockReport;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.ResourceUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;

@@ -1,12 +1,12 @@
-package eu.ha3.presencefootsteps.mixins;
+package io.github.amiralimollaei.mods.thesoundofwalking.mixins;
 
 import java.util.Optional;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-import eu.ha3.presencefootsteps.sound.SoundEngine;
-import eu.ha3.presencefootsteps.sound.StepSoundSource;
-import eu.ha3.presencefootsteps.sound.generator.StepSoundGenerator;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.StepSoundSource;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.StepSoundGenerator;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 

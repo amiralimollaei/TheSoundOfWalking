@@ -1,8 +1,8 @@
-package eu.ha3.presencefootsteps.sound.generator;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.generator;
 
-import eu.ha3.presencefootsteps.config.Variator;
-import eu.ha3.presencefootsteps.sound.State;
-import eu.ha3.presencefootsteps.util.PlayerUtil;
+import io.github.amiralimollaei.mods.thesoundofwalking.config.Variator;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.State;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.PlayerUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.util.Mth;

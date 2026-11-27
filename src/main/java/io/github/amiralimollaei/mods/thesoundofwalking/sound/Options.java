@@ -1,6 +1,6 @@
-package eu.ha3.presencefootsteps.sound;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound;
 
-import eu.ha3.presencefootsteps.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
 
 public interface Options {
     Options EMPTY = new Options() {

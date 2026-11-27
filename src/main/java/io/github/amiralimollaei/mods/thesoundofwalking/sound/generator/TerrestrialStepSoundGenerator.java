@@ -1,21 +1,21 @@
-package eu.ha3.presencefootsteps.sound.generator;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.generator;
 
 import org.jetbrains.annotations.Nullable;
 import com.google.common.base.MoreObjects;
 
-import eu.ha3.presencefootsteps.config.Variator;
-import eu.ha3.presencefootsteps.mixins.ILivingEntity;
-import eu.ha3.presencefootsteps.sound.State;
-import eu.ha3.presencefootsteps.util.Lerp;
-import eu.ha3.presencefootsteps.util.PlayerUtil;
-import eu.ha3.presencefootsteps.sound.Options;
-import eu.ha3.presencefootsteps.sound.SoundEngine;
-import eu.ha3.presencefootsteps.world.Association;
-import eu.ha3.presencefootsteps.world.AssociationPool;
-import eu.ha3.presencefootsteps.world.BiomeVarianceLookup;
-import eu.ha3.presencefootsteps.world.Solver;
-import eu.ha3.presencefootsteps.world.SoundsKey;
-import eu.ha3.presencefootsteps.world.Substrates;
+import io.github.amiralimollaei.mods.thesoundofwalking.config.Variator;
+import io.github.amiralimollaei.mods.thesoundofwalking.mixins.ILivingEntity;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.State;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.Lerp;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.PlayerUtil;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.Options;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.Association;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.AssociationPool;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.BiomeVarianceLookup;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.Solver;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.SoundsKey;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.Substrates;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.core.BlockPos;
 //? if >1.21.1 {

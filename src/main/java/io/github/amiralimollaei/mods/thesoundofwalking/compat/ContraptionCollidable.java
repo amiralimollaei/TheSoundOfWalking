@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.compat;
+package io.github.amiralimollaei.mods.thesoundofwalking.compat;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;

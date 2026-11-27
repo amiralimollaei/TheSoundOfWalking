@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps;
+package io.github.amiralimollaei.mods.thesoundofwalking;
 
 //? if fabric {
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;

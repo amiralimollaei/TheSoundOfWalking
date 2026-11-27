@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.world;
+package io.github.amiralimollaei.mods.thesoundofwalking.world;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -9,7 +9,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import eu.ha3.presencefootsteps.util.JsonObjectWriter;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.JsonObjectWriter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.SoundType;
 

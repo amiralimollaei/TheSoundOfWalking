@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.sound.pack;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.pack;
 
 import java.util.Comparator;
 import java.util.HashMap;
@@ -11,9 +11,9 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
-import eu.ha3.presencefootsteps.PresenceFootsteps;
-import eu.ha3.presencefootsteps.sound.acoustics.AcousticsFile;
-import eu.ha3.presencefootsteps.util.ResourceUtils.Layer;
+import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.AcousticsFile;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.ResourceUtils.Layer;
 import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundEventRegistration;
 import net.minecraft.client.resources.sounds.SoundEventRegistrationSerializer;

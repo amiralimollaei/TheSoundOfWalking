@@ -1,8 +1,8 @@
-package eu.ha3.presencefootsteps.sound.player;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.player;
 
 import java.util.Random;
 
-import eu.ha3.presencefootsteps.sound.Options;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.Options;
 import net.minecraft.world.entity.LivingEntity;
 
 public interface SoundPlayer {

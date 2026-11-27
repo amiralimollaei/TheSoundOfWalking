@@ -1,9 +1,9 @@
-package eu.ha3.presencefootsteps.world;
+package io.github.amiralimollaei.mods.thesoundofwalking.world;
 
-import eu.ha3.presencefootsteps.PFConfig;
-import eu.ha3.presencefootsteps.PresenceFootsteps;
-import eu.ha3.presencefootsteps.sound.generator.Locomotion;
-import eu.ha3.presencefootsteps.util.JsonObjectWriter;
+import io.github.amiralimollaei.mods.thesoundofwalking.PFConfig;
+import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.JsonObjectWriter;
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;

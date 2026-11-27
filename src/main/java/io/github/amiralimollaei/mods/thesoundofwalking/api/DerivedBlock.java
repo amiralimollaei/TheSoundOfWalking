@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.api;
+package io.github.amiralimollaei.mods.thesoundofwalking.api;
 
 import org.jetbrains.annotations.Nullable;
 

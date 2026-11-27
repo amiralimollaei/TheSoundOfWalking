@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.world;
+package io.github.amiralimollaei.mods.thesoundofwalking.world;
 
 import java.util.Locale;
 import java.util.stream.Stream;

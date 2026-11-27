@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.util;
+package io.github.amiralimollaei.mods.thesoundofwalking.util;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -7,8 +7,8 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import com.google.gson.stream.JsonWriter;
-import eu.ha3.presencefootsteps.PresenceFootsteps;
-import eu.ha3.presencefootsteps.platform.PlatformService;
+import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.platform.PlatformService;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;

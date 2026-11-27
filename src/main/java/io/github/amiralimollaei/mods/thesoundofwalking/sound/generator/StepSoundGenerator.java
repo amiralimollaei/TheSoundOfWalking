@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.sound.generator;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.generator;
 
 /**
  * Has the ability to generate footsteps based on a Player.

@@ -65,10 +65,10 @@ metadata = metadata.collectEntries { key, value ->
 def escapedName = metadata.name
 
 def runtimeMetadata = [ID: modId, NAME: modDisplayName, VERSION: releaseVersion]
-def generatedMetadataDir = layout.buildDirectory.dir('generated/sources/modMetadata/java/main')
+def generatedMetadataDir = layout.buildDirectory.dir('generated/sources/theSoundOfWalkingMetadata/java/main')
 def generateModMetadata = tasks.register('generateModMetadata') {
     inputs.properties(runtimeMetadata)
-    def outputFile = generatedMetadataDir.map { it.file('eu/ha3/presencefootsteps/ModMetadata.java') }
+    def outputFile = generatedMetadataDir.map { it.file('io/github/amiralimollaei/mods/thesoundofwalking/ModMetadata.java') }
     outputs.file(outputFile)
     doLast {
         def file = outputFile.get().asFile
@@ -76,7 +76,7 @@ def generateModMetadata = tasks.register('generateModMetadata') {
         def constants = runtimeMetadata.collect { key, value ->
             "    static final String ${key} = ${JsonOutput.toJson(value)};"
         }.join('\n')
-        file.setText("""package eu.ha3.presencefootsteps;
+        file.setText("""package io.github.amiralimollaei.mods.thesoundofwalking;
 
 final class ModMetadata {
 ${constants}

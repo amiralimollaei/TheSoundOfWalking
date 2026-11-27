@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.mixins;
+package io.github.amiralimollaei.mods.thesoundofwalking.mixins;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;

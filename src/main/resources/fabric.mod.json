@@ -16,10 +16,10 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "eu.ha3.presencefootsteps.PFFabricClient"
+      "io.github.amiralimollaei.mods.thesoundofwalking.PFFabricClient"
     ],
     "modmenu": [
-      "eu.ha3.presencefootsteps.PFModMenuFactory"
+      "io.github.amiralimollaei.mods.thesoundofwalking.PFModMenuFactory"
     ]
   },
   "mixins": [

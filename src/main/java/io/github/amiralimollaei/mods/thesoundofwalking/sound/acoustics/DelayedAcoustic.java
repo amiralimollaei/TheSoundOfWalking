@@ -1,14 +1,14 @@
-package eu.ha3.presencefootsteps.sound.acoustics;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics;
 
 import java.util.function.Consumer;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import eu.ha3.presencefootsteps.sound.Options;
-import eu.ha3.presencefootsteps.sound.State;
-import eu.ha3.presencefootsteps.sound.player.SoundPlayer;
-import eu.ha3.presencefootsteps.util.Period;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.Options;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.State;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.player.SoundPlayer;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.Period;
 import net.minecraft.world.entity.LivingEntity;
 
 record DelayedAcoustic(

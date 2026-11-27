@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.world;
+package io.github.amiralimollaei.mods.thesoundofwalking.world;
 
 import java.io.IOException;
 import java.util.Map;
@@ -6,7 +6,7 @@ import java.util.Optional;
 
 import com.google.gson.JsonObject;
 
-import eu.ha3.presencefootsteps.util.JsonObjectWriter;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.JsonObjectWriter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;

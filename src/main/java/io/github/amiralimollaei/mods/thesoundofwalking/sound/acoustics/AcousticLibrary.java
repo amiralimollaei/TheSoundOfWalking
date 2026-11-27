@@ -1,12 +1,12 @@
-package eu.ha3.presencefootsteps.sound.acoustics;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics;
 
 import java.util.Set;
 import java.util.function.BiConsumer;
 
-import eu.ha3.presencefootsteps.sound.Options;
-import eu.ha3.presencefootsteps.sound.State;
-import eu.ha3.presencefootsteps.world.Association;
-import eu.ha3.presencefootsteps.world.SoundsKey;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.Options;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.State;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.Association;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.SoundsKey;
 import net.minecraft.world.entity.LivingEntity;
 
 public interface AcousticLibrary {

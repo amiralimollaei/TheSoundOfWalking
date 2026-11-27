@@ -1,8 +1,8 @@
-package eu.ha3.presencefootsteps.sound.generator;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.generator;
 
 import java.util.Random;
 
-import eu.ha3.presencefootsteps.sound.State;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.State;
 import net.minecraft.world.entity.LivingEntity;
 
 public class QuadrupedModifier extends Modifier<TerrestrialStepSoundGenerator> {

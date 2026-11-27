@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.sound.player;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.player;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -11,12 +11,12 @@ import java.util.TreeSet;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
-import eu.ha3.presencefootsteps.sound.Isolator;
-import eu.ha3.presencefootsteps.sound.pack.SoundPack.SoundEvents;
-import eu.ha3.presencefootsteps.world.Lookup;
-import eu.ha3.presencefootsteps.world.PrimitiveLookup;
-import eu.ha3.presencefootsteps.world.SoundsKey;
-import eu.ha3.presencefootsteps.world.Substrates;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.Isolator;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack.SoundEvents;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.Lookup;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.PrimitiveLookup;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.SoundsKey;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.Substrates;
 import net.minecraft.client.sounds.SoundManager;
 //? if >1.21.1 {
 import net.minecraft.core.component.DataComponents;

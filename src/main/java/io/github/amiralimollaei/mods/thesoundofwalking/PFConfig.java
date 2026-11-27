@@ -1,10 +1,10 @@
-package eu.ha3.presencefootsteps;
+package io.github.amiralimollaei.mods.thesoundofwalking;
 
 import java.nio.file.Path;
 import java.util.Set;
-import eu.ha3.presencefootsteps.config.EntitySelector;
-import eu.ha3.presencefootsteps.config.JsonFile;
-import eu.ha3.presencefootsteps.sound.generator.Locomotion;
+import io.github.amiralimollaei.mods.thesoundofwalking.config.EntitySelector;
+import io.github.amiralimollaei.mods.thesoundofwalking.config.JsonFile;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
 import net.minecraft.CrashReportCategory;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;

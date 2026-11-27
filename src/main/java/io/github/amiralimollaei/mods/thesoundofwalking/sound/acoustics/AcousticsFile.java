@@ -1,10 +1,10 @@
-package eu.ha3.presencefootsteps.sound.acoustics;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
-import eu.ha3.presencefootsteps.PresenceFootsteps;
-import eu.ha3.presencefootsteps.util.Range;
+import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.Range;
 import net.minecraft.resources.Identifier;
 
 import java.io.Reader;

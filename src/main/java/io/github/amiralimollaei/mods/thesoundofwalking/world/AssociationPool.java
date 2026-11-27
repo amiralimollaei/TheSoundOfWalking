@@ -1,7 +1,7 @@
-package eu.ha3.presencefootsteps.world;
+package io.github.amiralimollaei.mods.thesoundofwalking.world;
 
-import eu.ha3.presencefootsteps.api.DerivedBlock;
-import eu.ha3.presencefootsteps.sound.SoundEngine;
+import io.github.amiralimollaei.mods.thesoundofwalking.api.DerivedBlock;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;

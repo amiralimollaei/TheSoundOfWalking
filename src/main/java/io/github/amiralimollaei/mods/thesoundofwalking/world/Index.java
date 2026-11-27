@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.world;
+package io.github.amiralimollaei.mods.thesoundofwalking.world;
 
 import java.io.Reader;
 import java.util.function.Consumer;
@@ -7,7 +7,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
-import eu.ha3.presencefootsteps.util.BlockReport.Reportable;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.BlockReport.Reportable;
 import net.minecraft.resources.Identifier;
 
 public interface Index<K, V> extends Reportable {

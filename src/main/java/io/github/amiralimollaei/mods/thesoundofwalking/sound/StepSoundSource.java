@@ -1,11 +1,11 @@
-package eu.ha3.presencefootsteps.sound;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound;
 
 import java.util.Optional;
 
-import eu.ha3.presencefootsteps.PresenceFootsteps;
-import eu.ha3.presencefootsteps.sound.generator.Locomotion;
-import eu.ha3.presencefootsteps.sound.generator.StepSoundGenerator;
-import eu.ha3.presencefootsteps.util.PlayerUtil;
+import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.StepSoundGenerator;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.PlayerUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;

@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.sound;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound;
 
 import java.io.Reader;
 import java.util.HashMap;
@@ -12,17 +12,17 @@ import java.util.stream.Stream;
 
 import com.google.gson.JsonObject;
 
-import eu.ha3.presencefootsteps.PFConfig;
-import eu.ha3.presencefootsteps.PresenceFootsteps;
-import eu.ha3.presencefootsteps.sound.acoustics.Acoustic;
-import eu.ha3.presencefootsteps.sound.pack.SoundPack;
-import eu.ha3.presencefootsteps.sound.pack.SoundPack.ConfigLayer;
-import eu.ha3.presencefootsteps.sound.player.SoundPlayer;
-import eu.ha3.presencefootsteps.world.GolemLookup;
-import eu.ha3.presencefootsteps.world.Lookup;
-import eu.ha3.presencefootsteps.world.PrimitiveLookup;
-import eu.ha3.presencefootsteps.world.SoundsKey;
-import eu.ha3.presencefootsteps.world.StateLookup;
+import io.github.amiralimollaei.mods.thesoundofwalking.PFConfig;
+import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.Acoustic;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack.ConfigLayer;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.player.SoundPlayer;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.GolemLookup;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.Lookup;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.PrimitiveLookup;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.SoundsKey;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.StateLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;

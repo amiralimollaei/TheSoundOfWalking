@@ -1,4 +1,4 @@
-package eu.ha3.presencefootsteps.sound;
+package io.github.amiralimollaei.mods.thesoundofwalking.sound;
 
 import java.util.Comparator;
 import java.util.HashSet;
@@ -9,7 +9,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.stream.Stream;
 
-import eu.ha3.presencefootsteps.sound.pack.SoundPack;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack;
 import net.minecraft.client.sounds.SoundManager;
 import org.jetbrains.annotations.Nullable;
 
@@ -17,12 +17,12 @@ import com.google.gson.JsonObject;
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Unit;
 
-import eu.ha3.presencefootsteps.PFConfig;
-import eu.ha3.presencefootsteps.PresenceFootsteps;
-import eu.ha3.presencefootsteps.sound.pack.LegacySoundPack;
-import eu.ha3.presencefootsteps.sound.player.ImmediateSoundPlayer;
-import eu.ha3.presencefootsteps.util.PlayerUtil;
-import eu.ha3.presencefootsteps.world.Solver;
+import io.github.amiralimollaei.mods.thesoundofwalking.PFConfig;
+import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.LegacySoundPack;
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.player.ImmediateSoundPlayer;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.PlayerUtil;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.Solver;
 import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;
@@ -56,7 +56,7 @@ import net.minecraft.world.entity.monster.Shulker;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
-import eu.ha3.presencefootsteps.world.PFSolver;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.PFSolver;
 
 //? if 1.21.1 && fabric {
 /*public class SoundEngine implements net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener {*/
