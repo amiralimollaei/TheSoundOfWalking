@@ -8,6 +8,8 @@ import io.github.amiralimollaei.mods.thesoundofwalking.sound.Options;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.MathUtil;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
 public class DelayedSoundPlayer implements SoundPlayer {
     private static final boolean USING_LATENESS = true;
@@ -21,7 +23,8 @@ public class DelayedSoundPlayer implements SoundPlayer {
 
     private final SoundPlayer immediate;
 
-    private long nextPlayTime;
+    private @Nullable Level level;
+    private long nextPlayTime = Long.MAX_VALUE;
     private long currentTime;
 
     public DelayedSoundPlayer(SoundPlayer immediate) {
@@ -39,20 +42,37 @@ public class DelayedSoundPlayer implements SoundPlayer {
             immediate.playSound(location, soundName, volume, pitch, options);
             return;
         }
+        if (location.isRemoved()) {
+            return;
+        }
+        resetForLevel(location.level());
         pending.add(new PendingSound(location, soundName, volume, pitch, options));
     }
 
     @Override
-    public void think() {
+    public void think(@Nullable Level level, boolean playSounds) {
+        resetForLevel(level);
+        if (!playSounds || pending.isEmpty()) {
+            return;
+        }
+
         currentTime = System.currentTimeMillis();
 
-        if (pending.isEmpty() || currentTime < nextPlayTime) {
+        if (currentTime < nextPlayTime) {
             return;
         }
 
         nextPlayTime = Long.MAX_VALUE;
 
         pending.removeIf(PendingSound::tick);
+    }
+
+    private void resetForLevel(@Nullable Level level) {
+        if (this.level != level) {
+            pending.clear();
+            nextPlayTime = Long.MAX_VALUE;
+            this.level = level;
+        }
     }
 
     private class PendingSound {
@@ -82,6 +102,9 @@ public class DelayedSoundPlayer implements SoundPlayer {
         }
 
         public boolean tick() {
+            if (location.isRemoved() || location.level() != level) {
+                return true;
+            }
             switch (nextState(currentTime)) {
                 case PLAYING:
                     immediate.playSound(location, soundName, volume, pitch, options);
@@ -89,7 +112,7 @@ public class DelayedSoundPlayer implements SoundPlayer {
                 case SKIPPING:
                     return true;
                 default:
-                    nextPlayTime = timeToPlay;
+                    nextPlayTime = Math.min(nextPlayTime, timeToPlay);
                     return false;
             }
         }

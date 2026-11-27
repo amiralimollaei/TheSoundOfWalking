@@ -9,6 +9,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.Association;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.SoundsKey;
 
@@ -104,7 +106,7 @@ public class AcousticsPlayer implements AcousticLibrary {
     }
 
     @Override
-    public void think() {
-        soundPlayer.think();
+    public void think(@Nullable Level level, boolean playSounds) {
+        soundPlayer.think(level, playSounds);
     }
 }

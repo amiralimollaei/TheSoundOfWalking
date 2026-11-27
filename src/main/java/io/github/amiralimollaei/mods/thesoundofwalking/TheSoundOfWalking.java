@@ -1,7 +1,6 @@
 package io.github.amiralimollaei.mods.thesoundofwalking;
 
 import java.nio.file.Path;
-import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import net.minecraft.ChatFormatting;
@@ -97,7 +96,7 @@ public class TheSoundOfWalking {
     }
 
     private void onTick(Minecraft client) {
-        Optional.ofNullable(client.player).filter(e -> !e.isRemoved()).ifPresent(cameraEntity -> {
+        if (client.player != null && !client.player.isRemoved()) {
             //? if >=26.2 {
             if (client.gui.screen() == null) {
             //?} else {
@@ -112,9 +111,8 @@ public class TheSoundOfWalking {
                 }
                 toggler.accept(toggleKeyBinding.isDown());
             }
-
-            engine.onFrame(client, cameraEntity);
-        });
+        }
+        engine.onFrame(client);
     }
 
     void onEnabledStateChange(boolean enabled) {

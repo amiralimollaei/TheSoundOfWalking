@@ -151,9 +151,9 @@ public class SoundEngine implements PreparableReloadListener {
                 && (PlayerUtil.isUnpublishedSingleplayer(client) || config.getEnabledMP());
     }
 
-    private Stream<? extends Entity> getTargets(final Entity cameraEntity) {
+    private Stream<? extends Entity> getTargets(final Entity localPlayer) {
         var golems = getIsolator().golems();
-        final List<? extends Entity> entities = cameraEntity.level().getEntities((Entity)null, cameraEntity.getBoundingBox().inflate(16), e -> {
+        final List<? extends Entity> entities = localPlayer.level().getEntities((Entity)null, localPlayer.getBoundingBox().inflate(16), e -> {
             return e instanceof LivingEntity
                     && !config.isIgnoredForFootsteps(e.getType())
                     //? if >1.21.1 {
@@ -169,11 +169,11 @@ public class SoundEngine implements PreparableReloadListener {
                         && !e.isPassenger()
                         && !((LivingEntity)e).isSleeping()
                         && (!(e instanceof Player) || !e.isSpectator())
-                        && e.distanceToSqr(cameraEntity) <= 256
+                        && e.distanceToSqr(localPlayer) <= 256
                         && config.getEntitySelector().test(e);
         });
 
-        final Comparator<Entity> nearest = Comparator.comparingDouble(e -> e.distanceToSqr(cameraEntity));
+        final Comparator<Entity> nearest = Comparator.comparingDouble(e -> e.distanceToSqr(localPlayer));
 
         if (entities.size() < config.getMaxSteppingEntities()) {
             return entities.stream();
@@ -181,15 +181,17 @@ public class SoundEngine implements PreparableReloadListener {
         Set<Integer> alreadyVisited = new HashSet<>();
         return entities.stream()
             .sorted(nearest)
-                    // Always play sounds for players and the entities closest to the camera
+                    // Always play sounds for players and the entities closest to the local player
                         // If multiple entities share the same block, only play sounds for one of each distinct type
-            .filter(e -> e == cameraEntity || e instanceof Player || (alreadyVisited.size() < config.getMaxSteppingEntities() && alreadyVisited.add(Objects.hash(e.getType(), e.blockPosition()))));
+            .filter(e -> e == localPlayer || e instanceof Player || (alreadyVisited.size() < config.getMaxSteppingEntities() && alreadyVisited.add(Objects.hash(e.getType(), e.blockPosition()))));
     }
 
-    public void onFrame(Minecraft client, Entity cameraEntity) {
-        if (isRunning(client)) {
-            var isolator = getIsolator();
-            getTargets(cameraEntity).forEach(e -> {
+    public void onFrame(Minecraft client) {
+        var isolator = getIsolator();
+        var player = client.player;
+        boolean running = player != null && !player.isRemoved() && isRunning(client);
+        if (running) {
+            getTargets(player).forEach(e -> {
                 try {
                     ((StepSoundSource) e).getStepGenerator(this).ifPresent(generator -> {
                         generator.generateFootsteps();
@@ -208,9 +210,8 @@ public class SoundEngine implements PreparableReloadListener {
                     throw new ReportedException(report);
                 }
             });
-
-            isolator.acoustics().think(); // Delayed sounds
         }
+        isolator.acoustics().think(client.level, running);
     }
 
     public boolean onSoundRecieved(ClientboundSoundPacket packet) {

@@ -8,6 +8,8 @@ import io.github.amiralimollaei.mods.thesoundofwalking.sound.State;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.Association;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.SoundsKey;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
 public interface AcousticLibrary {
     /**
@@ -21,5 +23,5 @@ public interface AcousticLibrary {
 
     void playAcoustic(LivingEntity location, SoundsKey acousticName, State event, Options options);
 
-    void think();
+    void think(@Nullable Level level, boolean playSounds);
 }
