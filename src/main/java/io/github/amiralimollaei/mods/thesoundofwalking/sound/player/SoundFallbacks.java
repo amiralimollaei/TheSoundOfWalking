@@ -8,14 +8,14 @@ import java.util.Map;
 
 import com.mojang.serialization.Codec;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack.SoundEvents;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.resources.Identifier;
 
 final class SoundFallbacks {
-    private static final Identifier FILE = PresenceFootsteps.id("config/soundfallbacks.json");
+    private static final Identifier FILE = TheSoundOfWalking.id("config/soundfallbacks.json");
     private static final Codec<Map<Identifier, List<Identifier>>> CODEC = Codec.unboundedMap(
             Identifier.CODEC, Identifier.CODEC.listOf()
     );
@@ -85,10 +85,10 @@ final class SoundFallbacks {
             } else {
                 Identifier selected = findFallback(requested, manager);
                 if (selected == null) {
-                    PresenceFootsteps.logger.warn("No playable sound fallback for {}", requested);
+                    TheSoundOfWalking.logger.warn("No playable sound fallback for {}", requested);
                     entry.resolved = requested; // leave missing-sound handling to Minecraft
                 } else {
-                    PresenceFootsteps.logger.info("Sound fallback: {} -> {}", requested, selected);
+                    TheSoundOfWalking.logger.info("Sound fallback: {} -> {}", requested, selected);
                     entry.resolved = selected;
                 }
             }

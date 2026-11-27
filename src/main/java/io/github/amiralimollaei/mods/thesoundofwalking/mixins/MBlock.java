@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.api.DerivedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -24,7 +24,7 @@ abstract class MAbstractBlock extends BlockBehaviour implements DerivedBlock {
     public BlockState getBaseBlockState() {
         Block baseBlock = ((DerivedBlock.Settings)properties).getBaseBlock();
         if (baseBlock == null) {
-            baseBlock = PresenceFootsteps.getInstance().getEngine().getIsolator().heuristics().getMostSimilar((Block)(Object)this);
+            baseBlock = TheSoundOfWalking.getInstance().getEngine().getIsolator().heuristics().getMostSimilar((Block)(Object)this);
         }
         return (baseBlock == null ? Blocks.AIR : baseBlock).defaultBlockState();
     }

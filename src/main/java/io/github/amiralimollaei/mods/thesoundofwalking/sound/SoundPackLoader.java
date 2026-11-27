@@ -12,8 +12,8 @@ import java.util.stream.Stream;
 
 import com.google.gson.JsonObject;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PFConfig;
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.WalkingConfig;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.Acoustic;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack.ConfigLayer;
@@ -28,19 +28,19 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 
 final class SoundPackLoader {
-    private static final Identifier BLOCK_MAP = PresenceFootsteps.id("config/blockmap.json");
-    private static final Identifier BIOME_MAP = PresenceFootsteps.id("config/biomevariancemap.json");
-    private static final Identifier GOLEM_MAP = PresenceFootsteps.id("config/golemmap.json");
-    private static final Identifier LOCOMOTION_MAP = PresenceFootsteps.id("config/locomotionmap.json");
-    private static final Identifier PRIMITIVE_MAP = PresenceFootsteps.id("config/primitivemap.json");
-    private static final Identifier VARIATOR = PresenceFootsteps.id("config/variator.json");
+    private static final Identifier BLOCK_MAP = TheSoundOfWalking.id("config/blockmap.json");
+    private static final Identifier BIOME_MAP = TheSoundOfWalking.id("config/biomevariancemap.json");
+    private static final Identifier GOLEM_MAP = TheSoundOfWalking.id("config/golemmap.json");
+    private static final Identifier LOCOMOTION_MAP = TheSoundOfWalking.id("config/locomotionmap.json");
+    private static final Identifier PRIMITIVE_MAP = TheSoundOfWalking.id("config/primitivemap.json");
+    private static final Identifier VARIATOR = TheSoundOfWalking.id("config/variator.json");
 
-    private final PFConfig config;
+    private final WalkingConfig config;
     private final SoundPlayer soundPlayer;
     private Isolator active;
     private boolean hasData;
 
-    SoundPackLoader(PFConfig config, SoundPlayer soundPlayer) {
+    SoundPackLoader(WalkingConfig config, SoundPlayer soundPlayer) {
         this.config = config;
         this.soundPlayer = soundPlayer;
         clear();

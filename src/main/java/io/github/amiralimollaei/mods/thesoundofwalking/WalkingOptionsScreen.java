@@ -31,14 +31,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-class PFOptionsScreen {
+class WalkingOptionsScreen {
     public static final Component TITLE = Component.translatable("menu.the_sound_of_walking.title");
 
     Screen build(Screen parentScreen) {
-        PFConfig config = PresenceFootsteps.getInstance().getConfig();
+        WalkingConfig config = TheSoundOfWalking.getInstance().getConfig();
 
         return YetAnotherConfigLib.createBuilder()
-                .title(Component.translatable("%s (%s)", TITLE, PresenceFootsteps.getInstance().getOptionsKeyBinding().getTranslatedKeyMessage()))
+                .title(Component.translatable("%s (%s)", TITLE, TheSoundOfWalking.getInstance().getOptionsKeyBinding().getTranslatedKeyMessage()))
                 .category(ConfigCategory.createBuilder()
                         .name(TITLE)
                         .tooltip(Component.literal("Main options."))
@@ -138,7 +138,7 @@ class PFOptionsScreen {
                                         .available(Minecraft.getInstance().level != null)
                                         .action((screen, opt) -> {
                                             opt.setAvailable(false);
-                                            BlockReport.execute(PresenceFootsteps.getInstance().getEngine().getIsolator(), "report_concise", false)
+                                            BlockReport.execute(TheSoundOfWalking.getInstance().getEngine().getIsolator(), "report_concise", false)
                                                     .thenRun(() -> opt.setAvailable(true));
                                         })
                                         .build())
@@ -148,7 +148,7 @@ class PFOptionsScreen {
                                         .available(Minecraft.getInstance().level != null)
                                         .action((screen, opt) -> {
                                             opt.setAvailable(false);
-                                            BlockReport.execute(PresenceFootsteps.getInstance().getEngine().getIsolator(), "report_full", false)
+                                            BlockReport.execute(TheSoundOfWalking.getInstance().getEngine().getIsolator(), "report_full", false)
                                                     .thenRun(() -> opt.setAvailable(true));
                                         })
                                         .build())
@@ -157,7 +157,7 @@ class PFOptionsScreen {
                                         .description(OptionDescription.of(Component.translatable("menu.the_sound_of_walking.report.missing_sounds.tooltip")))
                                         .available(Minecraft.getInstance().level != null)
                                         .action((screen, opt) -> {
-                                            var report = PresenceFootsteps.getInstance().getEngine().missingSoundReport();
+                                            var report = TheSoundOfWalking.getInstance().getEngine().missingSoundReport();
                                             opt.setAvailable(false);
                                             BlockReport.execute(loc -> {
                                                 try (var writer = new JsonWriter(Files.newBufferedWriter(loc))) {
@@ -180,7 +180,7 @@ class PFOptionsScreen {
                                                     if (file != null) {
                                                         for (var acoustic : acoustics.entrySet()) {
                                                             Acoustic.CODEC.encodeStart(JsonOps.INSTANCE, acoustic.getValue()).resultOrPartial(error -> {
-                                                                PresenceFootsteps.logger.error("Error whilst exporting acoustic: {}", error);
+                                                                TheSoundOfWalking.logger.error("Error whilst exporting acoustic: {}", error);
                                                             }).ifPresent(json -> {
                                                                 try (var writer = new JsonWriter(Files.newBufferedWriter(loc.resolve(acoustic.getKey().toLowerCase(Locale.ROOT) + ".json")))) {
                                                                     //? if >1.21.1 {
@@ -190,7 +190,7 @@ class PFOptionsScreen {
                                                                     //?}
                                                                     Streams.write(json, writer);
                                                                 } catch (IOException e) {
-                                                                    PresenceFootsteps.logger.error("Error whilst exporting acoustics", e);
+                                                                    TheSoundOfWalking.logger.error("Error whilst exporting acoustics", e);
                                                                 }
                                                             });
                                                         }
@@ -202,7 +202,7 @@ class PFOptionsScreen {
                                 .build())
                         .build())
                 .save(() -> {
-                    PresenceFootsteps.getInstance().saveAndReloadConfig();
+                    TheSoundOfWalking.getInstance().saveAndReloadConfig();
                 })
                 .build()
                 .generateScreen(parentScreen);

@@ -20,7 +20,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class PFSolver implements Solver {
+public class BlockSoundSolver implements Solver {
     private static final double TRAP_DOOR_OFFSET = 0.1;
 
     private final SoundEngine engine;
@@ -28,7 +28,7 @@ public class PFSolver implements Solver {
     private long lastUpdateTime;
     private final Long2ObjectOpenHashMap<Association> associationCache = new Long2ObjectOpenHashMap<>();
 
-    public PFSolver(SoundEngine engine) {
+    public BlockSoundSolver(SoundEngine engine) {
         this.engine = engine;
     }
 

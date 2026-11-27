@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.Acoustic;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.resources.Identifier;
@@ -53,7 +53,7 @@ public interface SoundPack {
         }
 
         static String namespace(boolean local) {
-            return local ? PresenceFootsteps.MOD_ID : PresenceFootsteps.MOD_ID + "_mono";
+            return local ? TheSoundOfWalking.MOD_ID : TheSoundOfWalking.MOD_ID + "_mono";
         }
 
         static boolean isPlayable(Identifier id, SoundManager manager) {

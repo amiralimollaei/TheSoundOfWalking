@@ -29,15 +29,15 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
 //? if >1.21.1 {
-public class PFDebugHud implements DebugScreenEntry {
+public class WalkingDebugHud implements DebugScreenEntry {
 //?} else {
-/*public class PFDebugHud {*/
+/*public class WalkingDebugHud {*/
 //?}
-    public static final Identifier ID = PresenceFootsteps.id("hud");
+    public static final Identifier ID = TheSoundOfWalking.id("hud");
 
     private final SoundEngine engine;
 
-    PFDebugHud(SoundEngine engine) {
+    WalkingDebugHud(SoundEngine engine) {
         this.engine = engine;
     }
 
@@ -68,7 +68,7 @@ public class PFDebugHud implements DebugScreenEntry {
     //?}
 
     public List<String> statusLines(Minecraft client) {
-        PFConfig config = engine.getConfig();
+        WalkingConfig config = engine.getConfig();
 
         return List.of(
                 "",

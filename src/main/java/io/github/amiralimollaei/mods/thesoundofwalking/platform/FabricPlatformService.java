@@ -4,7 +4,7 @@ package io.github.amiralimollaei.mods.thesoundofwalking.platform;
 import java.nio.file.Path;
 import java.util.function.Consumer;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PFDebugHud;
+import io.github.amiralimollaei.mods.thesoundofwalking.WalkingDebugHud;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 //? if >1.21.1 {
@@ -47,13 +47,13 @@ final class FabricPlatformService implements PlatformService {
     //?}
 
     @Override
-    public void registerClientHooks(Consumer<Minecraft> onTick, SoundEngine engine, PFDebugHud debugHud,
+    public void registerClientHooks(Consumer<Minecraft> onTick, SoundEngine engine, WalkingDebugHud debugHud,
             KeyMapping optionsKey, KeyMapping toggleKey) {
         //? if >1.21.1 {
         KeyMappingHelper.registerKeyMapping(optionsKey);
         KeyMappingHelper.registerKeyMapping(toggleKey);
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(SoundEngine.ID, engine);
-        DebugScreenEntries.register(PFDebugHud.ID, debugHud);
+        DebugScreenEntries.register(WalkingDebugHud.ID, debugHud);
         //?} else {
         /*KeyBindingHelper.registerKeyBinding(optionsKey);
         KeyBindingHelper.registerKeyBinding(toggleKey);

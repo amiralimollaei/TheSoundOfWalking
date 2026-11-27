@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import com.google.gson.stream.JsonWriter;
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.platform.PlatformService;
 
 import net.minecraft.ChatFormatting;
@@ -36,7 +36,7 @@ public interface BlockReport {
         //?}
         return CompletableFuture.supplyAsync(() -> {
             try {
-                Path loc = getUniqueFileName(PlatformService.INSTANCE.getConfigDir().resolve(PresenceFootsteps.MOD_ID), baseName, ext);
+                Path loc = getUniqueFileName(PlatformService.INSTANCE.getConfigDir().resolve(TheSoundOfWalking.MOD_ID), baseName, ext);
                 action.accept(loc);
                 return loc;
             } catch (Exception e) {

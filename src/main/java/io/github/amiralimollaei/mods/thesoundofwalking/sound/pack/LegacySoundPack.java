@@ -11,7 +11,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.AcousticsFile;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.ResourceUtils.Layer;
 import net.minecraft.client.resources.sounds.Sound;
@@ -73,7 +73,7 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
         if (!hasLegacyResources) {
             return current.presets();
         }
-        var split = current.splitPresets(namespace -> namespace.equals(STEREO) || namespace.equals(PresenceFootsteps.MOD_ID));
+        var split = current.splitPresets(namespace -> namespace.equals(STEREO) || namespace.equals(TheSoundOfWalking.MOD_ID));
         return merge(current.config(LIBRARY_V2), split).flatMap(layer -> {
             if (layer.id().equals(LIBRARY_V2)) {
                 return upgradeLibraryV2(layer);

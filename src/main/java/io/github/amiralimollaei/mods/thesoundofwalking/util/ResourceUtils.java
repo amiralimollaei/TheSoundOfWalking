@@ -15,7 +15,7 @@ import com.google.gson.stream.JsonToken;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack.ConfigLayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
@@ -64,7 +64,7 @@ public interface ResourceUtils {
             try (Reader stream = resource.openAsReader()) {
                 return reader.read(stream);
             } catch (Exception e) {
-                PresenceFootsteps.logger.error("Error encountered loading resource {} from pack: {}", id, resource.sourcePackId(), e);
+                TheSoundOfWalking.logger.error("Error encountered loading resource {} from pack: {}", id, resource.sourcePackId(), e);
                 return null;
             }
         }

@@ -3,7 +3,7 @@ package io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.Range;
 import net.minecraft.resources.Identifier;
 
@@ -22,7 +22,7 @@ public record AcousticsFile (
         Range defaultPitch,
         String soundRoot
 ) {
-    public static final Identifier FILE_LOCATION = PresenceFootsteps.id("config/acoustics.json");
+    public static final Identifier FILE_LOCATION = TheSoundOfWalking.id("config/acoustics.json");
     private static final int ENGINE_VERSION = 2;
 
     @Deprecated
@@ -35,12 +35,12 @@ public record AcousticsFile (
                 try {
                     consumer.accept(element.getKey(), Acoustic.read(context, element.getValue(), "events"));
                 } catch (RuntimeException e) {
-                    PresenceFootsteps.logger.error("Error loading acoustic {}", element.getKey(), e);
+                    TheSoundOfWalking.logger.error("Error loading acoustic {}", element.getKey(), e);
                 }
             });
             return context;
         } catch (JsonParseException e) {
-            PresenceFootsteps.logger.error("Error whilst loading acoustics", e);
+            TheSoundOfWalking.logger.error("Error whilst loading acoustics", e);
         }
         return null;
     }

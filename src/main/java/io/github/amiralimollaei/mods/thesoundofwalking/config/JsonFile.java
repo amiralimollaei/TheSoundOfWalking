@@ -10,7 +10,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.InstanceCreator;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 
 /**
  * Very simple file loaded from and to json.
@@ -37,7 +37,7 @@ public abstract class JsonFile {
             try (Reader reader = Files.newBufferedReader(file)) {
                 load(reader);
             } catch (Exception e) {
-                PresenceFootsteps.logger.error("Invalid config", e);
+                TheSoundOfWalking.logger.error("Invalid config", e);
             }
         }
 

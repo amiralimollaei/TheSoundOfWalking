@@ -9,7 +9,7 @@ import net.minecraft.CrashReportCategory;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 
-public class PFConfig extends JsonFile {
+public class WalkingConfig extends JsonFile {
 
     private boolean disabled = false;
 
@@ -42,7 +42,7 @@ public class PFConfig extends JsonFile {
             Identifier.withDefaultNamespace("phantom")
     );
 
-    public PFConfig(Path file) {
+    public WalkingConfig(Path file) {
         super(file);
     }
 

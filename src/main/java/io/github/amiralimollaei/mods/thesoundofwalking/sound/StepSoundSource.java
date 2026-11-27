@@ -2,7 +2,7 @@ package io.github.amiralimollaei.mods.thesoundofwalking.sound;
 
 import java.util.Optional;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.StepSoundGenerator;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.PlayerUtil;
@@ -38,7 +38,7 @@ public interface StepSoundSource {
 
         @Override
         public boolean isStepBlocked() {
-            SoundEngine engine = PresenceFootsteps.getInstance().getEngine();
+            SoundEngine engine = TheSoundOfWalking.getInstance().getEngine();
 
             Minecraft client = Minecraft.getInstance();
             if (!PlayerUtil.isUnpublishedSingleplayer(client) && client.hasSingleplayerServer()) {

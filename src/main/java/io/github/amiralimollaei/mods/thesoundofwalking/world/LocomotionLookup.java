@@ -1,7 +1,7 @@
 package io.github.amiralimollaei.mods.thesoundofwalking.world;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PFConfig;
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.WalkingConfig;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.JsonObjectWriter;
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
@@ -23,9 +23,9 @@ import java.util.Map;
 public class LocomotionLookup implements Index<Entity, Locomotion> {
     private final Map<Identifier, Locomotion> values = new Object2ObjectLinkedOpenHashMap<>();
 
-    private final PFConfig config;
+    private final WalkingConfig config;
 
-    public LocomotionLookup(PFConfig config) {
+    public LocomotionLookup(WalkingConfig config) {
         this.config = config;
     }
 
@@ -43,7 +43,7 @@ public class LocomotionLookup implements Index<Entity, Locomotion> {
             Identifier id = Identifier.parse(key);
 
             if (!BuiltInRegistries.ENTITY_TYPE.containsKey(id)) {
-                PresenceFootsteps.logger.warn("Locomotion registered for unknown entity type " + id);
+                TheSoundOfWalking.logger.warn("Locomotion registered for unknown entity type " + id);
             }
 
             values.put(id, Locomotion.byName(value.getAsString().toUpperCase()));

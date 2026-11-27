@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 
@@ -22,7 +22,7 @@ public abstract class MClientPlayNetworkHandler {
             shift = Shift.BEFORE),
         cancellable = true)
     public void onHandleSoundEffect(ClientboundSoundPacket packet, CallbackInfo info) {
-        if (PresenceFootsteps.getInstance().getEngine().onSoundRecieved(packet)) {
+        if (TheSoundOfWalking.getInstance().getEngine().onSoundRecieved(packet)) {
             info.cancel();
         }
     }

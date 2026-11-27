@@ -17,8 +17,8 @@ import com.google.gson.JsonObject;
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Unit;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PFConfig;
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.WalkingConfig;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.LegacySoundPack;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.player.ImmediateSoundPlayer;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.PlayerUtil;
@@ -56,14 +56,14 @@ import net.minecraft.world.entity.monster.Shulker;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
-import io.github.amiralimollaei.mods.thesoundofwalking.world.PFSolver;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.BlockSoundSolver;
 
 //? if 1.21.1 && fabric {
 /*public class SoundEngine implements net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener {*/
 //?} else {
 public class SoundEngine implements PreparableReloadListener {
 //?}
-    public static final Identifier ID = PresenceFootsteps.id("sounds");
+    public static final Identifier ID = TheSoundOfWalking.id("sounds");
     private static final Set<Identifier> BLOCKED_PLAYER_SOUNDS = Set.of(
             //~ if >1.21.1 getLocation -> location
             SoundEvents.PLAYER_SWIM.location(),
@@ -75,14 +75,14 @@ public class SoundEngine implements PreparableReloadListener {
             SoundEvents.PLAYER_SMALL_FALL.location()
     );
 
-    private final Solver solver = new PFSolver(this);
+    private final Solver solver = new BlockSoundSolver(this);
     private final ImmediateSoundPlayer soundPlayer = new ImmediateSoundPlayer(this);
 
-    private final PFConfig config;
+    private final WalkingConfig config;
 
     private final SoundPackLoader packLoader;
 
-    public SoundEngine(PFConfig config) {
+    public SoundEngine(WalkingConfig config) {
         this.config = config;
         packLoader = new SoundPackLoader(config, soundPlayer);
     }
@@ -121,7 +121,7 @@ public class SoundEngine implements PreparableReloadListener {
         return solver;
     }
 
-    public PFConfig getConfig() {
+    public WalkingConfig getConfig() {
         return config;
     }
 

@@ -23,8 +23,8 @@ import io.github.amiralimollaei.mods.thesoundofwalking.platform.PlatformService;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.Edge;
 
-public class PresenceFootsteps {
-    public static final Logger logger = LogManager.getLogger("PFSolver");
+public class TheSoundOfWalking {
+    public static final Logger logger = LogManager.getLogger(ModMetadata.ID);
 
     //? if >1.21.1 {
     private static final KeyMapping.Category KEY_BINDING_CATEGORY = PlatformService.INSTANCE.createKeyMappingCategory(id("category"));
@@ -39,16 +39,16 @@ public class PresenceFootsteps {
         return Identifier.fromNamespaceAndPath(MOD_ID, name);
     }
 
-    private static PresenceFootsteps instance;
+    private static TheSoundOfWalking instance;
 
-    public static PresenceFootsteps getInstance() {
+    public static TheSoundOfWalking getInstance() {
         return instance;
     }
 
-    private final Path pfFolder = PlatformService.INSTANCE.getConfigDir().resolve(MOD_ID);
-    private final PFConfig config = new PFConfig(pfFolder.resolve("userconfig.json"));
+    private final Path configDir = PlatformService.INSTANCE.getConfigDir().resolve(MOD_ID);
+    private final WalkingConfig config = new WalkingConfig(configDir.resolve("userconfig.json"));
     private final SoundEngine engine = new SoundEngine(config);
-    private final PFDebugHud debugHud = new PFDebugHud(engine);
+    private final WalkingDebugHud debugHud = new WalkingDebugHud(engine);
     //~ if >26.2 'InputConstants.Type.KEYSYM' -> 'InputConstants.Type.KEYBOARD'
     private final KeyMapping optionsKeyBinding = new KeyMapping("key.the_sound_of_walking.settings", InputConstants.Type.KEYSYM, InputConstants.KEY_F10, KEY_BINDING_CATEGORY);
     //~ if >26.2 'InputConstants.Type.KEYSYM' -> 'InputConstants.Type.KEYBOARD'
@@ -64,10 +64,10 @@ public class PresenceFootsteps {
     private boolean prevEnabled = config.getEnabled();
 
 
-    private PresenceFootsteps() {
+    private TheSoundOfWalking() {
     }
 
-    public PFDebugHud getDebugHud() {
+    public WalkingDebugHud getDebugHud() {
         return debugHud;
     }
 
@@ -75,7 +75,7 @@ public class PresenceFootsteps {
         return engine;
     }
 
-    public PFConfig getConfig() {
+    public WalkingConfig getConfig() {
         return config;
     }
 
@@ -85,7 +85,7 @@ public class PresenceFootsteps {
 
     public static void initializeClient() {
         if (instance != null) {return;}
-        instance = new PresenceFootsteps();
+        instance = new TheSoundOfWalking();
         instance.config.load();
         PlatformService.INSTANCE.registerClientHooks(
                 instance::onTick,
@@ -105,9 +105,9 @@ public class PresenceFootsteps {
             //?}
                 if (optionsKeyBinding.isDown()) {
                     //? if >=26.2 {
-                    client.gui.setScreen(new PFOptionsScreen().build(client.gui.screen()));
+                    client.gui.setScreen(new WalkingOptionsScreen().build(client.gui.screen()));
                     //?} else {
-                    /*client.setScreen(new PFOptionsScreen().build(client.screen));*/
+                    /*client.setScreen(new WalkingOptionsScreen().build(client.screen));*/
                     //?}
                 }
                 toggler.accept(toggleKeyBinding.isDown());

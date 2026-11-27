@@ -1,6 +1,6 @@
 package io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.Options;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.State;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.player.SoundPlayer;
@@ -29,7 +29,7 @@ public class AcousticsPlayer implements AcousticLibrary {
     @Override
     public void addAcoustic(String name, Acoustic acoustic) {
         if (acoustics.put(name, acoustic) != null) {
-            PresenceFootsteps.logger.info("Duplicate acoustic: " + name);
+            TheSoundOfWalking.logger.info("Duplicate acoustic: " + name);
         }
     }
 
@@ -96,7 +96,7 @@ public class AcousticsPlayer implements AcousticLibrary {
         for (String acousticName : sounds.names()) {
             Acoustic acoustic = acoustics.get(acousticName);
             if (acoustic == null) {
-                PresenceFootsteps.logger.warn("Tried to play a missing acoustic: " + acousticName);
+                TheSoundOfWalking.logger.warn("Tried to play a missing acoustic: " + acousticName);
             } else {
                 acoustic.playSound(soundPlayer, location, event, inputOptions);
             }

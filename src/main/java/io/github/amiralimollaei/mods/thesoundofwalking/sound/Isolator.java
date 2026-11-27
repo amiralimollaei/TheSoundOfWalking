@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PFConfig;
+import io.github.amiralimollaei.mods.thesoundofwalking.WalkingConfig;
 import io.github.amiralimollaei.mods.thesoundofwalking.config.Variator;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.AcousticLibrary;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.AcousticsPlayer;
@@ -42,7 +42,7 @@ public record Isolator (
         Lookup<SoundEvent> primitives,
         AcousticLibrary acoustics
     ) implements Reportable {
-    Isolator(PFConfig config, SoundPlayer soundPlayer) {
+    Isolator(WalkingConfig config, SoundPlayer soundPlayer) {
         this(new Variator(),
                 new LocomotionLookup(config),
                 new HeuristicStateLookup(),

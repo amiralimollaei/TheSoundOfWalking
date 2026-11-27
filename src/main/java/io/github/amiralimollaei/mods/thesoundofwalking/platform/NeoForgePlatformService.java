@@ -4,8 +4,8 @@ package io.github.amiralimollaei.mods.thesoundofwalking.platform;
 /*import java.nio.file.Path;
 import java.util.function.Consumer;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PFDebugHud;
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.WalkingDebugHud;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -43,9 +43,9 @@ final class NeoForgePlatformService implements PlatformService {
     //?}
 
     @Override
-    public void registerClientHooks(Consumer<Minecraft> onTick, SoundEngine engine, PFDebugHud debugHud,
+    public void registerClientHooks(Consumer<Minecraft> onTick, SoundEngine engine, WalkingDebugHud debugHud,
             KeyMapping optionsKey, KeyMapping toggleKey) {
-        IEventBus modBus = ModList.get().getModContainerById(PresenceFootsteps.MOD_ID).orElseThrow().getEventBus();
+        IEventBus modBus = ModList.get().getModContainerById(TheSoundOfWalking.MOD_ID).orElseThrow().getEventBus();
         modBus.addListener((RegisterKeyMappingsEvent event) -> {
             //? if >1.21.1 {
             event.registerCategory(optionsKey.getCategory());
@@ -55,7 +55,7 @@ final class NeoForgePlatformService implements PlatformService {
         });
         //? if >1.21.1 {
         modBus.addListener((AddClientReloadListenersEvent event) -> event.addListener(SoundEngine.ID, engine));
-        modBus.addListener((RegisterDebugEntriesEvent event) -> event.register(PFDebugHud.ID, debugHud));
+        modBus.addListener((RegisterDebugEntriesEvent event) -> event.register(WalkingDebugHud.ID, debugHud));
         //?} else {
         /^modBus.addListener((RegisterClientReloadListenersEvent event) -> event.registerReloadListener(engine));^/
         //?}

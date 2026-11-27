@@ -7,7 +7,7 @@ import java.util.stream.Stream;
 
 import org.jetbrains.annotations.Nullable;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.PresenceFootsteps;
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.Acoustic;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.ResourceUtils;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.ResourceUtils.Layer;
@@ -26,7 +26,7 @@ record MinecraftSoundPack(ResourceManager resources) implements SoundPack {
 
     @Override
     public Stream<Preset> presets() {
-        return splitPresets(PresenceFootsteps.MOD_ID::equals)
+        return splitPresets(TheSoundOfWalking.MOD_ID::equals)
                 .map(layer -> decodePreset(layer, true)).filter(Objects::nonNull);
     }
 
