@@ -24,10 +24,10 @@ rootProject.name = rootProperties.getProperty('archive_name')
 
 stonecutter {
     kotlinController = false
-    centralScript = 'build.gradle'
     create(getRootProject()) {
         def games = ['1.21.1', '26.1', '26.2', '26.3']
         versions(games.collectEntries { [("${it}-fabric".toString()): it] })
+                .buildscript('build-fabric.gradle')
         vcsVersion = '26.2-fabric'
         versions(games.collectEntries { [("${it}-neoforge".toString()): it] })
                 .buildscript('build-neoforge.gradle')
