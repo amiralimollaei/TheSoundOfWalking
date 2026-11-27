@@ -28,6 +28,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.level.block.SoundType;
 
 final class MissingSoundReport {
+    private static final Identifier INTENTIONALLY_EMPTY = Identifier.parse("minecraft:intentionally_empty");
     private static final List<String> STEP_SUBSTRATES = List.of(
             Substrates.DEFAULT,
             Substrates.CARPET,
@@ -163,6 +164,11 @@ final class MissingSoundReport {
     }
 
     private void checkEvent(Identifier id, String source) {
+        // vanilla hardcodes this event for "silence", so it does not have playable samples
+        if (INTENTIONALLY_EMPTY.equals(id)) {
+            return;
+        }
+
         Issue issue = checked.get(id);
         if (issue == null && !checked.containsKey(id)) {
             var event = sounds.getSoundEvent(id);
