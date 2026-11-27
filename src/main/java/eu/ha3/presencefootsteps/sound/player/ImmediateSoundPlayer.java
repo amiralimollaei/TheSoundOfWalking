@@ -2,11 +2,16 @@ package eu.ha3.presencefootsteps.sound.player;
 
 import java.util.Random;
 
+import com.google.gson.JsonObject;
+
+import eu.ha3.presencefootsteps.sound.Isolator;
 import eu.ha3.presencefootsteps.util.PlayerUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import eu.ha3.presencefootsteps.sound.Options;
@@ -22,9 +27,18 @@ import eu.ha3.presencefootsteps.sound.generator.StepSoundGenerator;
 public final class ImmediateSoundPlayer implements SoundPlayer {
     private final Random random = new Random();
     private final SoundEngine engine;
+    private final SoundFallbacks fallbacks = new SoundFallbacks();
 
     public ImmediateSoundPlayer(SoundEngine engine) {
         this.engine = engine;
+    }
+
+    public void loadFallbacks(ResourceManager manager) {
+        fallbacks.load(manager);
+    }
+
+    public JsonObject missingSoundReport(Isolator isolator, SoundManager manager) {
+        return new MissingSoundReport(fallbacks, manager).collect(isolator);
     }
 
     @Override
@@ -57,18 +71,20 @@ public final class ImmediateSoundPlayer implements SoundPlayer {
             pitch *= generator.getLocalPitch(tickDelta);
         }
 
-        SimpleSoundInstance sound = new UncappedSoundInstance(soundName, volume, pitch, location);
+        var manager = mc.getSoundManager();
+        Identifier soundId = fallbacks.resolve(getSoundId(soundName, location), manager);
+        SimpleSoundInstance sound = new UncappedSoundInstance(soundId, volume, pitch, location);
 
         if (distance > 100) {
-            mc.getSoundManager().playDelayed(sound, (int) Math.floor(Math.sqrt(distance) / 2));
+            manager.playDelayed(sound, (int) Math.floor(Math.sqrt(distance) / 2));
         } else {
-            mc.getSoundManager().play(sound);
+            manager.play(sound);
         }
     }
 
     public static class UncappedSoundInstance extends SimpleSoundInstance {
-        public UncappedSoundInstance(String soundName, float volume, float pitch, Entity entity) {
-            super(getSoundId(soundName, entity),
+        public UncappedSoundInstance(Identifier soundId, float volume, float pitch, Entity entity) {
+            super(soundId,
                     entity.getSoundSource(),
                     volume, pitch, SoundInstance.createUnseededRandom(), false, 0,
                     SoundInstance.Attenuation.LINEAR,
@@ -81,19 +97,17 @@ public final class ImmediateSoundPlayer implements SoundPlayer {
         public float getMaxVolume() {
             return 3;
         }
+    }
 
-        private static Identifier getSoundId(String name, Entity location) {
-            if (name.indexOf(':') >= 0) {
-                return Identifier.parse(name);
-            }
-
-            String domain = "presencefootsteps";
-
-            if (!PlayerUtil.isClientPlayer(location)) {
-                domain += "mono"; // Switch to mono if playing another player
-            }
-
-            return Identifier.fromNamespaceAndPath(domain, name);
+    private static Identifier getSoundId(String name, Entity location) {
+        if (name.indexOf(':') >= 0) {
+            return Identifier.parse(name);
         }
+
+        return Identifier.fromNamespaceAndPath(soundNamespace(PlayerUtil.isClientPlayer(location)), name);
+    }
+
+    static String soundNamespace(boolean localPlayer) {
+        return localPlayer ? "presencefootsteps" : "presencefootstepsmono";
     }
 }

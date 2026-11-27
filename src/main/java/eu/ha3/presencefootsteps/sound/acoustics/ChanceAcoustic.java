@@ -1,5 +1,7 @@
 package eu.ha3.presencefootsteps.sound.acoustics;
 
+import java.util.function.Consumer;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -33,6 +35,13 @@ record ChanceAcoustic(
     public void playSound(SoundPlayer player, LivingEntity location, State event, Options inputOptions) {
         if (player.getRNG().nextFloat() * 100 <= probability) {
             acoustic.playSound(player, location, event, inputOptions);
+        }
+    }
+
+    @Override
+    public void forEachSound(State event, Consumer<String> consumer) {
+        if (probability >= 0) {
+            acoustic.forEachSound(event, consumer);
         }
     }
 }

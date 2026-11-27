@@ -153,6 +153,21 @@ class PFOptionsScreen {
                                         })
                                         .build())
                                 .option(ButtonOption.createBuilder()
+                                        .name(Component.translatable("menu.pf.report.missing_sounds"))
+                                        .description(OptionDescription.of(Component.translatable("menu.pf.report.missing_sounds.tooltip")))
+                                        .available(Minecraft.getInstance().level != null)
+                                        .action((screen, opt) -> {
+                                            var report = PresenceFootsteps.getInstance().getEngine().missingSoundReport();
+                                            opt.setAvailable(false);
+                                            BlockReport.execute(loc -> {
+                                                try (var writer = new JsonWriter(Files.newBufferedWriter(loc))) {
+                                                    writer.setIndent("    ");
+                                                    Streams.write(report, writer);
+                                                }
+                                            }, "report_missing_sounds", ".json").thenRun(() -> opt.setAvailable(true));
+                                        })
+                                        .build())
+                                .option(ButtonOption.createBuilder()
                                         .name(Component.translatable("menu.pf.report.acoustics"))
                                         .description(OptionDescription.of(Component.translatable("menu.pf.report.acoustics.tooltip")))
                                         .action((screen, opt) -> {

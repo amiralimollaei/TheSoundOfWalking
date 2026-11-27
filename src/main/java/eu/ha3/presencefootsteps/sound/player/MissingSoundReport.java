@@ -1,0 +1,182 @@
+package eu.ha3.presencefootsteps.sound.player;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+
+import eu.ha3.presencefootsteps.sound.Isolator;
+import eu.ha3.presencefootsteps.world.Lookup;
+import eu.ha3.presencefootsteps.world.PrimitiveLookup;
+import eu.ha3.presencefootsteps.world.SoundsKey;
+import eu.ha3.presencefootsteps.world.Substrates;
+import net.minecraft.client.sounds.SoundManager;
+//? if >1.21.1 {
+import net.minecraft.core.component.DataComponents;
+//?} else {
+/*import net.minecraft.world.item.Equipable;*/
+//?}
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.level.block.SoundType;
+
+final class MissingSoundReport {
+    private static final List<String> STEP_SUBSTRATES = List.of(
+            Substrates.DEFAULT,
+            Substrates.CARPET,
+            Substrates.FENCE,
+            Substrates.FOLIAGE,
+            Substrates.WET
+    );
+    private static final List<SoundsKey> STEP_ASSOCIATIONS = List.of(
+            SoundsKey.SWIM_WATER,
+            SoundsKey.SWIM_LAVA,
+            SoundsKey.WATERFINE,
+            SoundsKey.LAVAFINE,
+            SoundsKey.SWIFT,
+            SoundsKey.WING
+    );
+
+    private final SoundFallbacks fallbacks;
+    private final SoundManager sounds;
+    private final Map<Identifier, Issue> checked = new HashMap<>();
+    private final Map<String, Issue> issues = new TreeMap<>();
+
+    MissingSoundReport(SoundFallbacks fallbacks, SoundManager sounds) {
+        this.fallbacks = fallbacks;
+        this.sounds = sounds;
+    }
+
+    JsonObject collect(Isolator isolator) {
+        Set<String> reachable = new HashSet<>();
+        for (SoundsKey association : STEP_ASSOCIATIONS) {
+            addAcoustics(reachable, association);
+        }
+        collectBlockSounds(isolator, reachable);
+        for (var type : BuiltInRegistries.ENTITY_TYPE) {
+            addMappedAcoustics(reachable, isolator.golems(), type);
+        }
+        collectFootwearSounds(isolator, reachable);
+
+        isolator.acoustics().forEachSound(reachable, (acoustic, name) -> {
+            String source = "acoustic:" + acoustic;
+            if (name.indexOf(':') >= 0) {
+                checkName(name, source);
+            } else {
+                checkName(ImmediateSoundPlayer.soundNamespace(true) + ':' + name, source);
+                checkName(ImmediateSoundPlayer.soundNamespace(false) + ':' + name, source);
+            }
+        });
+
+        var needsFallback = new JsonObject();
+        var coveredByFallback = new JsonObject();
+        var invalidIds = new JsonObject();
+        issues.forEach((name, issue) -> {
+            var entry = new JsonObject();
+            entry.addProperty("reason", issue.reason());
+            var sources = new JsonArray();
+            issue.sources().forEach(sources::add);
+            entry.add("sources", sources);
+            if (issue.fallback() != null) {
+                entry.addProperty("fallback", issue.fallback().toString());
+                coveredByFallback.add(name, entry);
+            } else if (issue.reason().equals("invalid_id")) {
+                invalidIds.add(name, entry);
+            } else {
+                needsFallback.add(name, entry);
+            }
+        });
+        var report = new JsonObject();
+        report.add("needs_fallback", needsFallback);
+        report.add("covered_by_fallback", coveredByFallback);
+        report.add("invalid_ids", invalidIds);
+        return report;
+    }
+
+    @SuppressWarnings("deprecation")
+    private void collectBlockSounds(Isolator isolator, Set<String> reachable) {
+        var soundTypes = new HashSet<SoundType>();
+        for (var block : BuiltInRegistries.BLOCK) {
+            String source = "block:" + BuiltInRegistries.BLOCK.getKey(block);
+            for (var state : block.getStateDefinition().getPossibleStates()) {
+                if (state.isAir() || state.liquid()) {
+                    continue;
+                }
+                addMappedAcoustics(reachable, isolator.globalBlocks(), state);
+                for (var lookup : isolator.blocks().values()) {
+                    addMappedAcoustics(reachable, lookup, state);
+                }
+                SoundType group = state.getSoundType();
+                var event = group.getStepSound();
+                if (event != null) {
+                    //~ if >1.21.1 getLocation -> location
+                    checkEvent(event.location(), source);
+                    if (soundTypes.add(group)) {
+                        addAcoustics(reachable, isolator.primitives().getAssociation(event, PrimitiveLookup.getSubstrate(group)));
+                    }
+                }
+            }
+        }
+    }
+
+    private static void collectFootwearSounds(Isolator isolator, Set<String> reachable) {
+        for (var item : BuiltInRegistries.ITEM) {
+            //? if >1.21.1 {
+            var equipment = item.components().get(DataComponents.EQUIPPABLE);
+            if (equipment != null && equipment.slot() == EquipmentSlot.FEET) {
+            //?} else {
+            /*var equipment = Equipable.get(item.getDefaultInstance());
+            if (equipment != null && equipment.getEquipmentSlot() == EquipmentSlot.FEET) {*/
+            //?}
+                //~ if >1.21.1 getEquipSound -> equipSound
+                addAcoustics(reachable, isolator.primitives().getAssociation(equipment.equipSound().value(), Substrates.DEFAULT));
+            }
+        }
+    }
+
+    private static <T> void addMappedAcoustics(Set<String> reachable, Lookup<T> lookup, T key) {
+        for (String substrate : STEP_SUBSTRATES) {
+            addAcoustics(reachable, lookup.getAssociation(key, substrate));
+        }
+    }
+
+    private static void addAcoustics(Set<String> reachable, SoundsKey association) {
+        for (String name : association.names()) {
+            reachable.add(name);
+        }
+    }
+
+    private void checkName(String name, String source) {
+        Identifier id = Identifier.tryParse(name);
+        if (id == null) {
+            issues.computeIfAbsent(name, key -> new Issue("invalid_id", null, new TreeSet<>())).sources().add(source);
+        } else {
+            checkEvent(id, source);
+        }
+    }
+
+    private void checkEvent(Identifier id, String source) {
+        Issue issue = checked.get(id);
+        if (issue == null && !checked.containsKey(id)) {
+            var event = sounds.getSoundEvent(id);
+            if (event == null || event.getWeight() <= 0) {
+                issue = new Issue(event == null ? "unknown_event" : "no_playable_samples",
+                        fallbacks.findFallback(id, sounds), new TreeSet<>());
+                issues.put(id.toString(), issue);
+            }
+            checked.put(id, issue);
+        }
+        if (issue != null) {
+            issue.sources().add(source);
+        }
+    }
+
+    private record Issue(String reason, Identifier fallback, Set<String> sources) { }
+}

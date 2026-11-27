@@ -1,5 +1,7 @@
 package eu.ha3.presencefootsteps.sound.acoustics;
 
+import java.util.function.Consumer;
+
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.mojang.serialization.Codec;
@@ -73,5 +75,12 @@ record VaryingAcoustic(
                 : pitch.random(player.getRNG());
 
         player.playSound(location, soundName, finalVolume, finalPitch, inputOptions);
+    }
+
+    @Override
+    public void forEachSound(State event, Consumer<String> consumer) {
+        if (!soundName.isEmpty()) {
+            consumer.accept(soundName);
+        }
     }
 }

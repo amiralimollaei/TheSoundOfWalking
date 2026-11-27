@@ -16,6 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 
 import java.util.Iterator;
 import java.util.List;
+import java.util.function.Consumer;
 
 /**
  *
@@ -78,6 +79,18 @@ record WeightedAcoustic(
             if (entries.get(marker).threshold >= rand) {
                 entries.get(marker).acoustic.playSound(player, location, event, inputOptions);
                 return;
+            }
+        }
+    }
+
+    @Override
+    public void forEachSound(State event, Consumer<String> consumer) {
+        // Playback chooses the first threshold at or above the roll.
+        float previousMax = -1;
+        for (Entry entry : entries) {
+            if (entry.threshold > previousMax) {
+                entry.acoustic.forEachSound(event, consumer);
+                previousMax = entry.threshold;
             }
         }
     }

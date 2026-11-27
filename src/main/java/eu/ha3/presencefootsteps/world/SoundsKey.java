@@ -18,6 +18,8 @@ public record SoundsKey(String raw, String[] names) {
     public static final SoundsKey SWIM_LAVA = of("swim_lava");
     public static final SoundsKey WATERFINE = of("waterfine");
     public static final SoundsKey LAVAFINE = of("lavafine");
+    public static final SoundsKey SWIFT = of("swift");
+    public static final SoundsKey WING = of("wing");
 
     public static SoundsKey of(String names) {
 

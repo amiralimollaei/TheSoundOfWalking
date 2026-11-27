@@ -1,0 +1,4 @@
+{
+  "minecraft:block.creaking_heart.step": ["minecraft:block.wood.step"],
+  "minecraft:block.creaking_heart.break": ["minecraft:block.wood.break"]
+}

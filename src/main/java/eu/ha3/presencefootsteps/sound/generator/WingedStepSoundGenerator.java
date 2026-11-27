@@ -10,8 +10,6 @@ import eu.ha3.presencefootsteps.sound.Options;
 import eu.ha3.presencefootsteps.sound.SoundEngine;
 
 class WingedStepSoundGenerator extends TerrestrialStepSoundGenerator {
-    private static final SoundsKey SWIFT = SoundsKey.of("swift");
-    private static final SoundsKey WING = SoundsKey.of("wing");
     protected boolean isFalling = false;
 
     protected FlightState state = FlightState.IDLE;
@@ -95,9 +93,9 @@ class WingedStepSoundGenerator extends TerrestrialStepSoundGenerator {
             if (!isAirborne) {
                 float volume = speedingJumpStateChange ? 2
                         : MathUtil.scalex((float)lastFallDistance, variator.HUGEFALL_LANDING_DISTANCE_MIN, variator.HUGEFALL_LANDING_DISTANCE_MAX);
-                engine.getIsolator().acoustics().playAcoustic(entity, SWIFT, State.LAND, Options.singular("gliding_volume", volume));
+                engine.getIsolator().acoustics().playAcoustic(entity, SoundsKey.SWIFT, State.LAND, Options.singular("gliding_volume", volume));
             } else {
-                engine.getIsolator().acoustics().playAcoustic(entity, SWIFT, State.JUMP, Options.EMPTY);
+                engine.getIsolator().acoustics().playAcoustic(entity, SoundsKey.SWIFT, State.JUMP, Options.EMPTY);
             }
         }
 
@@ -129,7 +127,7 @@ class WingedStepSoundGenerator extends TerrestrialStepSoundGenerator {
                         variator.WING_IMMOBILE_FADE_START + variator.WING_IMMOBILE_FADE_DURATION);
             }
 
-            engine.getIsolator().acoustics().playAcoustic(entity, WING, State.WALK, Options.singular("gliding_volume", volume));
+            engine.getIsolator().acoustics().playAcoustic(entity, SoundsKey.WING, State.WALK, Options.singular("gliding_volume", volume));
         }
     }
 

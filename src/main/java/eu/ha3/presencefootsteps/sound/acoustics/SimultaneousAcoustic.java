@@ -6,6 +6,7 @@ import eu.ha3.presencefootsteps.sound.player.SoundPlayer;
 import net.minecraft.world.entity.LivingEntity;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -39,5 +40,10 @@ record SimultaneousAcoustic(List<Acoustic> acoustics) implements Acoustic {
     @Override
     public void playSound(SoundPlayer player, LivingEntity location, State event, Options inputOptions) {
         acoustics.forEach(acoustic -> acoustic.playSound(player, location, event, inputOptions));
+    }
+
+    @Override
+    public void forEachSound(State event, Consumer<String> consumer) {
+        acoustics.forEach(acoustic -> acoustic.forEachSound(event, consumer));
     }
 }

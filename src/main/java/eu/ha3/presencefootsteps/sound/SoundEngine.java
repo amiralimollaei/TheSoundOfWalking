@@ -11,6 +11,7 @@ import java.util.stream.Stream;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.google.gson.JsonObject;
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Unit;
 
@@ -107,6 +108,10 @@ public class SoundEngine implements PreparableReloadListener {
 
     public Isolator getIsolator() {
         return isolator;
+    }
+
+    public JsonObject missingSoundReport() {
+        return soundPlayer.missingSoundReport(isolator, Minecraft.getInstance().getSoundManager());
     }
 
     public Solver getSolver() {
@@ -249,6 +254,7 @@ public class SoundEngine implements PreparableReloadListener {
 
     public void reloadEverything(ResourceManager manager) {
         shutdown();
+        soundPlayer.loadFallbacks(manager);
         hasConfigurations = isolator.load(manager);
     }
 

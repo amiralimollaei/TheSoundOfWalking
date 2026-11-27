@@ -12,7 +12,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import eu.ha3.presencefootsteps.world.Association;
 import eu.ha3.presencefootsteps.world.SoundsKey;
 
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
 
 public class AcousticsPlayer implements AcousticLibrary {
     private final Map<String, Acoustic> acoustics = new Object2ObjectOpenHashMap<>();
@@ -27,6 +30,23 @@ public class AcousticsPlayer implements AcousticLibrary {
     public void addAcoustic(String name, Acoustic acoustic) {
         if (acoustics.put(name, acoustic) != null) {
             PresenceFootsteps.logger.info("Duplicate acoustic: " + name);
+        }
+    }
+
+    @Override
+    public void forEachSound(Set<String> names, BiConsumer<String, String> consumer) {
+        State[] events = State.values();
+        var sounds = new HashSet<String>();
+        for (String name : names) {
+            Acoustic acoustic = acoustics.get(name);
+            if (acoustic == null) {
+                continue;
+            }
+            for (State event : events) {
+                acoustic.forEachSound(event, sounds::add);
+            }
+            sounds.forEach(sound -> consumer.accept(name, sound));
+            sounds.clear();
         }
     }
 

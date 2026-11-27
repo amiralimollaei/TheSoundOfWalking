@@ -50,6 +50,8 @@
   "menu.pf.report.full.tooltip": "Prints out what sounds every block and entity in the game are using.",
 	"menu.pf.report.concise": "Concise report",
   "menu.pf.report.concise.tooltip": "Prints out what sounds every block and entity in the game are using. (Concise: Only prints entries that are missing a sounds mapping)",
+	"menu.pf.report.missing_sounds": "Missing sound report",
+	"menu.pf.report.missing_sounds.tooltip": "Finds missing sounds that footsteps can use on this game version, and shows which still need a fallback.",
 	"menu.pf.report.acoustics": "Dump Acoustics",
   "menu.pf.report.acoustics.tooltip": "Exports the acoustics file in the current format. Use this to update your resource pack.",
 	"menu.pf.group.volume": "Volume",

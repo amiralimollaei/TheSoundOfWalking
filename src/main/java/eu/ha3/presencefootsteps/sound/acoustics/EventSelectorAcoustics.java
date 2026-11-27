@@ -8,6 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 
 import java.util.Arrays;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -73,6 +74,16 @@ record EventSelectorAcoustics(Map<State, Acoustic> pairs) implements Acoustic {
         } else if (event.canTransition()) {
             playSound(player, location, event.getTransitionDestination(), inputOptions);
             // the possibility of a resonance cascade scenario is extremely unlikely
+        }
+    }
+
+    @Override
+    public void forEachSound(State event, Consumer<String> consumer) {
+        Acoustic acoustic = pairs.get(event);
+        if (acoustic != null) {
+            acoustic.forEachSound(event, consumer);
+        } else if (event.canTransition()) {
+            forEachSound(event.getTransitionDestination(), consumer);
         }
     }
 }

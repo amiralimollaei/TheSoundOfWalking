@@ -1,5 +1,7 @@
 package eu.ha3.presencefootsteps.sound.acoustics;
 
+import java.util.function.Consumer;
+
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -33,5 +35,10 @@ record DelayedAcoustic(
     @Override
     public void playSound(SoundPlayer player, LivingEntity location, State event, Options inputOptions) {
         acoustic.playSound(player, location, event, inputOptions.and(delay));
+    }
+
+    @Override
+    public void forEachSound(State event, Consumer<String> consumer) {
+        acoustic.forEachSound(event, consumer);
     }
 }

@@ -2,6 +2,7 @@ package eu.ha3.presencefootsteps.sound.acoustics;
 
 import java.util.Map;
 import java.util.function.BiFunction;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 import com.google.gson.JsonElement;
@@ -100,6 +101,8 @@ public interface Acoustic {
      * Plays a sound.
      */
     void playSound(SoundPlayer player, LivingEntity location, State event, Options inputOptions);
+
+    void forEachSound(State event, Consumer<String> consumer);
 
     String type();
 
