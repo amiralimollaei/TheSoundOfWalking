@@ -16,6 +16,7 @@ import net.minecraft.resources.Identifier;
 
 final class SoundFallbacks {
     private static final Identifier FILE = TheSoundOfWalking.id("config/soundfallbacks.json");
+    private static final String MONO_NAMESPACE = SoundEvents.namespace(false);
     private static final Codec<Map<Identifier, List<Identifier>>> CODEC = Codec.unboundedMap(
             Identifier.CODEC, Identifier.CODEC.listOf()
     );
@@ -69,6 +70,10 @@ final class SoundFallbacks {
 
     Identifier resolve(Identifier requested, SoundManager manager) {
         Entry entry = entries.get(requested);
+        if (entry == null && isMono(requested)) {
+            entry = new Entry(List.of());
+            entries.put(requested, entry);
+        }
         if (entry == null) {
             Identifier alias = soundEvents.fallbackAlias(requested);
             if (alias != null && !SoundEvents.isPlayable(requested, manager)) {
@@ -101,13 +106,13 @@ final class SoundFallbacks {
     }
 
     private Identifier findFallback(Identifier requested, Entry entry, Identifier alias, SoundManager manager) {
-        if (entry == null && alias == null) {
+        if (entry == null && alias == null && !isMono(requested)) {
             return null;
         }
         var visited = new HashSet<Identifier>();
         var pending = new ArrayDeque<Identifier>();
         visited.add(requested);
-        pushCandidates(pending, entry, alias);
+        pushCandidates(pending, requested, entry, alias);
         while (!pending.isEmpty()) {
             Identifier candidate = pending.pop();
             if (!visited.add(candidate)) {
@@ -116,12 +121,20 @@ final class SoundFallbacks {
             if (SoundEvents.isPlayable(candidate, manager)) {
                 return candidate;
             }
-            pushCandidates(pending, entries.get(candidate), soundEvents.fallbackAlias(candidate));
+            pushCandidates(pending, candidate, entries.get(candidate), soundEvents.fallbackAlias(candidate));
         }
         return null;
     }
 
-    private static void pushCandidates(ArrayDeque<Identifier> pending, Entry entry, Identifier alias) {
+    private static boolean isMono(Identifier id) {
+        return id.getNamespace().equals(MONO_NAMESPACE);
+    }
+
+    private static void pushCandidates(ArrayDeque<Identifier> pending, Identifier requested, Entry entry, Identifier alias) {
+        // try a stereo event too
+        if (isMono(requested)) {
+            pending.push(TheSoundOfWalking.id(requested.getPath()));
+        }
         if (alias != null) {
             pending.push(alias);
         }
