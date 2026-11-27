@@ -13,7 +13,7 @@ import java.util.function.BiConsumer;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * A JSON parser that creates a Library of Acoustics.
+ * Parser for the legacy version-2 acoustic library, used by pack adaptation and export.
  *
  * @author Hurry
  */
@@ -32,7 +32,11 @@ public record AcousticsFile (
             JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
             AcousticsFile context = read(json, ignoreVersion);
             json.getAsJsonObject("contents").entrySet().forEach(element -> {
-                consumer.accept(element.getKey(), Acoustic.read(context, element.getValue(), "events"));
+                try {
+                    consumer.accept(element.getKey(), Acoustic.read(context, element.getValue(), "events"));
+                } catch (RuntimeException e) {
+                    PresenceFootsteps.logger.error("Error loading acoustic {}", element.getKey(), e);
+                }
             });
             return context;
         } catch (JsonParseException e) {
@@ -78,6 +82,9 @@ public record AcousticsFile (
 
     @Deprecated
     public String getSoundName(String soundName) {
+        if (soundName.isEmpty()) {
+            return soundName;
+        }
         if (soundName.charAt(0) != '@') {
             return soundRoot + soundName;
         }

@@ -29,8 +29,8 @@ public enum Locomotion {
 
     private final BiFunction<LivingEntity, SoundEngine, Optional<StepSoundGenerator>> constructor;
 
-    private static final String AUTO_TRANSLATION_KEY = "menu.pf.stance.auto";
-    private final String translationKey = "menu.pf.stance." + name().toLowerCase(Locale.ROOT);
+    private static final String AUTO_TRANSLATION_KEY = "menu.the_sound_of_walking.stance.auto";
+    private final String translationKey = "menu.the_sound_of_walking.stance." + name().toLowerCase(Locale.ROOT);
 
     Locomotion() {
         //~ if >1.21.1 'entity, engine' -> '_, _'

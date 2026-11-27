@@ -7,13 +7,12 @@ import java.util.List;
 import java.util.Map;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.JsonOps;
 
 import eu.ha3.presencefootsteps.PresenceFootsteps;
-import eu.ha3.presencefootsteps.util.ResourceUtils;
+import eu.ha3.presencefootsteps.sound.pack.SoundPack;
+import eu.ha3.presencefootsteps.sound.pack.SoundPack.SoundEvents;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.packs.resources.ResourceManager;
 
 final class SoundFallbacks {
     private static final Identifier FILE = PresenceFootsteps.id("config/soundfallbacks.json");
@@ -22,27 +21,69 @@ final class SoundFallbacks {
     );
 
     private final Map<Identifier, Entry> entries = new HashMap<>();
+    private final Map<String, Identifier> localIds = new HashMap<>();
+    private final Map<String, Identifier> positionalIds = new HashMap<>();
+    private SoundEvents soundEvents = SoundEvents.NATIVE;
 
-    void load(ResourceManager manager) {
+    void load(SoundPack pack) {
         entries.clear();
-        ResourceUtils.load(
-                FILE, manager,
-                json -> CODEC.parse(JsonOps.INSTANCE, json).getOrThrow()
-        ).forEachOrdered(layer -> layer.forEach(
-                (id, candidates) -> entries.put(id, new Entry(candidates))
-        ));
+        localIds.clear();
+        positionalIds.clear();
+        soundEvents = pack.soundEvents();
+        pack.config(FILE).forEachOrdered(layer -> {
+            var rules = layer.decode(CODEC);
+            if (rules != null) {
+                rules.forEach((id, candidates) -> entries.put(id, new Entry(candidates)));
+            }
+        });
+    }
+
+    Identifier soundId(String name, boolean local) {
+        if (name.indexOf(':') >= 0) {
+            return Identifier.tryParse(name);
+        }
+        Map<String, Identifier> ids = local ? localIds : positionalIds;
+        Identifier cached = ids.get(name);
+        if (cached != null) {
+            return cached;
+        }
+        Identifier current = Identifier.tryBuild(SoundEvents.namespace(local), name);
+        if (current == null) {
+            return null;
+        }
+        current = soundEvents.preferred(current, local);
+        ids.put(name, current);
+        return current;
+    }
+
+    boolean canPlay(String name, SoundManager manager) {
+        Identifier local = soundId(name, true);
+        return local != null && (SoundEvents.isPlayable(local, manager) || findFallback(local, manager) != null)
+                && (name.indexOf(':') >= 0 || canPlayPositionally(name, manager));
+    }
+
+    private boolean canPlayPositionally(String name, SoundManager manager) {
+        Identifier positional = soundId(name, false);
+        return SoundEvents.isPlayable(positional, manager) || findFallback(positional, manager) != null;
     }
 
     Identifier resolve(Identifier requested, SoundManager manager) {
         Entry entry = entries.get(requested);
         if (entry == null) {
+            Identifier alias = soundEvents.fallbackAlias(requested);
+            if (alias != null && !SoundEvents.isPlayable(requested, manager)) {
+                Identifier fallback = findFallback(requested, null, alias, manager);
+                if (fallback != null) {
+                    return fallback;
+                }
+            }
             return requested;
         }
         if (entry.resolved == null) {
-            if (isPlayable(requested, manager)) {
+            if (SoundEvents.isPlayable(requested, manager)) {
                 entry.resolved = requested;
             } else {
-                Identifier selected = findFallback(requested, entry, manager);
+                Identifier selected = findFallback(requested, manager);
                 if (selected == null) {
                     PresenceFootsteps.logger.warn("No playable sound fallback for {}", requested);
                     entry.resolved = requested; // leave missing-sound handling to Minecraft
@@ -56,42 +97,40 @@ final class SoundFallbacks {
     }
 
     Identifier findFallback(Identifier requested, SoundManager manager) {
-        Entry entry = entries.get(requested);
-        return entry == null ? null : findFallback(requested, entry, manager);
+        return findFallback(requested, entries.get(requested), soundEvents.fallbackAlias(requested), manager);
     }
 
-    private Identifier findFallback(Identifier requested, Entry root, SoundManager manager) {
+    private Identifier findFallback(Identifier requested, Entry entry, Identifier alias, SoundManager manager) {
+        if (entry == null && alias == null) {
+            return null;
+        }
         var visited = new HashSet<Identifier>();
         var pending = new ArrayDeque<Identifier>();
         visited.add(requested);
-        pushCandidates(pending, root);
+        pushCandidates(pending, entry, alias);
         while (!pending.isEmpty()) {
             Identifier candidate = pending.pop();
             if (!visited.add(candidate)) {
                 continue;
             }
-            if (isPlayable(candidate, manager)) {
+            if (SoundEvents.isPlayable(candidate, manager)) {
                 return candidate;
             }
-            Entry entry = entries.get(candidate);
-            if (entry != null) {
-                pushCandidates(pending, entry);
-            }
+            pushCandidates(pending, entries.get(candidate), soundEvents.fallbackAlias(candidate));
         }
         return null;
     }
 
-    private static void pushCandidates(ArrayDeque<Identifier> pending, Entry entry) {
-        // Push in reverse so the first candidate and its descendants are checked first.
-        List<Identifier> candidates = entry.candidates;
-        for (int i = candidates.size() - 1; i >= 0; i--) {
-            pending.push(candidates.get(i));
+    private static void pushCandidates(ArrayDeque<Identifier> pending, Entry entry, Identifier alias) {
+        if (alias != null) {
+            pending.push(alias);
         }
-    }
-
-    private static boolean isPlayable(Identifier id, SoundManager manager) {
-        var event = manager.getSoundEvent(id);
-        return event != null && event.getWeight() > 0;
+        if (entry != null) {
+            List<Identifier> candidates = entry.candidates;
+            for (int i = candidates.size() - 1; i >= 0; i--) {
+                pending.push(candidates.get(i));
+            }
+        }
     }
 
     private static final class Entry {

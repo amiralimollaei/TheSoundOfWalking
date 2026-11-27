@@ -31,7 +31,7 @@ public enum EntitySelector implements Predicate<Entity> {
 
     public static final EntitySelector[] VALUES = values();
 
-    private final String translationKey = "menu.pf.global." + name().toLowerCase(Locale.ROOT);
+    private final String translationKey = "menu.the_sound_of_walking.global." + name().toLowerCase(Locale.ROOT);
 
     public Component getOptionName() {
         return Component.translatable(translationKey).withStyle(name().equals("ALL") ? ChatFormatting.GREEN : ChatFormatting.RESET);

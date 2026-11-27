@@ -15,7 +15,7 @@ neoForge {
         }
     }
     mods {
-        presencefootsteps { sourceSet sourceSets.main }
+        register(property('mod_id').toString()) { sourceSet sourceSets.main }
     }
 }
 

@@ -1,0 +1,180 @@
+package eu.ha3.presencefootsteps.sound.pack;
+
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.stream.Stream;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
+
+import eu.ha3.presencefootsteps.PresenceFootsteps;
+import eu.ha3.presencefootsteps.sound.acoustics.AcousticsFile;
+import eu.ha3.presencefootsteps.util.ResourceUtils.Layer;
+import net.minecraft.client.resources.sounds.Sound;
+import net.minecraft.client.resources.sounds.SoundEventRegistration;
+import net.minecraft.client.resources.sounds.SoundEventRegistrationSerializer;
+import net.minecraft.client.sounds.SoundManager;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.resources.ResourceManager;
+
+/** adapts Presence Footsteps packs to the current pack format in memory. */
+public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
+    private static final String STEREO = "presencefootsteps";
+    private static final String MONO = "presencefootstepsmono";
+    private static final Identifier LIBRARY_V2 = Identifier.fromNamespaceAndPath(STEREO, "config/acoustics.json");
+    private static final Gson SOUNDS_JSON = new GsonBuilder()
+            .registerTypeAdapter(SoundEventRegistration.class, new SoundEventRegistrationSerializer()).create();
+    private static final TypeToken<Map<String, SoundEventRegistration>> REGISTRATIONS = new TypeToken<>() {};
+
+    private final MinecraftSoundPack current;
+    private final SoundManager sounds;
+    private final boolean hasLegacyResources;
+    private final Map<String, Integer> packPriorities;
+    private final Map<Identifier, Integer> eventPriorities;
+
+    public static SoundPack adapt(ResourceManager resources, SoundManager sounds) {
+        return new LegacySoundPack(new MinecraftSoundPack(resources), sounds);
+    }
+
+    private LegacySoundPack(MinecraftSoundPack current, SoundManager sounds) {
+        this.current = current;
+        this.sounds = sounds;
+        var namespaces = current.resources().getNamespaces();
+        hasLegacyResources = namespaces.contains(STEREO) || namespaces.contains(MONO);
+        if (!hasLegacyResources) {
+            packPriorities = Map.of();
+            eventPriorities = Map.of();
+            return;
+        }
+        packPriorities = new HashMap<>();
+        eventPriorities = new HashMap<>();
+        var packs = current.resources().listPacks().iterator();
+        for (int priority = 0; packs.hasNext(); priority++) {
+            packPriorities.put(packs.next().packId(), priority);
+        }
+        indexSoundEvents();
+    }
+
+    @Override
+    public Stream<Layer> config(Identifier id) {
+        if (!hasLegacyResources) {
+            return current.config(id);
+        }
+        var legacy = Identifier.fromNamespaceAndPath(STEREO, id.getPath());
+        return merge(current.config(legacy), current.config(id));
+    }
+
+    @Override
+    public Stream<Preset> presets() {
+        if (!hasLegacyResources) {
+            return current.presets();
+        }
+        var split = current.splitPresets(namespace -> namespace.equals(STEREO) || namespace.equals(PresenceFootsteps.MOD_ID));
+        return merge(current.config(LIBRARY_V2), split).flatMap(layer -> {
+            if (layer.id().equals(LIBRARY_V2)) {
+                return upgradeLibraryV2(layer);
+            }
+            // Split presets already use the current schema; only their namespace differs.
+            return Stream.ofNullable(MinecraftSoundPack.decodePreset(layer, !isLegacyConfig(layer)));
+        });
+    }
+
+    @SuppressWarnings("deprecation")
+    private static Stream<Preset> upgradeLibraryV2(Layer layer) {
+        var presets = Stream.<Preset>builder();
+        layer.read(reader -> AcousticsFile.read(reader, (name, acoustic) -> presets.add(new Preset(name, acoustic, false)), false));
+        return presets.build();
+    }
+
+    private Stream<Layer> merge(Stream<Layer> first, Stream<Layer> second) {
+        return Stream.concat(first, second).sorted(
+                Comparator.comparingInt(this::packPriority).thenComparing(layer -> !isLegacyConfig(layer))
+        );
+    }
+
+    private int packPriority(Layer layer) {
+        return packPriorities.getOrDefault(layer.resource().sourcePackId(), -1);
+    }
+
+    private static boolean isLegacyConfig(Layer layer) {
+        return layer.id().getNamespace().equals(STEREO);
+    }
+
+    @Override
+    public void forEachEntityMap(BiConsumer<Identifier, Stream<? extends ConfigLayer>> consumer) {
+        current.forEachEntityMap(consumer);
+    }
+
+    @Override
+    public SoundEvents soundEvents() {
+        return this;
+    }
+
+    @Override
+    public Identifier preferred(Identifier requested, boolean local) {
+        if (!hasLegacyResources) {
+            return requested;
+        }
+        var matching = preferredVariant(requested, local);
+        if (matching != null) {
+            return matching;
+        }
+        var other = Identifier.fromNamespaceAndPath(SoundEvents.namespace(!local), requested.getPath());
+        var alternate = preferredVariant(other, !local);
+        return alternate == null ? requested : alternate;
+    }
+
+    private Identifier preferredVariant(Identifier requested, boolean local) {
+        var legacy = Identifier.fromNamespaceAndPath(local ? STEREO : MONO, requested.getPath());
+        boolean currentPlayable = SoundEvents.isPlayable(requested, sounds);
+        if (SoundEvents.isPlayable(legacy, sounds) && (!currentPlayable
+                || eventPriorities.getOrDefault(legacy, -1) > eventPriorities.getOrDefault(requested, -1))) {
+            return legacy;
+        }
+        return currentPlayable ? requested : null;
+    }
+
+    @Override
+    public Identifier fallbackAlias(Identifier requested) {
+        String namespace = requested.getNamespace();
+        if (namespace.equals(STEREO) || namespace.equals(MONO)) {
+            return Identifier.fromNamespaceAndPath(SoundEvents.namespace(namespace.equals(STEREO)), requested.getPath());
+        }
+        return null;
+    }
+
+    private void indexSoundEvents() {
+        for (String namespace : List.of(STEREO, MONO, SoundEvents.namespace(true), SoundEvents.namespace(false))) {
+            var file = Identifier.fromNamespaceAndPath(namespace, "sounds.json");
+            current.config(file).forEachOrdered(layer -> {
+                var registrations = layer.object(json -> SOUNDS_JSON.fromJson(json, REGISTRATIONS));
+                if (registrations != null) {
+                    int priority = packPriority(layer);
+                    registrations.forEach((name, registration) -> indexEvent(namespace, name, registration, priority));
+                }
+            });
+        }
+    }
+
+    private void indexEvent(String namespace, String name, SoundEventRegistration registration, int priority) {
+        Identifier event = Identifier.tryBuild(namespace, name);
+        if (event == null || registration == null) {
+            return;
+        }
+        if (registration.isReplace()) {
+            eventPriorities.remove(event);
+        }
+        for (Sound sample : registration.getSounds()) {
+            if (sample.getType() == Sound.Type.FILE
+                    ? current.resources().getResource(sample.getPath()).isPresent()
+                    : SoundEvents.isPlayable(sample.getLocation(), sounds)) {
+                eventPriorities.put(event, priority);
+                return;
+            }
+        }
+    }
+}

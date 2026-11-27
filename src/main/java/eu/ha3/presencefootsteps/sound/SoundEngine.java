@@ -9,6 +9,8 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.stream.Stream;
 
+import eu.ha3.presencefootsteps.sound.pack.SoundPack;
+import net.minecraft.client.sounds.SoundManager;
 import org.jetbrains.annotations.Nullable;
 
 import com.google.gson.JsonObject;
@@ -17,6 +19,7 @@ import com.mojang.datafixers.util.Unit;
 
 import eu.ha3.presencefootsteps.PFConfig;
 import eu.ha3.presencefootsteps.PresenceFootsteps;
+import eu.ha3.presencefootsteps.sound.pack.LegacySoundPack;
 import eu.ha3.presencefootsteps.sound.player.ImmediateSoundPlayer;
 import eu.ha3.presencefootsteps.util.PlayerUtil;
 import eu.ha3.presencefootsteps.world.Solver;
@@ -72,16 +75,16 @@ public class SoundEngine implements PreparableReloadListener {
             SoundEvents.PLAYER_SMALL_FALL.location()
     );
 
-    private Isolator isolator = new Isolator(this);
     private final Solver solver = new PFSolver(this);
-    final ImmediateSoundPlayer soundPlayer = new ImmediateSoundPlayer(this);
+    private final ImmediateSoundPlayer soundPlayer = new ImmediateSoundPlayer(this);
 
     private final PFConfig config;
 
-    private boolean hasConfigurations;
+    private final SoundPackLoader packLoader;
 
     public SoundEngine(PFConfig config) {
         this.config = config;
+        packLoader = new SoundPackLoader(config, soundPlayer);
     }
 
     public float getVolumeForSource(LivingEntity source) {
@@ -107,11 +110,11 @@ public class SoundEngine implements PreparableReloadListener {
     }
 
     public Isolator getIsolator() {
-        return isolator;
+        return packLoader.active();
     }
 
     public JsonObject missingSoundReport() {
-        return soundPlayer.missingSoundReport(isolator, Minecraft.getInstance().getSoundManager());
+        return soundPlayer.missingSoundReport(getIsolator(), Minecraft.getInstance().getSoundManager());
     }
 
     public Solver getSolver() {
@@ -135,7 +138,7 @@ public class SoundEngine implements PreparableReloadListener {
     }
 
     public boolean hasData() {
-        return hasConfigurations;
+        return packLoader.hasData();
     }
 
     public boolean isRunning(Minecraft client) {
@@ -149,6 +152,7 @@ public class SoundEngine implements PreparableReloadListener {
     }
 
     private Stream<? extends Entity> getTargets(final Entity cameraEntity) {
+        var golems = getIsolator().golems();
         final List<? extends Entity> entities = cameraEntity.level().getEntities((Entity)null, cameraEntity.getBoundingBox().inflate(16), e -> {
             return e instanceof LivingEntity
                     && !config.isIgnoredForFootsteps(e.getType())
@@ -161,7 +165,7 @@ public class SoundEngine implements PreparableReloadListener {
                             || e instanceof ArmorStand
                             || e instanceof Boat
                             || e instanceof AbstractMinecart)
-                        && !isolator.golems().contains(e.getType())
+                        && !golems.contains(e.getType())
                         && !e.isPassenger()
                         && !((LivingEntity)e).isSleeping()
                         && (!(e instanceof Player) || !e.isSpectator())
@@ -184,6 +188,7 @@ public class SoundEngine implements PreparableReloadListener {
 
     public void onFrame(Minecraft client, Entity cameraEntity) {
         if (isRunning(client)) {
+            var isolator = getIsolator();
             getTargets(cameraEntity).forEach(e -> {
                 try {
                     ((StepSoundSource) e).getStepGenerator(this).ifPresent(generator -> {
@@ -252,14 +257,14 @@ public class SoundEngine implements PreparableReloadListener {
         }
     }
 
-    public void reloadEverything(ResourceManager manager) {
-        shutdown();
-        soundPlayer.loadFallbacks(manager);
-        hasConfigurations = isolator.load(manager);
+    public void reloadEverything(ResourceManager resourceManager) {
+        SoundManager soundManager = Minecraft.getInstance().getSoundManager();
+        SoundPack pack = LegacySoundPack.adapt(resourceManager, soundManager);
+        soundPlayer.loadFallbacks(pack);
+        packLoader.reload(pack, name -> soundPlayer.canPlay(name, soundManager));
     }
 
     public void shutdown() {
-        isolator = new Isolator(this);
-        hasConfigurations = false;
+        packLoader.clear();
     }
 }

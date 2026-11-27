@@ -12,6 +12,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import eu.ha3.presencefootsteps.sound.Isolator;
+import eu.ha3.presencefootsteps.sound.pack.SoundPack.SoundEvents;
 import eu.ha3.presencefootsteps.world.Lookup;
 import eu.ha3.presencefootsteps.world.PrimitiveLookup;
 import eu.ha3.presencefootsteps.world.SoundsKey;
@@ -71,8 +72,8 @@ final class MissingSoundReport {
             if (name.indexOf(':') >= 0) {
                 checkName(name, source);
             } else {
-                checkName(ImmediateSoundPlayer.soundNamespace(true) + ':' + name, source);
-                checkName(ImmediateSoundPlayer.soundNamespace(false) + ':' + name, source);
+                checkUnqualified(name, true, source);
+                checkUnqualified(name, false, source);
             }
         });
 
@@ -151,6 +152,15 @@ final class MissingSoundReport {
     private static void addAcoustics(Set<String> reachable, SoundsKey association) {
         for (String name : association.names()) {
             reachable.add(name);
+        }
+    }
+
+    private void checkUnqualified(String name, boolean local, String source) {
+        Identifier id = fallbacks.soundId(name, local);
+        if (id == null) {
+            checkName(SoundEvents.namespace(local) + ':' + name, source);
+        } else {
+            checkEvent(id, source);
         }
     }
 

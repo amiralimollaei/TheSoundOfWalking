@@ -5,6 +5,8 @@ import java.util.Random;
 import com.google.gson.JsonObject;
 
 import eu.ha3.presencefootsteps.sound.Isolator;
+import eu.ha3.presencefootsteps.sound.pack.LegacySoundPack;
+import eu.ha3.presencefootsteps.sound.pack.SoundPack;
 import eu.ha3.presencefootsteps.util.PlayerUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -33,8 +35,12 @@ public final class ImmediateSoundPlayer implements SoundPlayer {
         this.engine = engine;
     }
 
-    public void loadFallbacks(ResourceManager manager) {
-        fallbacks.load(manager);
+    public void loadFallbacks(SoundPack pack) {
+        fallbacks.load(pack);
+    }
+
+    public boolean canPlay(String name, SoundManager manager) {
+        return fallbacks.canPlay(name, manager);
     }
 
     public JsonObject missingSoundReport(Isolator isolator, SoundManager manager) {
@@ -72,7 +78,11 @@ public final class ImmediateSoundPlayer implements SoundPlayer {
         }
 
         var manager = mc.getSoundManager();
-        Identifier soundId = fallbacks.resolve(getSoundId(soundName, location), manager);
+        Identifier requested = fallbacks.soundId(soundName, PlayerUtil.isClientPlayer(location));
+        if (requested == null) {
+            return;
+        }
+        Identifier soundId = fallbacks.resolve(requested, manager);
         SimpleSoundInstance sound = new UncappedSoundInstance(soundId, volume, pitch, location);
 
         if (distance > 100) {
@@ -97,17 +107,5 @@ public final class ImmediateSoundPlayer implements SoundPlayer {
         public float getMaxVolume() {
             return 3;
         }
-    }
-
-    private static Identifier getSoundId(String name, Entity location) {
-        if (name.indexOf(':') >= 0) {
-            return Identifier.parse(name);
-        }
-
-        return Identifier.fromNamespaceAndPath(soundNamespace(PlayerUtil.isClientPlayer(location)), name);
-    }
-
-    static String soundNamespace(boolean localPlayer) {
-        return localPlayer ? "presencefootsteps" : "presencefootstepsmono";
     }
 }

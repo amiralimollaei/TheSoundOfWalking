@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import com.google.gson.stream.JsonWriter;
+import eu.ha3.presencefootsteps.PresenceFootsteps;
 import eu.ha3.presencefootsteps.platform.PlatformService;
 
 import net.minecraft.ChatFormatting;
@@ -35,7 +36,7 @@ public interface BlockReport {
         //?}
         return CompletableFuture.supplyAsync(() -> {
             try {
-                Path loc = getUniqueFileName(PlatformService.INSTANCE.getConfigDir().resolve("presencefootsteps"), baseName, ext);
+                Path loc = getUniqueFileName(PlatformService.INSTANCE.getConfigDir().resolve(PresenceFootsteps.MOD_ID), baseName, ext);
                 action.accept(loc);
                 return loc;
             } catch (Exception e) {
@@ -43,7 +44,7 @@ public interface BlockReport {
             }
         }, Util.ioPool()).thenAcceptAsync(loc -> {
             //~ if >1.21.1 'hud.addMessage' -> 'hud.addClientSystemMessage'
-            hud.addClientSystemMessage(Component.translatable("pf.report.save", Component.literal(loc.getFileName().toString()).withStyle(s -> s
+            hud.addClientSystemMessage(Component.translatable("the_sound_of_walking.report.save", Component.literal(loc.getFileName().toString()).withStyle(s -> s
                     //~ if >1.21.1 'new ClickEvent(ClickEvent.Action.OPEN_FILE, loc.toString())' -> 'new ClickEvent.OpenFile(loc.toString())'
                     .withClickEvent(new ClickEvent.OpenFile(loc.toString()))
                     .withUnderlined(true)))
@@ -51,7 +52,7 @@ public interface BlockReport {
                     .withColor(ChatFormatting.GREEN)));
         }, client).exceptionallyAsync(e -> {
             //~ if >1.21.1 'hud.addMessage' -> 'hud.addClientSystemMessage'
-            hud.addClientSystemMessage(Component.translatable("pf.report.error", e.getMessage()).withStyle(s -> s.withColor(ChatFormatting.RED)));
+            hud.addClientSystemMessage(Component.translatable("the_sound_of_walking.report.error", e.getMessage()).withStyle(s -> s.withColor(ChatFormatting.RED)));
             return null;
         }, client);
     }

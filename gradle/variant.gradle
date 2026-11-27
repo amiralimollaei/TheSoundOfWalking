@@ -102,7 +102,7 @@ processResources {
             filter { String line -> line.trim() == '"MDebugScreenOverlay",' ? null : line }
         }
     }
-    filesMatching('assets/presencefootsteps/lang/*.json') {
+    filesMatching("assets/${modId}/lang/*.json") {
         filter { String line -> line.replace('@MOD_NAME@', escapedName) }
     }
     from rootProject.file('LICENSE')

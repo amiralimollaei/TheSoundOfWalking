@@ -32,7 +32,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 class PFOptionsScreen {
-    public static final Component TITLE = Component.translatable("menu.pf.title");
+    public static final Component TITLE = Component.translatable("menu.the_sound_of_walking.title");
 
     Screen build(Screen parentScreen) {
         PFConfig config = PresenceFootsteps.getInstance().getConfig();
@@ -46,27 +46,27 @@ class PFOptionsScreen {
                                 .name(Component.literal("General"))
                                 .description(OptionDescription.of(Component.literal("General mod settings.")))
                                 .option(Option.<Boolean>createBuilder()
-                                        .name(Component.translatable("key.presencefootsteps.toggle"))
-                                        .description(OptionDescription.of(Component.translatable("menu.pf.disable_mod")))
+                                        .name(Component.translatable("key.the_sound_of_walking.toggle"))
+                                        .description(OptionDescription.of(Component.translatable("menu.the_sound_of_walking.disable_mod")))
                                         .binding(false, config::getDisabled, config::setDisabled)
                                         .controller(opt -> BooleanControllerBuilder.create(opt)
                                                 .formatValue(state ->
                                                         Component.translatable(
-                                                                "key.presencefootsteps.toggle." + (state ? "disabled": "enabled")
+                                                                "key.the_sound_of_walking.toggle." + (state ? "disabled": "enabled")
                                                         ).withStyle(state ? ChatFormatting.RED : ChatFormatting.GREEN))
                                                 .coloured(false))
                                         .build())
                                 .option(Option.<Boolean>createBuilder()
-                                        .name(Component.translatable("menu.pf.multiplayer"))
+                                        .name(Component.translatable("menu.the_sound_of_walking.multiplayer"))
                                         .binding(true, config::getEnabledMP, config::setMultiplayer)
                                         .controller(TickBoxControllerBuilder::create)
                                         .controller(opt -> BooleanControllerBuilder.create(opt)
-                                                .formatValue(state -> Component.translatable("menu.pf.multiplayer." + state))
+                                                .formatValue(state -> Component.translatable("menu.the_sound_of_walking.multiplayer." + state))
                                                 .coloured(true))
                                         .build())
                                 .build())
                         .group(OptionGroup.createBuilder()
-                                .name(Component.translatable("menu.pf.group.volume"))
+                                .name(Component.translatable("menu.the_sound_of_walking.group.volume"))
                                 .description(OptionDescription.of(Component.literal("Volume settings for footstep sounds.")))
                                 .option(createVolumeOption("volume", 70, 0, 100, config::getGlobalVolume, config::setGlobalVolume))
                                 .option(createVolumeOption("volume.player", 100, 0, 100, config::getClientPlayerVolume, config::setClientPlayerVolume))
@@ -78,10 +78,10 @@ class PFOptionsScreen {
                                 .option(createVolumeOption("volume.running", 0, -100, 100, config::getRunningVolumeIncrease, config::setRunningVolumeIncrease))
                                 .build())
                         .group(OptionGroup.createBuilder()
-                                .name(Component.translatable("menu.pf.group.footsteps"))
+                                .name(Component.translatable("menu.the_sound_of_walking.group.footsteps"))
                                 .description(OptionDescription.of(Component.literal("Volume settings for footstep sounds.")))
                                 .option(Option.<Locomotion>createBuilder()
-                                        .name(Component.translatable("menu.pf.stance"))
+                                        .name(Component.translatable("menu.the_sound_of_walking.stance"))
                                         .description(v -> OptionDescription.of(v.getOptionTooltip()))
                                         .binding(new Binding<>() {
                                             @Override
@@ -105,7 +105,7 @@ class PFOptionsScreen {
                                         )
                                         .build())
                                 .option(Option.<EntitySelector>createBuilder()
-                                        .name(Component.translatable("menu.pf.global"))
+                                        .name(Component.translatable("menu.the_sound_of_walking.global"))
                                         .binding(new Binding<>() {
                                             @Override
                                             public void setValue(EntitySelector value) {
@@ -131,10 +131,10 @@ class PFOptionsScreen {
                                 .option(createOnOffOption("exclusive_mode", false, config::isExclusiveMode, config::setExclusive))
                                 .build())
                         .group(OptionGroup.createBuilder()
-                                .name(Component.translatable("menu.pf.group.debugging"))
+                                .name(Component.translatable("menu.the_sound_of_walking.group.debugging"))
                                 .option(ButtonOption.createBuilder()
-                                        .name(Component.translatable("menu.pf.report.concise"))
-                                        .description(OptionDescription.of(Component.translatable("menu.pf.report.concise.tooltip")))
+                                        .name(Component.translatable("menu.the_sound_of_walking.report.concise"))
+                                        .description(OptionDescription.of(Component.translatable("menu.the_sound_of_walking.report.concise.tooltip")))
                                         .available(Minecraft.getInstance().level != null)
                                         .action((screen, opt) -> {
                                             opt.setAvailable(false);
@@ -143,8 +143,8 @@ class PFOptionsScreen {
                                         })
                                         .build())
                                 .option(ButtonOption.createBuilder()
-                                        .name(Component.translatable("menu.pf.report.full"))
-                                        .description(OptionDescription.of(Component.translatable("menu.pf.report.full.tooltip")))
+                                        .name(Component.translatable("menu.the_sound_of_walking.report.full"))
+                                        .description(OptionDescription.of(Component.translatable("menu.the_sound_of_walking.report.full.tooltip")))
                                         .available(Minecraft.getInstance().level != null)
                                         .action((screen, opt) -> {
                                             opt.setAvailable(false);
@@ -153,8 +153,8 @@ class PFOptionsScreen {
                                         })
                                         .build())
                                 .option(ButtonOption.createBuilder()
-                                        .name(Component.translatable("menu.pf.report.missing_sounds"))
-                                        .description(OptionDescription.of(Component.translatable("menu.pf.report.missing_sounds.tooltip")))
+                                        .name(Component.translatable("menu.the_sound_of_walking.report.missing_sounds"))
+                                        .description(OptionDescription.of(Component.translatable("menu.the_sound_of_walking.report.missing_sounds.tooltip")))
                                         .available(Minecraft.getInstance().level != null)
                                         .action((screen, opt) -> {
                                             var report = PresenceFootsteps.getInstance().getEngine().missingSoundReport();
@@ -168,8 +168,8 @@ class PFOptionsScreen {
                                         })
                                         .build())
                                 .option(ButtonOption.createBuilder()
-                                        .name(Component.translatable("menu.pf.report.acoustics"))
-                                        .description(OptionDescription.of(Component.translatable("menu.pf.report.acoustics.tooltip")))
+                                        .name(Component.translatable("menu.the_sound_of_walking.report.acoustics"))
+                                        .description(OptionDescription.of(Component.translatable("menu.the_sound_of_walking.report.acoustics.tooltip")))
                                         .action((screen, opt) -> {
                                             opt.setAvailable(false);
                                             BlockReport.execute(loc -> {
@@ -210,8 +210,8 @@ class PFOptionsScreen {
 
     private Option<Integer> createVolumeOption(String key, Integer def, Integer min, Integer max, Supplier<Integer> getter, Consumer<Integer> setter) {
         return Option.<Integer>createBuilder()
-                .name(Component.translatable("menu.pf." + key))
-                .description(OptionDescription.of(Component.translatable("menu.pf." + key + ".tooltip")))
+                .name(Component.translatable("menu.the_sound_of_walking." + key))
+                .description(OptionDescription.of(Component.translatable("menu.the_sound_of_walking." + key + ".tooltip")))
                 .binding(def, getter, setter)
                 .controller(opt -> IntegerSliderControllerBuilder.create(opt)
                         .range(min, max)
@@ -222,7 +222,7 @@ class PFOptionsScreen {
 
     public Option<Boolean> createOnOffOption(String key, Boolean def, Supplier<Boolean> getter, Consumer<Boolean> setter) {
         return Option.<Boolean>createBuilder()
-                .name(Component.translatable("menu.pf." + key))
+                .name(Component.translatable("menu.the_sound_of_walking." + key))
                 .binding(def, getter, setter)
                 .controller(opt -> BooleanControllerBuilder.create(opt)
                         .onOffFormatter()
