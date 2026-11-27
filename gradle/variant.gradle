@@ -32,9 +32,15 @@ tasks.withType(AbstractArchiveTask).configureEach {
 }
 
 repositories {
-    maven {
-        name = 'YACL'
-        url = 'https://maven.isxander.dev/releases'
+    // why are older YACL releases are available on Modrinth... but not on YACL's own Maven repo?
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter { includeModule('maven.modrinth', 'yacl') }
     }
 }
 

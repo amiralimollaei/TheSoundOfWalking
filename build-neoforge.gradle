@@ -20,7 +20,7 @@ neoForge {
 }
 
 dependencies {
-    implementation "dev.isxander:yet-another-config-lib:${property('yacl_version')}"
+    implementation "maven.modrinth:yacl:${property('yacl_version')}"
 }
 
 repositories {

@@ -46,17 +46,18 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraftVersion}"
-    api "net.fabricmc:fabric-loader:${property('loader_version')}"
     if (remapped) {
         mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc:fabric-loader:${property('loader_version')}"
         // Remapped Loom resolves an older Mixin than Fabric Loader 0.19.3 requires.
         runtimeOnly "net.fabricmc:sponge-mixin:${property('mixin_version')}"
         modImplementation "net.fabricmc.fabric-api:fabric-api:${property('fabric_version')}"
-        modImplementation "dev.isxander:yet-another-config-lib:${property('yacl_version')}"
-        modImplementation "com.terraformersmc:modmenu:${property('modmenu_version')}"
+        modImplementation "maven.modrinth:yacl:${property('yacl_version')}"
+        modImplementation("com.terraformersmc:modmenu:${property('modmenu_version')}") { transitive = false }
     } else {
+        api "net.fabricmc:fabric-loader:${property('loader_version')}"
         implementation "net.fabricmc.fabric-api:fabric-api:${property('fabric_version')}"
-        implementation "dev.isxander:yet-another-config-lib:${property('yacl_version')}"
-        implementation "com.terraformersmc:modmenu:${property('modmenu_version')}"
+        implementation "maven.modrinth:yacl:${property('yacl_version')}"
+        implementation("com.terraformersmc:modmenu:${property('modmenu_version')}") { transitive = false }
     }
 }
