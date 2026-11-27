@@ -23,7 +23,7 @@
     ]
   },
   "mixins": [
-    "presencefootsteps.mixin.json"
+    "the_sound_of_walking.mixin.json"
   ],
   "depends": {
     "minecraft": "${minecraftVersion}",

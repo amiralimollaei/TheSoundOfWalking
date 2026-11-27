@@ -18,7 +18,7 @@ authors = "Hurricaaane (Ha3), Sollace, AmirAli Mollaei"
 javaVersion = "[${javaVersion},)"
 
 [[mixins]]
-config = "presencefootsteps.mixin.json"
+config = "the_sound_of_walking.mixin.json"
 
 [[dependencies.${modId}]]
 modId = "minecraft"

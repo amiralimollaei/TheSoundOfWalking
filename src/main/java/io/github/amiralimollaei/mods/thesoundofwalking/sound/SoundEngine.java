@@ -195,7 +195,7 @@ public class SoundEngine implements PreparableReloadListener {
                         generator.generateFootsteps();
                     });
                 } catch (Throwable t) {
-                    CrashReport report = CrashReport.forThrowable(t, "Generating PF sounds for entity");
+                    CrashReport report = CrashReport.forThrowable(t, "The Sound of Walking: generating entity footstep sounds");
                     CrashReportCategory section = report.addCategory("Entity being ticked");
                     if (e == null) {
                         section.setDetail("Entity Type", "null");
@@ -204,7 +204,7 @@ public class SoundEngine implements PreparableReloadListener {
                         section.setDetail("Entity's Locomotion Type", isolator.locomotions().lookup(e));
                         section.setDetail("Entity is Golem", isolator.golems().contains(e.getType()));
                     }
-                    config.populateCrashReport(report.addCategory("PF Configuration"));
+                    config.populateCrashReport(report.addCategory("The Sound of Walking configuration"));
                     throw new ReportedException(report);
                 }
             });
@@ -249,7 +249,7 @@ public class SoundEngine implements PreparableReloadListener {
     //?}
 
     private void reloadResources(ResourceManager manager, ProfilerFiller profiler) {
-        profiler.push("Reloading PF Sounds");
+        profiler.push("The Sound of Walking: reload sounds");
         try {
             reloadEverything(manager);
         } finally {

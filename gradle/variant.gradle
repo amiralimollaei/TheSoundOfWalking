@@ -98,7 +98,7 @@ processResources {
         expand(metadata) { escapeBackslash = true }
     }
     if (minecraftVersion > '1.21.1') {
-        filesMatching('presencefootsteps.mixin.json') {
+        filesMatching('the_sound_of_walking.mixin.json') {
             filter { String line -> line.trim() == '"MDebugScreenOverlay",' ? null : line }
         }
     }
