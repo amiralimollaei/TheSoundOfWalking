@@ -14,7 +14,7 @@
     },
     {
       "acoustic": {
-        "name": "pf_presence.lino.lino_run",
+        "name": "walking.lino.lino_run",
         "volume": {
           "min": 90.0,
           "max": 100.0
@@ -43,7 +43,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.waxedsurface.waxedsurface_wander",
+      "name": "walking.waxedsurface.waxedsurface_wander",
       "volume": {
         "min": 20.0,
         "max": 50.0
@@ -56,7 +56,7 @@
     },
     {
       "acoustic": {
-        "name": "pf_presence.waxedsurface.waxedsurface_wander",
+        "name": "walking.waxedsurface.waxedsurface_wander",
         "volume": {
           "min": 20.0,
           "max": 50.0
@@ -98,7 +98,7 @@
     },
     {
       "acoustic": {
-        "name": "pf_presence.waxedsurface.waxedsurface_wander",
+        "name": "walking.waxedsurface.waxedsurface_wander",
         "volume": {
           "min": 20.0,
           "max": 50.0

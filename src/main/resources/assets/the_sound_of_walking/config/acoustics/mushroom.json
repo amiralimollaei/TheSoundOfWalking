@@ -1,7 +1,7 @@
 {
   "wander": [
     {
-      "name": "pf_presence.mud.mud_walk",
+      "name": "walking.mud.mud_walk",
       "volume": {
         "min": 30.000002,
         "max": 50.0
@@ -13,7 +13,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.snow.snow_walk",
+      "name": "walking.snow.snow_walk",
       "volume": {
         "min": 30.000002,
         "max": 40.0
@@ -27,7 +27,7 @@
   ],
   "land": [
     {
-      "name": "pf_presence.mud.mud_walk",
+      "name": "walking.mud.mud_walk",
       "volume": {
         "min": 30.000002,
         "max": 50.0
@@ -39,7 +39,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.snow.snow_walk",
+      "name": "walking.snow.snow_walk",
       "volume": {
         "min": 30.000002,
         "max": 40.0
@@ -53,7 +53,7 @@
   ],
   "walk": [
     {
-      "name": "pf_presence.mud.mud_walk",
+      "name": "walking.mud.mud_walk",
       "volume": {
         "min": 30.000002,
         "max": 50.0
@@ -65,7 +65,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.snow.snow_walk",
+      "name": "walking.snow.snow_walk",
       "volume": {
         "min": 30.000002,
         "max": 40.0

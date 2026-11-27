@@ -1,6 +1,6 @@
 {
   "walk": {
-    "name": "pf_presence.rug.rug_walk",
+    "name": "walking.rug.rug_walk",
     "volume": 7.0,
     "pitch": {
       "min": 95.0,

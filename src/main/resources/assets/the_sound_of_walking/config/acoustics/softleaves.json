@@ -1,7 +1,7 @@
 {
   "jump": [
     {
-      "name": "pf_presence.dirt.dirt_wander",
+      "name": "walking.dirt.dirt_wander",
       "volume": 40.0,
       "pitch": {
         "min": 95.0,
@@ -10,7 +10,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.leaves.leaves_through",
+      "name": "walking.leaves.leaves_through",
       "volume": 40.0,
       "pitch": {
         "min": 95.0,
@@ -20,7 +20,7 @@
     }
   ],
   "wander": {
-    "name": "pf_presence.dirt.dirt_wander",
+    "name": "walking.dirt.dirt_wander",
     "volume": 40.0,
     "pitch": {
       "min": 95.0,
@@ -30,7 +30,7 @@
   },
   "land": [
     {
-      "name": "pf_presence.dirt.dirt_land",
+      "name": "walking.dirt.dirt_land",
       "volume": 40.0,
       "pitch": {
         "min": 95.0,
@@ -39,7 +39,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.leaves.leaves_through",
+      "name": "walking.leaves.leaves_through",
       "volume": 40.0,
       "pitch": {
         "min": 95.0,
@@ -48,7 +48,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.dirt.dirt_walk",
+      "name": "walking.dirt.dirt_walk",
       "volume": 50.0,
       "pitch": {
         "min": 95.0,
@@ -58,7 +58,7 @@
     },
     {
       "acoustic": {
-        "name": "pf_presence.dirt.dirt_run",
+        "name": "walking.dirt.dirt_run",
         "volume": {
           "min": 90.0,
           "max": 100.0
@@ -75,7 +75,7 @@
   ],
   "walk": [
     {
-      "name": "pf_presence.dirt.dirt_walk",
+      "name": "walking.dirt.dirt_walk",
       "volume": 20.0,
       "pitch": {
         "min": 95.0,
@@ -84,7 +84,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.leaves.leaves_through",
+      "name": "walking.leaves.leaves_through",
       "volume": 30.000002,
       "pitch": 80.0,
       "type": "basic"
@@ -92,7 +92,7 @@
   ],
   "run": [
     {
-      "name": "pf_presence.dirt.dirt_run",
+      "name": "walking.dirt.dirt_run",
       "volume": 20.0,
       "pitch": {
         "min": 95.0,
@@ -101,7 +101,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.leaves.leaves_through",
+      "name": "walking.leaves.leaves_through",
       "volume": 30.000002,
       "pitch": {
         "min": 95.0,

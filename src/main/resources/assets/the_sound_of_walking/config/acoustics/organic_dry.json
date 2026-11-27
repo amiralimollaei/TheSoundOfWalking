@@ -1,6 +1,6 @@
 {
   "jump": {
-    "name": "pf_presence.grass.grass_run",
+    "name": "walking.grass.grass_run",
     "volume": {
       "min": 90.0,
       "max": 100.0
@@ -12,7 +12,7 @@
     "type": "basic"
   },
   "wander": {
-    "name": "pf_presence.dirt.dirt_wander",
+    "name": "walking.dirt.dirt_wander",
     "volume": {
       "min": 90.0,
       "max": 100.0
@@ -25,7 +25,7 @@
   },
   "land": [
     {
-      "name": "pf_presence.grass.grass_run",
+      "name": "walking.grass.grass_run",
       "volume": {
         "min": 90.0,
         "max": 100.0
@@ -38,7 +38,7 @@
     },
     {
       "acoustic": {
-        "name": "pf_presence.grass.grass_run",
+        "name": "walking.grass.grass_run",
         "volume": {
           "min": 90.0,
           "max": 100.0
@@ -54,7 +54,7 @@
     }
   ],
   "walk": {
-    "name": "pf_presence.grass.grass_run",
+    "name": "walking.grass.grass_run",
     "volume": {
       "min": 90.0,
       "max": 100.0
@@ -66,7 +66,7 @@
     "type": "basic"
   },
   "run": {
-    "name": "pf_presence.grass.grass_run",
+    "name": "walking.grass.grass_run",
     "volume": {
       "min": 90.0,
       "max": 100.0

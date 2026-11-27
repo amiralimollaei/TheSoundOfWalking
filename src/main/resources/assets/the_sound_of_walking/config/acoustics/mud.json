@@ -1,6 +1,6 @@
 {
   "wander": {
-    "name": "pf_presence.mud.mud_wander",
+    "name": "walking.mud.mud_wander",
     "volume": {
       "min": 90.0,
       "max": 100.0
@@ -13,7 +13,7 @@
   },
   "land": [
     {
-      "name": "pf_presence.mud.mud_walk",
+      "name": "walking.mud.mud_walk",
       "volume": {
         "min": 90.0,
         "max": 100.0
@@ -26,7 +26,7 @@
     },
     {
       "acoustic": {
-        "name": "pf_presence.mud.mud_walk",
+        "name": "walking.mud.mud_walk",
         "volume": {
           "min": 90.0,
           "max": 100.0
@@ -42,7 +42,7 @@
     }
   ],
   "walk": {
-    "name": "pf_presence.mud.mud_walk",
+    "name": "walking.mud.mud_walk",
     "volume": {
       "min": 90.0,
       "max": 100.0

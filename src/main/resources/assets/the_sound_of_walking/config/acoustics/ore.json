@@ -1,6 +1,6 @@
 {
   "wander": {
-    "name": "pf_presence.stone.stone_wander",
+    "name": "walking.stone.stone_wander",
     "volume": {
       "min": 90.0,
       "max": 100.0
@@ -13,7 +13,7 @@
   },
   "land": [
     {
-      "name": "pf_presence.stone.stone_run",
+      "name": "walking.stone.stone_run",
       "volume": {
         "min": 90.0,
         "max": 100.0
@@ -25,7 +25,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.stone.stone_walk",
+      "name": "walking.stone.stone_walk",
       "volume": 50.0,
       "pitch": {
         "min": 95.0,
@@ -35,7 +35,7 @@
     },
     {
       "acoustic": {
-        "name": "pf_presence.stone.stone_run",
+        "name": "walking.stone.stone_run",
         "volume": {
           "min": 90.0,
           "max": 100.0
@@ -51,7 +51,7 @@
     }
   ],
   "walk": {
-    "name": "pf_presence.stone.stone_walk",
+    "name": "walking.stone.stone_walk",
     "volume": {
       "min": 90.0,
       "max": 100.0
@@ -63,7 +63,7 @@
     "type": "basic"
   },
   "run": {
-    "name": "pf_presence.stone.stone_run",
+    "name": "walking.stone.stone_run",
     "volume": {
       "min": 90.0,
       "max": 100.0

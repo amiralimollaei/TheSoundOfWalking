@@ -1,7 +1,7 @@
 {
   "wander": [
     {
-      "name": "pf_presence.marble.marble_wander",
+      "name": "walking.marble.marble_wander",
       "volume": {
         "min": 90.0,
         "max": 100.0
@@ -17,7 +17,7 @@
         {
           "weight": 4,
           "acoustic": {
-            "name": "pf_presence.metalbox.metalbox_wander",
+            "name": "walking.metalbox.metalbox_wander",
             "volume": {
               "min": 10.0,
               "max": 50.0
@@ -50,7 +50,7 @@
   ],
   "land": [
     {
-      "name": "pf_presence.metalbox.metalbox_run",
+      "name": "walking.metalbox.metalbox_run",
       "volume": {
         "min": 90.0,
         "max": 100.0
@@ -62,7 +62,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.metalbox.metalbox_walk",
+      "name": "walking.metalbox.metalbox_walk",
       "volume": 50.0,
       "pitch": {
         "min": 95.0,
@@ -72,7 +72,7 @@
     },
     {
       "acoustic": {
-        "name": "pf_presence.metalbox.metalbox_run",
+        "name": "walking.metalbox.metalbox_run",
         "volume": {
           "min": 90.0,
           "max": 100.0
@@ -88,7 +88,7 @@
     }
   ],
   "walk": {
-    "name": "pf_presence.metalbox.metalbox_walk",
+    "name": "walking.metalbox.metalbox_walk",
     "volume": {
       "min": 90.0,
       "max": 100.0
@@ -100,7 +100,7 @@
     "type": "basic"
   },
   "run": {
-    "name": "pf_presence.metalbox.metalbox_run",
+    "name": "walking.metalbox.metalbox_run",
     "volume": {
       "min": 90.0,
       "max": 100.0

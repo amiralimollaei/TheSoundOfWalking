@@ -1,24 +1,24 @@
 {
   "wander": {
-    "name": "pf_presence.gravel.gravel_wander",
+    "name": "walking.gravel.gravel_wander",
     "volume": 55.0,
     "pitch": { "min": 110.0, "max": 120.0 },
     "type": "basic"
   },
   "walk": {
-    "name": "pf_presence.gravel.gravel_walk",
+    "name": "walking.gravel.gravel_walk",
     "volume": 65.0,
     "pitch": { "min": 113.0, "max": 123.0 },
     "type": "basic"
   },
   "run": {
-    "name": "pf_presence.gravel.gravel_run",
+    "name": "walking.gravel.gravel_run",
     "volume": 75.0,
     "pitch": { "min": 111.0, "max": 121.0 },
     "type": "basic"
   },
   "land": {
-    "name": "pf_presence.gravel.gravel_land",
+    "name": "walking.gravel.gravel_land",
     "volume": 80.0,
     "pitch": { "min": 107.0, "max": 117.0 },
     "type": "basic"

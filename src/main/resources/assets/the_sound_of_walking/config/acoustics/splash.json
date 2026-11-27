@@ -2,7 +2,7 @@
   "jump": {
     "acoustic": [
       {
-        "name": "pf_presence.water.water_through",
+        "name": "walking.water.water_through",
         "volume": {
           "min": 90.0,
           "max": 100.0
@@ -14,7 +14,7 @@
         "type": "basic"
       },
       {
-        "name": "pf_presence.water_stereofix.water_through",
+        "name": "walking.water_stereofix.water_through",
         "volume": {
           "min": 90.0,
           "max": 100.0
@@ -32,7 +32,7 @@
   "land": {
     "acoustic": [
       {
-        "name": "pf_presence.water.water_through",
+        "name": "walking.water.water_through",
         "volume": {
           "min": 90.0,
           "max": 100.0
@@ -44,7 +44,7 @@
         "type": "basic"
       },
       {
-        "name": "pf_presence.water_stereofix.water_through",
+        "name": "walking.water_stereofix.water_through",
         "volume": {
           "min": 90.0,
           "max": 100.0
@@ -62,7 +62,7 @@
   "walk": {
     "acoustic": [
       {
-        "name": "pf_presence.water.water_through",
+        "name": "walking.water.water_through",
         "volume": {
           "min": 90.0,
           "max": 100.0
@@ -74,7 +74,7 @@
         "type": "basic"
       },
       {
-        "name": "pf_presence.water_stereofix.water_through",
+        "name": "walking.water_stereofix.water_through",
         "volume": {
           "min": 90.0,
           "max": 100.0

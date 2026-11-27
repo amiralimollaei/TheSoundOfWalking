@@ -1,6 +1,6 @@
 {
   "walk": {
-    "name": "pf_presence.metalbar.metalbar_wander",
+    "name": "walking.metalbar.metalbar_wander",
     "volume": {
       "min": 13.0,
       "max": 16.0

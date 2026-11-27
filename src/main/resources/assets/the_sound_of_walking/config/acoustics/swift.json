@@ -1,6 +1,6 @@
 {
   "swim": {
-    "name": "pf_presence.land",
+    "name": "walking.land",
     "volume": {
       "min": 10.0,
       "max": 100.0
@@ -12,7 +12,7 @@
     "type": "basic"
   },
   "walk": {
-    "name": "pf_presence.land",
+    "name": "walking.land",
     "volume": {
       "min": 10.0,
       "max": 100.0

@@ -1,6 +1,6 @@
 {
   "wander": {
-    "name": "pf_presence.dirt.dirt_wander",
+    "name": "walking.dirt.dirt_wander",
     "volume": {
       "min": 90.0,
       "max": 100.0
@@ -13,7 +13,7 @@
   },
   "land": [
     {
-      "name": "pf_presence.concrete.concrete_walk",
+      "name": "walking.concrete.concrete_walk",
       "volume": {
         "min": 90.0,
         "max": 100.0
@@ -26,7 +26,7 @@
     },
     {
       "acoustic": {
-        "name": "pf_presence.concrete.concrete_walk",
+        "name": "walking.concrete.concrete_walk",
         "volume": {
           "min": 90.0,
           "max": 100.0
@@ -41,7 +41,7 @@
       "type": "delayed"
     },
     {
-      "name": "pf_presence.weakice.weakice_walk",
+      "name": "walking.weakice.weakice_walk",
       "volume": {
         "min": 40.0,
         "max": 60.000004
@@ -52,7 +52,7 @@
   ],
   "walk": [
     {
-      "name": "pf_presence.concrete.concrete_walk",
+      "name": "walking.concrete.concrete_walk",
       "volume": {
         "min": 90.0,
         "max": 100.0
@@ -64,7 +64,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.weakice.weakice_walk",
+      "name": "walking.weakice.weakice_walk",
       "volume": {
         "min": 10.0,
         "max": 20.0

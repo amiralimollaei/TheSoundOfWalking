@@ -1,6 +1,6 @@
 {
   "wander": {
-    "name": "pf_presence.marble.marble_wander",
+    "name": "walking.marble.marble_wander",
     "volume": {
       "min": 90.0,
       "max": 100.0
@@ -13,7 +13,7 @@
   },
   "land": [
     {
-      "name": "pf_presence.marble.marble_run",
+      "name": "walking.marble.marble_run",
       "volume": {
         "min": 90.0,
         "max": 100.0
@@ -26,7 +26,7 @@
     },
     {
       "acoustic": {
-        "name": "pf_presence.marble.marble_run",
+        "name": "walking.marble.marble_run",
         "volume": {
           "min": 90.0,
           "max": 100.0
@@ -42,7 +42,7 @@
     }
   ],
   "walk": {
-    "name": "pf_presence.marble.marble_walk",
+    "name": "walking.marble.marble_walk",
     "volume": {
       "min": 90.0,
       "max": 100.0
@@ -54,7 +54,7 @@
     "type": "basic"
   },
   "run": {
-    "name": "pf_presence.marble.marble_run",
+    "name": "walking.marble.marble_run",
     "volume": {
       "min": 90.0,
       "max": 100.0

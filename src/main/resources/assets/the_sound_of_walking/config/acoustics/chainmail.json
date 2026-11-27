@@ -1,7 +1,7 @@
 {
   "walk": {
     "acoustic": {
-      "name": "pf_presence.chain.chain_wander",
+      "name": "walking.chain.chain_wander",
       "volume": {
         "min": 1.0,
         "max": 4.0

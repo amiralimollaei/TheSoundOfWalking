@@ -12,7 +12,7 @@
     "type": "basic"
   },
   "jump": {
-    "name": "pf_presence.mud.mud_walk",
+    "name": "walking.mud.mud_walk",
     "volume": {
       "min": 1.0,
       "max": 5.0
@@ -49,7 +49,7 @@
   },
   "walk": [
     {
-      "name": "pf_presence.mud.mud_walk",
+      "name": "walking.mud.mud_walk",
       "volume": {
         "min": 90.0,
         "max": 100.0

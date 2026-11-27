@@ -1,7 +1,7 @@
 {
   "acoustic": {
     "wander": {
-      "name": "pf_presence.mud.mud_wander",
+      "name": "walking.mud.mud_wander",
       "volume": 50.0,
       "pitch": {
         "min": 95.0,
@@ -11,7 +11,7 @@
     },
     "land": [
       {
-        "name": "pf_presence.mud.mud_walk",
+        "name": "walking.mud.mud_walk",
         "volume": 50.0,
         "pitch": {
           "min": 95.0,
@@ -21,7 +21,7 @@
       },
       {
         "acoustic": {
-          "name": "pf_presence.mud.mud_walk",
+          "name": "walking.mud.mud_walk",
           "volume": 50.0,
           "pitch": {
             "min": 95.0,
@@ -34,7 +34,7 @@
       }
     ],
     "walk": {
-      "name": "pf_presence.mud.mud_walk",
+      "name": "walking.mud.mud_walk",
       "volume": 50.0,
       "pitch": {
         "min": 95.0,

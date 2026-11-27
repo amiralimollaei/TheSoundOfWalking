@@ -12,6 +12,7 @@
       "MClientPlayNetworkHandler",
       "MDebugScreenOverlay",
       "MLivingEntity",
+      "MSoundPreparations",
       "MSoundSystem"
     ]
 }

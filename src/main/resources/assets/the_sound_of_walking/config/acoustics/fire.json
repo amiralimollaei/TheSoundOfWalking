@@ -1,6 +1,6 @@
 {
   "jump": {
-    "name": "pf_presence.fire.flames",
+    "name": "walking.fire.flames",
     "volume": {
       "min": 90.0,
       "max": 100.0
@@ -12,7 +12,7 @@
     "type": "basic"
   },
   "land": {
-    "name": "pf_presence.fire.flames",
+    "name": "walking.fire.flames",
     "volume": {
       "min": 90.0,
       "max": 100.0
@@ -24,7 +24,7 @@
     "type": "basic"
   },
   "walk": {
-    "name": "pf_presence.fire.flames",
+    "name": "walking.fire.flames",
     "volume": {
       "min": 90.0,
       "max": 100.0

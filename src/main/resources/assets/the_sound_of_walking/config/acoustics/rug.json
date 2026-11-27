@@ -1,6 +1,6 @@
 {
   "wander": {
-    "name": "pf_presence.grass.grass_wander",
+    "name": "walking.grass.grass_wander",
     "volume": {
       "min": 90.0,
       "max": 100.0
@@ -13,7 +13,7 @@
   },
   "land": [
     {
-      "name": "pf_presence.rug.rug_walk",
+      "name": "walking.rug.rug_walk",
       "volume": {
         "min": 90.0,
         "max": 100.0
@@ -26,7 +26,7 @@
     },
     {
       "acoustic": {
-        "name": "pf_presence.rug.rug_walk",
+        "name": "walking.rug.rug_walk",
         "volume": {
           "min": 90.0,
           "max": 100.0
@@ -42,7 +42,7 @@
     }
   ],
   "walk": {
-    "name": "pf_presence.rug.rug_walk",
+    "name": "walking.rug.rug_walk",
     "volume": 70.0,
     "pitch": {
       "min": 95.0,

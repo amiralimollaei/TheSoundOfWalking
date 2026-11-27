@@ -1,21 +1,21 @@
 {
-  "pf_presence.wing": {
+  "walking.wing": {
     "category": "master",
-    "subtitle": "subtitles.pf.wings_flap",
+    "subtitle": "subtitles.the_sound_of_walking.wings_flap",
     "sounds": [
       "the_sound_of_walking:wing/wing1",
       "the_sound_of_walking:wing/wing2",
       "the_sound_of_walking:wing/wing3"
     ]
   },
-  "pf_presence.land": {
+  "walking.land": {
     "category": "master",
-    "subtitle": "subtitles.pf.land",
+    "subtitle": "subtitles.the_sound_of_walking.land",
     "sounds": [
        "the_sound_of_walking:wing/wing0"
     ]
   },
-  "pf_presence.bluntwood.bluntwood_walk": {
+  "walking.bluntwood.bluntwood_walk": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -32,9 +32,9 @@
       "the_sound_of_walking:bluntwood/bluntwood_walk9"
     ]
   },
-  "pf_presence.bluntwood.bluntwood_wander": {
+  "walking.bluntwood.bluntwood_wander": {
     "category": "master",
-    "subtitle": "subtitles.pf.wood_bends",
+    "subtitle": "subtitles.the_sound_of_walking.wood_bends",
     "sounds": [
       "the_sound_of_walking:bluntwood/bluntwood_wander1",
       "the_sound_of_walking:bluntwood/bluntwood_wander2",
@@ -43,9 +43,9 @@
       "the_sound_of_walking:bluntwood/bluntwood_wander5"
     ]
   },
-  "pf_presence.fire.flames": {
+  "walking.fire.flames": {
     "category": "master",
-    "subtitle": "subtitles.pf.fire_flames",
+    "subtitle": "subtitles.the_sound_of_walking.fire_flames",
     "sounds": [
       "the_sound_of_walking:brush/brush_through1",
       "the_sound_of_walking:brush/brush_through10",
@@ -60,9 +60,9 @@
       "the_sound_of_walking:brush/brush_through9"
     ]
   },
-  "pf_presence.brush.brush_through": {
+  "walking.brush.brush_through": {
     "category": "master",
-    "subtitle": "subtitles.pf.grass_rustles",
+    "subtitle": "subtitles.the_sound_of_walking.grass_rustles",
     "sounds": [
       "the_sound_of_walking:brush/brush_through1",
       "the_sound_of_walking:brush/brush_through10",
@@ -77,7 +77,7 @@
       "the_sound_of_walking:brush/brush_through9"
     ]
   },
-  "pf_presence.concrete.concrete_run": {
+  "walking.concrete.concrete_run": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -94,7 +94,7 @@
       "the_sound_of_walking:concrete/concrete_run9"
     ]
   },
-  "pf_presence.concrete.concrete_walk": {
+  "walking.concrete.concrete_walk": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -111,7 +111,7 @@
       "the_sound_of_walking:concrete/concrete_walk9"
     ]
   },
-  "pf_presence.concrete.concrete_wander": {
+  "walking.concrete.concrete_wander": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -122,9 +122,9 @@
       "the_sound_of_walking:concrete/concrete_wander5"
     ]
   },
-  "pf_presence.deckwood.deckwood_run": {
+  "walking.deckwood.deckwood_run": {
     "category": "master",
-    "subtitle": "subtitles.pf.wood_creaks",
+    "subtitle": "subtitles.the_sound_of_walking.wood_creaks",
     "sounds": [
       "the_sound_of_walking:deckwood/deckwood_run1",
       "the_sound_of_walking:deckwood/deckwood_run10",
@@ -139,7 +139,7 @@
       "the_sound_of_walking:deckwood/deckwood_run9"
     ]
   },
-  "pf_presence.dirt.dirt_land": {
+  "walking.dirt.dirt_land": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -149,7 +149,7 @@
       "the_sound_of_walking:dirt/dirt_land4"
     ]
   },
-  "pf_presence.dirt.dirt_run": {
+  "walking.dirt.dirt_run": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -166,7 +166,7 @@
       "the_sound_of_walking:dirt/dirt_run9"
     ]
   },
-  "pf_presence.dirt.dirt_walk": {
+  "walking.dirt.dirt_walk": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -183,7 +183,7 @@
       "the_sound_of_walking:dirt/dirt_walk9"
     ]
   },
-  "pf_presence.dirt.dirt_wander": {
+  "walking.dirt.dirt_wander": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -194,24 +194,24 @@
       "the_sound_of_walking:dirt/dirt_wander5"
     ]
   },
-  "pf_presence.glass.glass_hard": {
+  "walking.glass.glass_hard": {
     "category": "master",
-    "subtitle": "subtitles.pf.glass_rattles",
+    "subtitle": "subtitles.the_sound_of_walking.glass_rattles",
     "sounds": [
       "the_sound_of_walking:glass/glass_hard1"
     ]
   },
-  "pf_presence.glass.glass_hit": {
+  "walking.glass.glass_hit": {
     "category": "master",
-    "subtitle": "subtitles.pf.glass_croak",
+    "subtitle": "subtitles.the_sound_of_walking.glass_croak",
     "sounds": [
       "the_sound_of_walking:glass/glass_hit1",
       "the_sound_of_walking:glass/glass_hit2"
     ]
   },
-  "pf_presence.grass.grass_run": {
+  "walking.grass.grass_run": {
     "category": "master",
-    "subtitle": "subtitles.pf.grass_crunch",
+    "subtitle": "subtitles.the_sound_of_walking.grass_crunch",
     "sounds": [
       "the_sound_of_walking:grass/grass_run1",
       "the_sound_of_walking:grass/grass_run2",
@@ -219,9 +219,9 @@
       "the_sound_of_walking:grass/grass_run4"
     ]
   },
-  "pf_presence.grass.grass_walk": {
+  "walking.grass.grass_walk": {
     "category": "master",
-    "subtitle": "subtitles.pf.grass_crunch",
+    "subtitle": "subtitles.the_sound_of_walking.grass_crunch",
     "sounds": [
       "the_sound_of_walking:grass/grass_walk1",
       "the_sound_of_walking:grass/grass_walk10",
@@ -235,9 +235,9 @@
       "the_sound_of_walking:grass/grass_walk9"
     ]
   },
-  "pf_presence.grass.grass_wander": {
+  "walking.grass.grass_wander": {
     "category": "master",
-    "subtitle": "subtitles.pf.grass_crunch",
+    "subtitle": "subtitles.the_sound_of_walking.grass_crunch",
     "sounds": [
       "the_sound_of_walking:grass/grass_wander1",
       "the_sound_of_walking:grass/grass_wander2",
@@ -247,17 +247,17 @@
       "the_sound_of_walking:grass/grass_wander6"
     ]
   },
-  "pf_presence.gravel.gravel_land": {
+  "walking.gravel.gravel_land": {
     "category": "master",
-    "subtitle": "subtitles.pf.gravel.crunch",
+    "subtitle": "subtitles.the_sound_of_walking.gravel.crunch",
     "sounds": [
       "the_sound_of_walking:gravel/gravel_land1",
       "the_sound_of_walking:gravel/gravel_land2"
     ]
   },
-  "pf_presence.gravel.gravel_run": {
+  "walking.gravel.gravel_run": {
     "category": "master",
-    "subtitle": "subtitles.pf.gravel.crunch",
+    "subtitle": "subtitles.the_sound_of_walking.gravel.crunch",
     "sounds": [
       "the_sound_of_walking:gravel/gravel_run1",
       "the_sound_of_walking:gravel/gravel_run10",
@@ -272,9 +272,9 @@
       "the_sound_of_walking:gravel/gravel_run9"
     ]
   },
-  "pf_presence.gravel.gravel_walk": {
+  "walking.gravel.gravel_walk": {
     "category": "master",
-    "subtitle": "subtitles.pf.gravel.crunch",
+    "subtitle": "subtitles.the_sound_of_walking.gravel.crunch",
     "sounds": [
       "the_sound_of_walking:gravel/gravel_walk1",
       "the_sound_of_walking:gravel/gravel_walk10",
@@ -289,18 +289,18 @@
       "the_sound_of_walking:gravel/gravel_walk9"
     ]
   },
-  "pf_presence.gravel.gravel_wander": {
+  "walking.gravel.gravel_wander": {
     "category": "master",
-    "subtitle": "subtitles.pf.gravel.crunch",
+    "subtitle": "subtitles.the_sound_of_walking.gravel.crunch",
     "sounds": [
       "the_sound_of_walking:gravel/gravel_wander1",
       "the_sound_of_walking:gravel/gravel_wander2",
       "the_sound_of_walking:gravel/gravel_wander3"
     ]
   },
-  "pf_presence.leaves.leaves_through": {
+  "walking.leaves.leaves_through": {
     "category": "master",
-    "subtitle": "subtitles.pf.leaves_rustle",
+    "subtitle": "subtitles.the_sound_of_walking.leaves_rustle",
     "sounds": [
       "the_sound_of_walking:leaves/leaves_through1",
       "the_sound_of_walking:leaves/leaves_through2",
@@ -311,7 +311,7 @@
       "the_sound_of_walking:leaves/leaves_through7"
     ]
   },
-  "pf_presence.lino.lino_run": {
+  "walking.lino.lino_run": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -323,7 +323,7 @@
       "the_sound_of_walking:lino/lino_run6"
     ]
   },
-  "pf_presence.lino.lino_walk": {
+  "walking.lino.lino_walk": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -337,7 +337,7 @@
       "the_sound_of_walking:lino/lino_walk8"
     ]
   },
-  "pf_presence.marble.marble_run": {
+  "walking.marble.marble_run": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -354,7 +354,7 @@
       "the_sound_of_walking:marble/marble_run9"
     ]
   },
-  "pf_presence.marble.marble_walk": {
+  "walking.marble.marble_walk": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -371,7 +371,7 @@
       "the_sound_of_walking:marble/marble_walk9"
     ]
   },
-  "pf_presence.marble.marble_wander": {
+  "walking.marble.marble_wander": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -384,9 +384,9 @@
       "the_sound_of_walking:marble/marble_wander7"
     ]
   },
-  "pf_presence.chain.chain_wander": {
+  "walking.chain.chain_wander": {
     "category": "master",
-    "subtitle": "subtitles.pf.chain",
+    "subtitle": "subtitles.the_sound_of_walking.chain",
     "sounds": [
       "the_sound_of_walking:chain/chain_1",
       "the_sound_of_walking:chain/chain_2",
@@ -402,16 +402,16 @@
       "the_sound_of_walking:chain/chain_12"
     ]
   },
-  "pf_presence.metalbar.metalbar_land": {
+  "walking.metalbar.metalbar_land": {
     "category": "master",
-    "subtitle": "subtitles.pf.metal_clink",
+    "subtitle": "subtitles.the_sound_of_walking.metal_clink",
     "sounds": [
       "the_sound_of_walking:metalbar/metalbar_land1"
     ]
   },
-  "pf_presence.metalbar.metalbar_run": {
+  "walking.metalbar.metalbar_run": {
     "category": "master",
-    "subtitle": "subtitles.pf.metal_clink",
+    "subtitle": "subtitles.the_sound_of_walking.metal_clink",
     "sounds": [
       "the_sound_of_walking:metalbar/metalbar_run1",
       "the_sound_of_walking:metalbar/metalbar_run10",
@@ -426,9 +426,9 @@
       "the_sound_of_walking:metalbar/metalbar_run9"
     ]
   },
-  "pf_presence.metalbar.metalbar_walk": {
+  "walking.metalbar.metalbar_walk": {
     "category": "master",
-    "subtitle": "subtitles.pf.metal_clink",
+    "subtitle": "subtitles.the_sound_of_walking.metal_clink",
     "sounds": [
       "the_sound_of_walking:metalbar/metalbar_walk1",
       "the_sound_of_walking:metalbar/metalbar_walk10",
@@ -443,9 +443,9 @@
       "the_sound_of_walking:metalbar/metalbar_walk9"
     ]
   },
-  "pf_presence.metalbar.metalbar_wander": {
+  "walking.metalbar.metalbar_wander": {
     "category": "master",
-    "subtitle": "subtitles.pf.metal_clink",
+    "subtitle": "subtitles.the_sound_of_walking.metal_clink",
     "sounds": [
       "the_sound_of_walking:metalbar/metalbar_wander1",
       "the_sound_of_walking:metalbar/metalbar_wander2",
@@ -455,9 +455,9 @@
       "the_sound_of_walking:metalbar/metalbar_wander6"
     ]
   },
-  "pf_presence.metalbox.metalbox_run": {
+  "walking.metalbox.metalbox_run": {
     "category": "master",
-    "subtitle": "subtitles.pf.metal_clink",
+    "subtitle": "subtitles.the_sound_of_walking.metal_clink",
     "sounds": [
       "the_sound_of_walking:metalbox/metalbox_run1",
       "the_sound_of_walking:metalbox/metalbox_run10",
@@ -471,9 +471,9 @@
       "the_sound_of_walking:metalbox/metalbox_run9"
     ]
   },
-  "pf_presence.metalbox.metalbox_walk": {
+  "walking.metalbox.metalbox_walk": {
     "category": "master",
-    "subtitle": "subtitles.pf.metal_clink",
+    "subtitle": "subtitles.the_sound_of_walking.metal_clink",
     "sounds": [
       "the_sound_of_walking:metalbox/metalbox_walk1",
       "the_sound_of_walking:metalbox/metalbox_walk2",
@@ -486,9 +486,9 @@
       "the_sound_of_walking:metalbox/metalbox_walk9"
     ]
   },
-  "pf_presence.metalbox.metalbox_wander": {
+  "walking.metalbox.metalbox_wander": {
     "category": "master",
-    "subtitle": "subtitles.pf.metal_clink",
+    "subtitle": "subtitles.the_sound_of_walking.metal_clink",
     "sounds": [
       "the_sound_of_walking:metalbox/metalbox_wander1",
       "the_sound_of_walking:metalbox/metalbox_wander2",
@@ -496,9 +496,9 @@
       "the_sound_of_walking:metalbox/metalbox_wander4"
     ]
   },
-  "pf_presence.mud.mud_walk": {
+  "walking.mud.mud_walk": {
     "category": "master",
-    "subtitle": "subtitles.pf.mud_squealk",
+    "subtitle": "subtitles.the_sound_of_walking.mud_squealk",
     "sounds": [
       "the_sound_of_walking:mud/mud_walk1",
       "the_sound_of_walking:mud/mud_walk2",
@@ -508,9 +508,9 @@
       "the_sound_of_walking:mud/mud_walk6"
     ]
   },
-  "pf_presence.mud.mud_wander": {
+  "walking.mud.mud_wander": {
     "category": "master",
-    "subtitle": "subtitles.pf.mud_squealk",
+    "subtitle": "subtitles.the_sound_of_walking.mud_squealk",
     "sounds": [
       "the_sound_of_walking:mud/mud_wander1",
       "the_sound_of_walking:mud/mud_wander2",
@@ -518,9 +518,9 @@
       "the_sound_of_walking:mud/mud_wander4"
     ]
   },
-  "pf_presence.muffledice.muffledice_walk": {
+  "walking.muffledice.muffledice_walk": {
     "category": "master",
-    "subtitle": "subtitles.pf.ice_crack",
+    "subtitle": "subtitles.the_sound_of_walking.ice_crack",
     "sounds": [
       "the_sound_of_walking:muffledice/muffledice_walk1",
       "the_sound_of_walking:muffledice/muffledice_walk10",
@@ -534,9 +534,9 @@
       "the_sound_of_walking:muffledice/muffledice_walk9"
     ]
   },
-  "pf_presence.quicksand.quicksand_walk": {
+  "walking.quicksand.quicksand_walk": {
     "category": "master",
-    "subtitle": "subtitles.pf.sand_crunch",
+    "subtitle": "subtitles.the_sound_of_walking.sand_crunch",
     "sounds": [
       "the_sound_of_walking:quicksand/quicksand_walk1",
       "the_sound_of_walking:quicksand/quicksand_walk10",
@@ -551,7 +551,7 @@
       "the_sound_of_walking:quicksand/quicksand_walk9"
     ]
   },
-  "pf_presence.rug.rug_walk": {
+  "walking.rug.rug_walk": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -568,9 +568,9 @@
       "the_sound_of_walking:rug/rug_walk9"
     ]
   },
-  "pf_presence.sand.sand_run": {
+  "walking.sand.sand_run": {
     "category": "master",
-    "subtitle": "subtitles.pf.sand_crunch",
+    "subtitle": "subtitles.the_sound_of_walking.sand_crunch",
     "sounds": [
       "the_sound_of_walking:sand/sand_run1",
       "the_sound_of_walking:sand/sand_run10",
@@ -585,9 +585,9 @@
       "the_sound_of_walking:sand/sand_run9"
     ]
   },
-  "pf_presence.sand.sand_walk": {
+  "walking.sand.sand_walk": {
     "category": "master",
-    "subtitle": "subtitles.pf.sand_crunch",
+    "subtitle": "subtitles.the_sound_of_walking.sand_crunch",
     "sounds": [
       "the_sound_of_walking:sand/sand_walk1",
       "the_sound_of_walking:sand/sand_walk10",
@@ -602,9 +602,9 @@
       "the_sound_of_walking:sand/sand_walk9"
     ]
   },
-  "pf_presence.snow.snow_run": {
+  "walking.snow.snow_run": {
     "category": "master",
-    "subtitle": "subtitles.pf.snow_crunch",
+    "subtitle": "subtitles.the_sound_of_walking.snow_crunch",
     "sounds": [
       "the_sound_of_walking:snow/snow_run1",
       "the_sound_of_walking:snow/snow_run10",
@@ -619,9 +619,9 @@
       "the_sound_of_walking:snow/snow_run9"
     ]
   },
-  "pf_presence.snow.snow_walk": {
+  "walking.snow.snow_walk": {
     "category": "master",
-    "subtitle": "subtitles.pf.snow_crunch",
+    "subtitle": "subtitles.the_sound_of_walking.snow_crunch",
     "sounds": [
       "the_sound_of_walking:snow/snow_walk1",
       "the_sound_of_walking:snow/snow_walk10",
@@ -636,9 +636,9 @@
       "the_sound_of_walking:snow/snow_walk9"
     ]
   },
-  "pf_presence.snow.snow_wander": {
+  "walking.snow.snow_wander": {
     "category": "master",
-    "subtitle": "subtitles.pf.snow_crunch",
+    "subtitle": "subtitles.the_sound_of_walking.snow_crunch",
     "sounds": [
       "the_sound_of_walking:snow/snow_wander1",
       "the_sound_of_walking:snow/snow_wander2",
@@ -647,9 +647,9 @@
       "the_sound_of_walking:snow/snow_wander5"
     ]
   },
-  "pf_presence.squeakywood.squeakywood_walk": {
+  "walking.squeakywood.squeakywood_walk": {
     "category": "master",
-    "subtitle": "subtitles.pf.wood_squeak",
+    "subtitle": "subtitles.the_sound_of_walking.wood_squeak",
     "sounds": [
       "the_sound_of_walking:squeakywood/squeakywood_walk1",
       "the_sound_of_walking:squeakywood/squeakywood_walk10",
@@ -664,9 +664,9 @@
       "the_sound_of_walking:squeakywood/squeakywood_walk9"
     ]
   },
-  "pf_presence.squeakywood.squeakywood_wander": {
+  "walking.squeakywood.squeakywood_wander": {
     "category": "master",
-    "subtitle": "subtitles.pf.wood_squeak",
+    "subtitle": "subtitles.the_sound_of_walking.wood_squeak",
     "sounds": [
       "the_sound_of_walking:squeakywood/squeakywood_wander1",
       "the_sound_of_walking:squeakywood/squeakywood_wander2",
@@ -677,9 +677,9 @@
       "the_sound_of_walking:squeakywood/squeakywood_wander7"
     ]
   },
-  "pf_presence.waxedsurface.waxedsurface_wander": {
+  "walking.waxedsurface.waxedsurface_wander": {
     "category": "master",
-    "subtitle": "subtitles.pf.wax_squeak",
+    "subtitle": "subtitles.the_sound_of_walking.wax_squeak",
     "sounds": [
       "the_sound_of_walking:squeakywood/squeakywood_wander1",
       "the_sound_of_walking:squeakywood/squeakywood_wander2",
@@ -690,7 +690,7 @@
       "the_sound_of_walking:squeakywood/squeakywood_wander7"
     ]
   },
-  "pf_presence.stone.stone_run": {
+  "walking.stone.stone_run": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -707,7 +707,7 @@
       "the_sound_of_walking:stone/stone_run9"
     ]
   },
-  "pf_presence.stone.stone_walk": {
+  "walking.stone.stone_walk": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -724,7 +724,7 @@
       "the_sound_of_walking:stone/stone_walk9"
     ]
   },
-  "pf_presence.stone.stone_wander": {
+  "walking.stone.stone_wander": {
     "category": "master",
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -735,9 +735,9 @@
       "the_sound_of_walking:stone/stone_wander5"
     ]
   },
-  "pf_presence.water.water_through": {
+  "walking.water.water_through": {
     "category": "master",
-    "subtitle": "subtitles.pf.swim",
+    "subtitle": "subtitles.the_sound_of_walking.swim",
     "sounds": [
       "the_sound_of_walking:water/water_through1",
       "the_sound_of_walking:water/water_through10",
@@ -752,9 +752,9 @@
       "the_sound_of_walking:water/water_through9"
     ]
   },
-  "pf_presence.water.water_wander": {
+  "walking.water.water_wander": {
     "category": "master",
-    "subtitle": "subtitles.pf.swim",
+    "subtitle": "subtitles.the_sound_of_walking.swim",
     "sounds": [
       "the_sound_of_walking:water/water_wander1",
       "the_sound_of_walking:water/water_wander2",
@@ -763,9 +763,9 @@
       "the_sound_of_walking:water/water_wander5"
     ]
   },
-  "pf_presence.water_stereofix.water_through": {
+  "walking.water_stereofix.water_through": {
     "category": "master",
-    "subtitle": "subtitles.pf.swim",
+    "subtitle": "subtitles.the_sound_of_walking.swim",
     "sounds": [
       "the_sound_of_walking:water_stereofix/water_through1",
       "the_sound_of_walking:water_stereofix/water_through10",
@@ -780,9 +780,9 @@
       "the_sound_of_walking:water_stereofix/water_through9"
     ]
   },
-  "pf_presence.water_stereofix.water_wander": {
+  "walking.water_stereofix.water_wander": {
     "category": "master",
-    "subtitle": "subtitles.pf.swim",
+    "subtitle": "subtitles.the_sound_of_walking.swim",
     "sounds": [
       "the_sound_of_walking:water_stereofix/water_wander1",
       "the_sound_of_walking:water_stereofix/water_wander2",
@@ -791,9 +791,9 @@
       "the_sound_of_walking:water_stereofix/water_wander5"
     ]
   },
-  "pf_presence.weakice.weakice_walk": {
+  "walking.weakice.weakice_walk": {
     "category": "master",
-    "subtitle": "subtitles.pf.ice_crack",
+    "subtitle": "subtitles.the_sound_of_walking.ice_crack",
     "sounds": [
       "the_sound_of_walking:weakice/weakice_walk1",
       "the_sound_of_walking:weakice/weakice_walk10",
@@ -807,9 +807,9 @@
       "the_sound_of_walking:weakice/weakice_walk9"
     ]
   },
-  "pf_presence.crumbly_stone.crumbly_stone_walk": {
+  "walking.crumbly_stone.crumbly_stone_walk": {
     "category": "master",
-    "subtitle": "subtitles.pf.stone_crack",
+    "subtitle": "subtitles.the_sound_of_walking.stone_crack",
     "sounds": [
       "the_sound_of_walking:weakice/weakice_walk1",
       "the_sound_of_walking:weakice/weakice_walk10",
@@ -823,9 +823,9 @@
       "the_sound_of_walking:weakice/weakice_walk9"
     ]
   },
-  "pf_presence.wood.wood_walk": {
+  "walking.wood.wood_walk": {
     "category": "master",
-    "subtitle": "subtitles.pf.wood_creaks",
+    "subtitle": "subtitles.the_sound_of_walking.wood_creaks",
     "sounds": [
       "the_sound_of_walking:wood/wood_walk1",
       "the_sound_of_walking:wood/wood_walk10",

@@ -1,7 +1,7 @@
 {
   "jump": [
     {
-      "name": "pf_presence.leaves.leaves_through",
+      "name": "walking.leaves.leaves_through",
       "volume": 50.0,
       "pitch": {
         "min": 95.0,
@@ -10,7 +10,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.brush.brush_through",
+      "name": "walking.brush.brush_through",
       "volume": 30.000002,
       "pitch": {
         "min": 95.0,
@@ -21,7 +21,7 @@
   ],
   "land": [
     {
-      "name": "pf_presence.leaves.leaves_through",
+      "name": "walking.leaves.leaves_through",
       "volume": 50.0,
       "pitch": {
         "min": 95.0,
@@ -30,7 +30,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.brush.brush_through",
+      "name": "walking.brush.brush_through",
       "volume": 30.000002,
       "pitch": {
         "min": 95.0,
@@ -41,7 +41,7 @@
   ],
   "walk": [
     {
-      "name": "pf_presence.leaves.leaves_through",
+      "name": "walking.leaves.leaves_through",
       "volume": 50.0,
       "pitch": {
         "min": 95.0,
@@ -50,7 +50,7 @@
       "type": "basic"
     },
     {
-      "name": "pf_presence.brush.brush_through",
+      "name": "walking.brush.brush_through",
       "volume": 30.000002,
       "pitch": {
         "min": 95.0,

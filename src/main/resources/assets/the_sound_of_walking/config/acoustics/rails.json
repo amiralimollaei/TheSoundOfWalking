@@ -1,6 +1,6 @@
 {
   "jump": {
-    "name": "pf_presence.metalbar.metalbar_run",
+    "name": "walking.metalbar.metalbar_run",
     "volume": 20.0,
     "pitch": {
       "min": 95.0,
@@ -9,7 +9,7 @@
     "type": "basic"
   },
   "land": {
-    "name": "pf_presence.metalbar.metalbar_run",
+    "name": "walking.metalbar.metalbar_run",
     "volume": 20.0,
     "pitch": {
       "min": 95.0,
@@ -18,7 +18,7 @@
     "type": "basic"
   },
   "walk": {
-    "name": "pf_presence.metalbar.metalbar_run",
+    "name": "walking.metalbar.metalbar_run",
     "volume": 20.0,
     "pitch": {
       "min": 95.0,
