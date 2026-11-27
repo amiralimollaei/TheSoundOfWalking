@@ -64,6 +64,16 @@ public class AcousticsPlayer implements AcousticLibrary {
             playVanillaStep(association, options);
         }
 
+        int segments = association.groundCoverSegments();
+        if (segments >= 4 || (segments > 0 && soundPlayer.getRNG().nextInt(4) < segments)) {
+            SoundType vanillaSound = association.groundCoverVanillaSound();
+            if (vanillaSound == null) {
+                playAcoustic(association.source(), association.groundCover(), event, options);
+            } else {
+                playVanillaStep(association.source(), vanillaSound, options);
+            }
+        }
+
         if (association.wet().isEmitter() && Options.WET_VOLUME_OPTIONS.get("volume_percentage") > 0.1F) {
             playAcoustic(association.source(), association.wet(), event, options.and(Options.WET_VOLUME_OPTIONS));
         }
@@ -85,7 +95,11 @@ public class AcousticsPlayer implements AcousticLibrary {
             soundType = above.getSoundType();
         }
 
-        soundPlayer.playSound(association.source(),
+        playVanillaStep(association.source(), soundType, options);
+    }
+
+    private void playVanillaStep(LivingEntity source, SoundType soundType, Options options) {
+        soundPlayer.playSound(source,
                 soundType.getStepSound().location().toString(),
                 soundType.getVolume() * 0.15F,
                 soundType.getPitch(),

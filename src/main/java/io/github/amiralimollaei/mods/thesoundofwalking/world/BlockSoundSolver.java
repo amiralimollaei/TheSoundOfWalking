@@ -15,7 +15,14 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+//? if >1.21.1 {
+import net.minecraft.world.level.block.SegmentableBlock;
+//?}
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
+//? if 1.21.1 {
+/*import net.minecraft.world.level.block.state.properties.BlockStateProperties;*/
+//?}
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -230,17 +237,29 @@ public class BlockSoundSolver implements Solver {
         final boolean hasRain = entity.level().isRainingAt(pos);
         BlockState carpet = getBlockStateAt(entity, pos);
         VoxelShape shape = carpet.getCollisionShape(entity.level(), pos);
-        boolean isValidCarpet = !shape.isEmpty() && shape.max(Axis.Y) < 0.3F;
+        SoundsKey carpetSound = SoundsKey.UNASSIGNED;
+        if (shape.isEmpty()) {
+            VoxelShape outline = carpet.getShape(entity.level(), pos);
+            if (!outline.isEmpty() && outline.max(Axis.Y) < 0.3F) {
+                carpetSound = associations.getMappedCarpet(carpet);
+            }
+        } else if (shape.max(Axis.Y) < 0.3F) {
+            carpetSound = associations.get(pos, carpet, Substrates.CARPET);
+        }
         SoundsKey association = SoundsKey.UNASSIGNED;
         SoundsKey foliage = SoundsKey.UNASSIGNED;
         SoundsKey wetAssociation = SoundsKey.UNASSIGNED;
+        boolean hasCarpetSound = carpetSound.isResult() && carpetSound.isEmitter();
+        int groundCoverSegments = hasCarpetSound ? getGroundCoverSegments(carpet) : 0;
+        SoundsKey groundCover = groundCoverSegments > 0 ? carpetSound : SoundsKey.UNASSIGNED;
+        SoundType groundCoverVanillaSound = groundCover.isVanilla() ? carpet.getSoundType() : null;
 
-        if (isValidCarpet && (association = associations.get(pos, carpet, Substrates.CARPET)).isEmitter() && !association.isSilent()) {
+        if (hasCarpetSound && groundCoverSegments == 0) {
+            association = carpetSound;
             target = carpet;
             // reference frame moved up by 1
         } else {
-            // This condition implies that if the carpet is NOT_EMITTER, solving will
-            // CONTINUE with the actual block surface the player is walking on
+            // Resolve the base surface when the overlay is silent, absent, or blended with the base.
             pos.move(Direction.DOWN);
             association = associations.get(pos, target, Substrates.DEFAULT);
 
@@ -289,6 +308,15 @@ public class BlockSoundSolver implements Solver {
             wetAssociation = associations.get(pos, target, Substrates.WET);
         }
 
-        return Association.of(target, pos, entity, associations.wasLastMatchGolem() && entity.onGround(), association, wetAssociation, foliage);
+        return Association.of(target, pos, entity, associations.wasLastMatchGolem() && entity.onGround(), association, wetAssociation,
+                foliage, groundCover, groundCoverSegments, groundCoverVanillaSound);
+    }
+
+    private static int getGroundCoverSegments(BlockState state) {
+        //? if >1.21.1 {
+        return state.getBlock() instanceof SegmentableBlock cover ? state.getValue(cover.getSegmentAmountProperty()) : 0;
+        //?} else {
+        /*return state.hasProperty(BlockStateProperties.FLOWER_AMOUNT) ? state.getValue(BlockStateProperties.FLOWER_AMOUNT) : 0;*/
+        //?}
     }
 }

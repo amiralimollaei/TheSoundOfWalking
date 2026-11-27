@@ -94,6 +94,14 @@ public final class AssociationPool {
         return SoundsKey.UNASSIGNED;
     }
 
+    SoundsKey getMappedCarpet(BlockState state) {
+        if (getForState(state, Substrates.CARPET)) {
+            return association;
+        }
+        BlockState baseState = DerivedBlock.getBaseOf(state);
+        return !baseState.isAir() && getForState(baseState, Substrates.CARPET) ? association : SoundsKey.UNASSIGNED;
+    }
+
     private boolean getForState(BlockState state, String substrate) {
         return (association = engine.getIsolator().blocks(entity.getType()).getAssociation(state, substrate)).isResult();
     }

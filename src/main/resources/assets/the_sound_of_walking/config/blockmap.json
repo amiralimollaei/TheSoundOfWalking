@@ -257,12 +257,15 @@
 	"minecraft:red_mushroom": "NOT_EMITTER",
 
 	"minecraft:pink_petals": "NOT_EMITTER",
+	"minecraft:pink_petals.carpet": "leaves",
 	"minecraft:pink_petals.messy": "MESSY_GROUND",
 
 	"minecraft:wildflowers": "NOT_EMITTER",
+	"minecraft:wildflowers.carpet": "leaves",
 	"minecraft:wildflowers.messy": "MESSY_GROUND",
 
 	"minecraft:leaf_litter": "NOT_EMITTER",
+	"minecraft:leaf_litter.carpet": "straw",
 	"minecraft:leaf_litter.messy": "MESSY_GROUND",
 
 	"minecraft:gold_block": "hardmetal",
