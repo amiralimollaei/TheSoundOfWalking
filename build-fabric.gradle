@@ -5,7 +5,8 @@ plugins {
 }
 
 def minecraftVersion = sc.current.version
-def remapped = minecraftVersion == '1.21.1'
+def remapped = sc.current.parsed.matches('<26.1')
+def useYaclMaven = minecraftVersion == '1.21.11'
 apply plugin: (remapped ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom')
 
 apply from: rootProject.file('gradle/variant.gradle')
@@ -41,7 +42,26 @@ repositories {
     }
     flatDir { dirs rootProject.file('lib') }
     mavenLocal()
-    maven { name 'modmenu'; url 'https://maven.terraformersmc.com/releases' }
+    exclusiveContent {
+        forRepository {
+            maven { name = 'modmenu'; url = 'https://maven.terraformersmc.com/releases' }
+        }
+        filter { includeModule('com.terraformersmc', 'modmenu') }
+    }
+    if (useYaclMaven) {
+        exclusiveContent {
+            forRepository {
+                maven { name = 'YACL'; url = 'https://maven.isxander.dev/releases' }
+            }
+            filter { includeModule('dev.isxander', 'yet-another-config-lib') }
+        }
+        exclusiveContent {
+            forRepository {
+                maven { name = 'Quilt'; url = 'https://maven.quiltmc.org/repository/release' }
+            }
+            filter { includeGroup('org.quiltmc.parsers') }
+        }
+    }
 }
 
 dependencies {
@@ -52,7 +72,8 @@ dependencies {
         // Remapped Loom resolves an older Mixin than Fabric Loader 0.19.3 requires.
         runtimeOnly "net.fabricmc:sponge-mixin:${property('mixin_version')}"
         modImplementation "net.fabricmc.fabric-api:fabric-api:${property('fabric_version')}"
-        modImplementation "maven.modrinth:yacl:${property('yacl_version')}"
+        def yacl = useYaclMaven ? 'dev.isxander:yet-another-config-lib' : 'maven.modrinth:yacl'
+        modImplementation "${yacl}:${property('yacl_version')}"
         modImplementation("com.terraformersmc:modmenu:${property('modmenu_version')}") { transitive = false }
     } else {
         api "net.fabricmc:fabric-loader:${property('loader_version')}"

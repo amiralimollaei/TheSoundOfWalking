@@ -33,7 +33,7 @@ public enum Locomotion {
     private final String translationKey = "menu.the_sound_of_walking.stance." + name().toLowerCase(Locale.ROOT);
 
     Locomotion() {
-        //~ if >1.21.1 'entity, engine' -> '_, _'
+        //~ if >=26.1 'entity, engine' -> '_, _'
         constructor = (entity, engine) -> Optional.empty();
     }
 

@@ -7,13 +7,13 @@ import java.util.function.Consumer;
 import io.github.amiralimollaei.mods.thesoundofwalking.WalkingDebugHud;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-//? if >1.21.1 {
+//~ if >=26.1 'keybinding.v1.KeyBindingHelper' -> 'keymapping.v1.KeyMappingHelper'
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+//? if >1.21.1 {
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 //?} else {
-/*import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;*/
+/*import net.fabricmc.fabric.api.resource.ResourceManagerHelper;*/
 //?}
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.MappingResolver;
@@ -49,15 +49,16 @@ final class FabricPlatformService implements PlatformService {
     @Override
     public void registerClientHooks(Consumer<Minecraft> onTick, SoundEngine engine, WalkingDebugHud debugHud,
             KeyMapping optionsKey, KeyMapping toggleKey) {
-        //? if >1.21.1 {
+        //~ if >=26.1 'KeyBindingHelper.registerKeyBinding' -> 'KeyMappingHelper.registerKeyMapping'
         KeyMappingHelper.registerKeyMapping(optionsKey);
+        //~ if >=26.1 'KeyBindingHelper.registerKeyBinding' -> 'KeyMappingHelper.registerKeyMapping'
         KeyMappingHelper.registerKeyMapping(toggleKey);
+        //? if >1.21.1 {
+        //~ if >=26.1 registerReloader -> registerReloadListener
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(SoundEngine.ID, engine);
         DebugScreenEntries.register(WalkingDebugHud.ID, debugHud);
         //?} else {
-        /*KeyBindingHelper.registerKeyBinding(optionsKey);
-        KeyBindingHelper.registerKeyBinding(toggleKey);
-        ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(engine);*/
+        /*ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(engine);*/
         //?}
         ClientTickEvents.END_CLIENT_TICK.register(onTick::accept);
     }

@@ -106,7 +106,7 @@ processResources {
     filesMatching(neoForge ? 'META-INF/neoforge.mods.toml' : 'fabric.mod.json') {
         expand(metadata) { escapeBackslash = true }
     }
-    if (minecraftVersion > '1.21.1') {
+    if (sc.current.parsed.matches('>=1.21.11')) {
         filesMatching('the_sound_of_walking.mixin.json') {
             filter { String line -> line.trim() == '"MDebugScreenOverlay",' ? null : line }
         }

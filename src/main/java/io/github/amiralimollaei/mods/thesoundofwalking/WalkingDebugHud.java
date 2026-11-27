@@ -52,6 +52,7 @@ public class WalkingDebugHud implements DebugScreenEntry {
         Minecraft client = Minecraft.getInstance();
         finalList.addToGroup(DebugScreenEntries.SOUND_MOOD, statusLines(client));
         if (client.hitResult instanceof BlockHitResult block && block.getType() == HitResult.Type.BLOCK) {
+            //~ if >=26.1 'LOOKING_AT_BLOCK,' -> 'LOOKING_AT_BLOCK_STATE,'
             finalList.addToGroup(DebugScreenEntries.LOOKING_AT_BLOCK_STATE, blockLines(client, block));
         } else if (client.hitResult instanceof EntityHitResult entity) {
             finalList.addToGroup(DebugScreenEntries.LOOKING_AT_ENTITY, entityLines(entity));

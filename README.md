@@ -6,6 +6,8 @@ Formerly Presence Footsteps Lite. A fork of Presence Footsteps, originally creat
 
 The Sound of Walking adds custom footstep sounds for players and mobs in Minecraft. What you hear changes with the surface underfoot.
 
+Supported Minecraft versions: 1.21.1, 1.21.11, 26.1, 26.2, and 26.3, on both Fabric and NeoForge.
+
 ---
 
 - Wooden chests are creaky and old.
