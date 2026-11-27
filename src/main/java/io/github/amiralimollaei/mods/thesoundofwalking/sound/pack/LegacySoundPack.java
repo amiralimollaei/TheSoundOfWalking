@@ -7,6 +7,8 @@ import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.stream.Stream;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
@@ -42,13 +44,14 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
         return new LegacySoundPack(new MinecraftSoundPack(resources), sounds);
     }
 
-    public static String adaptSubtitle(Identifier event, String subtitle) {
+    @Nullable
+    public static String subtitleFallbackKey(Identifier event, @Nullable String subtitle) {
         String prefix = "subtitles.pf.";
         if (subtitle != null && subtitle.startsWith(prefix)
                 && (event.getNamespace().equals(STEREO) || event.getNamespace().equals(MONO))) {
             return "subtitles." + TheSoundOfWalking.MOD_ID + "." + subtitle.substring(prefix.length());
         }
-        return subtitle;
+        return null;
     }
 
     private LegacySoundPack(MinecraftSoundPack current, SoundManager sounds) {
