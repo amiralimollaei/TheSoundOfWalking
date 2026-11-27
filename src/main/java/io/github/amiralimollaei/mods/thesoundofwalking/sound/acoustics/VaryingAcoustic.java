@@ -44,9 +44,6 @@ record VaryingAcoustic(
             throw new JsonParseException("Acoustic is missing a name");
         }
         String name = jso.get("name").getAsString();
-        if (name.isEmpty()) {
-            throw new JsonParseException("Acoustic is missing a name");
-        }
         return new VaryingAcoustic(
                 context.getSoundName(name),
                 context.defaultVolume().read("volume", jso),
