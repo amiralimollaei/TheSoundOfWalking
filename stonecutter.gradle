@@ -1,7 +1,3 @@
-plugins {
-    id 'dev.kikugie.stonecutter'
-}
-
 version = property('mod_version')
 
 stonecutter.active '26.2-fabric'
@@ -11,6 +7,7 @@ stonecutter.parameters {
     constants['neoforge'] = current.project.endsWith('-neoforge')
 
     replacements.string(current.version != '1.21.1') {
+        include('**/*.java')
         replace('ResourceLocation', 'Identifier')
         replace('net.minecraft.Util', 'net.minecraft.util.Util')
         replace('getStepSound().getLocation()', 'getStepSound().location()')
