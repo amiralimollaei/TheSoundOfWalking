@@ -1,16 +1,20 @@
 package io.github.amiralimollaei.mods.thesoundofwalking.sound.pack;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.BiConsumer;
+import java.util.function.Function;
 import java.util.stream.Stream;
 
 import org.jetbrains.annotations.Nullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
 
 import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
@@ -20,6 +24,7 @@ import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundEventRegistration;
 import net.minecraft.client.resources.sounds.SoundEventRegistrationSerializer;
 import net.minecraft.client.sounds.SoundManager;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 
@@ -44,11 +49,37 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
         return new LegacySoundPack(new MinecraftSoundPack(resources), sounds);
     }
 
+    private static boolean isLegacyNamespace(String namespace) {
+        return namespace.equals(STEREO) || namespace.equals(MONO);
+    }
+
+    public static SoundEventRegistration adaptRegistration(Identifier event, SoundEventRegistration registration,
+            Map<Identifier, ?> soundFiles) {
+        if (registration == null || !isLegacyNamespace(event.getNamespace())) {
+            return registration;
+        }
+
+        List<Sound> samples = registration.getSounds();
+        List<Sound> filtered = null;
+        for (int i = 0; i < samples.size(); i++) {
+            Sound sample = samples.get(i);
+            if (sample.getType() == Sound.Type.FILE && !soundFiles.containsKey(sample.getPath())) {
+                if (filtered == null) {
+                    filtered = new ArrayList<>(samples.size() - 1);
+                    filtered.addAll(samples.subList(0, i));
+                }
+            } else if (filtered != null) {
+                filtered.add(sample);
+            }
+        }
+        return filtered == null ? registration
+                : new SoundEventRegistration(filtered, registration.isReplace(), registration.getSubtitle());
+    }
+
     @Nullable
     public static String subtitleFallbackKey(Identifier event, @Nullable String subtitle) {
         String prefix = "subtitles.pf.";
-        if (subtitle != null && subtitle.startsWith(prefix)
-                && (event.getNamespace().equals(STEREO) || event.getNamespace().equals(MONO))) {
+        if (subtitle != null && subtitle.startsWith(prefix) && isLegacyNamespace(event.getNamespace())) {
             return "subtitles." + TheSoundOfWalking.MOD_ID + "." + subtitle.substring(prefix.length());
         }
         return null;
@@ -80,6 +111,50 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
         }
         var legacy = Identifier.fromNamespaceAndPath(STEREO, id.getPath());
         return merge(current.config(legacy), current.config(id));
+    }
+
+    @Override
+    public <T> Stream<T> configObjects(Identifier id, Function<JsonObject, T> decoder) {
+        if (!hasLegacyResources || !id.getPath().equals("config/blockmap.json")) {
+            return SoundPack.super.configObjects(id, decoder);
+        }
+        boolean renameChain = shouldRenameBlock("chain", "iron_chain");
+        boolean renameGrass = shouldRenameBlock("grass", "short_grass");
+        if (!renameChain && !renameGrass) {
+            return SoundPack.super.configObjects(id, decoder);
+        }
+        Function<JsonObject, T> legacyDecoder = decoder.compose(map -> upgradeBlockKeys(map, renameChain, renameGrass));
+        return config(id).map(layer -> layer.object(isLegacyConfig(layer) ? legacyDecoder : decoder))
+                .filter(Objects::nonNull);
+    }
+
+    private static boolean shouldRenameBlock(String oldPath, String newPath) {
+        return !BuiltInRegistries.BLOCK.containsKey(Identifier.withDefaultNamespace(oldPath))
+                && BuiltInRegistries.BLOCK.containsKey(Identifier.withDefaultNamespace(newPath));
+    }
+
+    private static JsonObject upgradeBlockKeys(JsonObject map, boolean renameChain, boolean renameGrass) {
+        var upgraded = new JsonObject();
+        map.entrySet().forEach(entry -> {
+            String key = entry.getKey();
+            String replacement = key;
+            if (renameChain && isBlockKey(key, "minecraft:chain")) {
+                replacement = "minecraft:iron_chain" + key.substring("minecraft:chain".length());
+            } else if (renameGrass && isBlockKey(key, "minecraft:grass")) {
+                replacement = "minecraft:short_grass" + key.substring("minecraft:grass".length());
+            }
+
+            if (replacement == key || !map.has(replacement)) {
+                upgraded.add(replacement, entry.getValue());
+            }
+        });
+        return upgraded;
+    }
+
+    private static boolean isBlockKey(String key, String blockId) {
+        int length = blockId.length();
+        return key.startsWith(blockId) && (key.length() == length
+                || key.charAt(length) == '.' || key.charAt(length) == '[');
     }
 
     @Override
@@ -164,7 +239,7 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
     public Identifier fallbackAlias(Identifier requested) {
         String namespace = requested.getNamespace();
         String path = requested.getPath();
-        if (namespace.equals(STEREO) || namespace.equals(MONO)) {
+        if (isLegacyNamespace(namespace)) {
             return Identifier.fromNamespaceAndPath(SoundEvents.namespace(namespace.equals(STEREO)), nativePath(path));
         }
         if (path.startsWith(LEGACY_EVENT_PREFIX)

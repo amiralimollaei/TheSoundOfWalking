@@ -25,12 +25,16 @@ record SimultaneousAcoustic(List<Acoustic> acoustics) implements Acoustic {
 
     @SuppressWarnings("deprecation")
     @Deprecated
-    static final Serializer FACTORY = (json, context) -> new SimultaneousAcoustic(
-            (json.isJsonArray() ? json.getAsJsonArray() : json.getAsJsonObject().getAsJsonArray("array")).asList()
-            .stream()
-            .map(i -> Acoustic.read(context, i))
-            .toList()
-    );
+    static final Serializer FACTORY = (json, context) -> {
+        var entries = (json.isJsonArray()
+                ? json.getAsJsonArray() : json.getAsJsonObject().getAsJsonArray("array")).asList();
+        int size = entries.size();
+        // Gson's lenient legacy reader represents a trailing array comma as a final null, we should ignore that
+        if (size > 1 && entries.get(size - 1).isJsonNull()) {
+            entries = entries.subList(0, size - 1);
+        }
+        return new SimultaneousAcoustic(entries.stream().map(entry -> Acoustic.read(context, entry)).toList());
+    };
 
     @Override
     public String type() {

@@ -12,6 +12,8 @@
       "MClientPlayNetworkHandler",
       "MDebugScreenOverlay",
       "MLivingEntity",
+      "MSoundManager",
+      "MSoundPreparations",
       "MSoundSystem",
       "MWeighedSoundEvents"
     ]

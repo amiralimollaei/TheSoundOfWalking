@@ -1,6 +1,7 @@
 package io.github.amiralimollaei.mods.thesoundofwalking.sound.pack;
 
 import java.io.Reader;
+import java.util.Objects;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -18,6 +19,10 @@ import net.minecraft.resources.Identifier;
 
 public interface SoundPack {
     Stream<? extends ConfigLayer> config(Identifier id);
+
+    default <T> Stream<T> configObjects(Identifier id, Function<JsonObject, T> decoder) {
+        return config(id).map(layer -> layer.object(decoder)).filter(Objects::nonNull);
+    }
 
     Stream<Preset> presets();
 
