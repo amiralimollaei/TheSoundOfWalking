@@ -51,17 +51,25 @@ public class WalkingDebugHud implements DebugScreenEntry {
     public void display(DebugScreenDisplayer finalList, @Nullable Level world, @Nullable LevelChunk clientChunk, @Nullable LevelChunk chunk) {
         Minecraft client = Minecraft.getInstance();
         finalList.addToGroup(DebugScreenEntries.SOUND_MOOD, statusLines(client));
+        Level clientLevel = client.level;
+        if (clientLevel == null) {
+            return;
+        }
         if (client.hitResult instanceof BlockHitResult block && block.getType() == HitResult.Type.BLOCK) {
             //~ if >=26.1 'LOOKING_AT_BLOCK,' -> 'LOOKING_AT_BLOCK_STATE,'
-            finalList.addToGroup(DebugScreenEntries.LOOKING_AT_BLOCK_STATE, blockLines(client, block));
+            finalList.addToGroup(DebugScreenEntries.LOOKING_AT_BLOCK_STATE, blockLines(clientLevel, block));
         } else if (client.hitResult instanceof EntityHitResult entity) {
             finalList.addToGroup(DebugScreenEntries.LOOKING_AT_ENTITY, entityLines(entity));
         }
     }
     //?} else {
     /*public void appendTargetLines(Minecraft client, List<String> lines) {
+        Level clientLevel = client.level;
+        if (clientLevel == null) {
+            return;
+        }
         if (client.hitResult instanceof BlockHitResult block && block.getType() == HitResult.Type.BLOCK) {
-            lines.addAll(blockLines(client, block));
+            lines.addAll(blockLines(clientLevel, block));
         } else if (client.hitResult instanceof EntityHitResult entity) {
             lines.addAll(entityLines(entity));
         }
@@ -98,16 +106,16 @@ public class WalkingDebugHud implements DebugScreenEntry {
         );
     }
 
-    private List<String> blockLines(Minecraft client, BlockHitResult blockHit) {
+    private List<String> blockLines(Level level, BlockHitResult blockHit) {
         BlockPos pos = blockHit.getBlockPos();
-        BlockState state = client.level.getBlockState(pos);
+        BlockState state = level.getBlockState(pos);
         BlockPos above = pos.above();
         BlockState base = DerivedBlock.getBaseOf(state);
-        //~ if >1.21.1 'getPrecipitationAt(above)' -> 'getPrecipitationAt(above, client.level.getSeaLevel())'
-        boolean hasRain = client.level.isRaining() && client.level.getBiome(above).value().getPrecipitationAt(above, client.level.getSeaLevel()) == Biome.Precipitation.RAIN;
-        boolean hasLava = client.level.getFluidState(above).is(FluidTags.LAVA);
-        boolean hasWater = client.level.isRainingAt(above) || state.getFluidState().is(FluidTags.WATER)
-                || client.level.getFluidState(above).is(FluidTags.WATER);
+        //~ if >1.21.1 'getPrecipitationAt(above)' -> 'getPrecipitationAt(above, level.getSeaLevel())'
+        boolean hasRain = level.isRaining() && level.getBiome(above).value().getPrecipitationAt(above, level.getSeaLevel()) == Biome.Precipitation.RAIN;
+        boolean hasLava = level.getFluidState(above).is(FluidTags.LAVA);
+        boolean hasWater = level.isRainingAt(above) || state.getFluidState().is(FluidTags.WATER)
+                || level.getFluidState(above).is(FluidTags.WATER);
 
         List<String> lines = new ArrayList<>();
         lines.add("");
