@@ -19,12 +19,17 @@ jobs:
           set -euo pipefail
           archive_name=$(awk -F= '$1 == "archive_name" { print $2 }' gradle.properties)
           mod_version=$(awk -F= '$1 == "mod_version" { print $2 }' gradle.properties)
+          metadata_separator=+
+          if [[ $mod_version == *+* ]]; then
+            metadata_separator=.
+          fi
           mkdir -p build/push-artifacts
           for properties in versions/*/gradle.properties; do
             variant_dir=${properties%/gradle.properties}
             variant=${variant_dir##*/}
-            suffix=${variant%-fabric}
-            artifact="$variant_dir/build/libs/$archive_name-mc$suffix-$mod_version"
+            minecraft_version=${variant%-*}
+            loader=${variant##*-}
+            artifact="$variant_dir/build/libs/$archive_name-$loader-$mod_version${metadata_separator}mc$minecraft_version"
             cp -- "$artifact.jar" "$artifact-sources.jar" build/push-artifacts/
           done
       - name: Upload all variants

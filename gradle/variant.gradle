@@ -17,15 +17,18 @@ def modrinthId = property('modrinth_project_id')
 version = rootProject.version
 group = rootProject.group
 def releaseVersion = version.toString()
+def minecraftReleaseVersion = releaseVersion + (releaseVersion.contains('+') ? '.' : '+') + "mc${minecraftVersion}"
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
     withSourcesJar()
 }
 
-def artifactSuffix = "mc${minecraftVersion}" + (neoForge ? '-neoforge' : '')
 base {
-    archivesName = "${property('archive_name')}-${artifactSuffix}"
+    archivesName = "${property('archive_name')}-${loader}"
+}
+tasks.withType(AbstractArchiveTask).configureEach {
+    archiveVersion = minecraftReleaseVersion
 }
 
 repositories {
@@ -119,7 +122,7 @@ tasks.named('modrinth') {
 modrinth {
     token = System.env.MODRINTH_KEY
     projectId = modrinthId
-    versionNumber = releaseVersion + (releaseVersion.contains('+') ? '.' : '+') + artifactSuffix.replace('-', '.')
+    versionNumber = minecraftReleaseVersion
     versionName = "${modDisplayName} ${releaseVersion} for Minecraft ${minecraftVersion}" + (neoForge ? ' (NeoForge)' : '')
     changelog = "[Changelog](${repositoryUrl}/releases/tag/${releaseVersion})"
     loaders = [loader]
