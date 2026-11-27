@@ -5,8 +5,6 @@ import java.util.Optional;
 import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.StepSoundGenerator;
-import io.github.amiralimollaei.mods.thesoundofwalking.util.PlayerUtil;
-import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
@@ -39,11 +37,6 @@ public interface StepSoundSource {
         @Override
         public boolean isStepBlocked() {
             SoundEngine engine = TheSoundOfWalking.getInstance().getEngine();
-
-            Minecraft client = Minecraft.getInstance();
-            if (!PlayerUtil.isUnpublishedSingleplayer(client) && client.hasSingleplayerServer()) {
-                return true;// Allow footsteps when in lan and multiplayer
-            }
             if (!engine.getConfig().isExclusiveMode() && !(entity instanceof Player)) {
                 return false;
             }
