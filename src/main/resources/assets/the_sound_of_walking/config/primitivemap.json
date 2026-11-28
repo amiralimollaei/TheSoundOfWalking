@@ -29,7 +29,7 @@
     "minecraft:block.ladder.step": "ladder",
     "minecraft:block.ancient_debris.step": "hardsteel,stone",
     "minecraft:block.lodestone.step": "stonemachine",
-    "minecraft:block.frogspawn.step": "NON_EMITTER",
+    "minecraft:block.frogspawn.step": "NOT_EMITTER",
     "minecraft:block.amethyst_cluster.step": "chimes",
     "minecraft:block.powder_snow.step": "snow",
     "minecraft:block.amethyst_block.step": "chimes",

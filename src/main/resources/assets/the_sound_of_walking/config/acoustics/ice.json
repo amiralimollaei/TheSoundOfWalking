@@ -1,43 +1,7 @@
 {
-  "stand": {
-    "name": "walking.weakice.weakice_walk",
-    "volume": {
-      "min": 0.0,
-      "max": 10.0
-    },
-    "pitch": {
-      "min": 95.0,
-      "max": 104.99999
-    },
-    "type": "basic"
-  },
-  "jump": {
-    "name": "walking.stone.stone_wander",
-    "volume": {
-      "min": 90.0,
-      "max": 100.0
-    },
-    "pitch": {
-      "min": 95.0,
-      "max": 104.99999
-    },
-    "type": "basic"
-  },
-  "wander": {
-    "name": "walking.stone.stone_wander",
-    "volume": {
-      "min": 90.0,
-      "max": 100.0
-    },
-    "pitch": {
-      "min": 95.0,
-      "max": 104.99999
-    },
-    "type": "basic"
-  },
-  "land": [
+  "jump": [
     {
-      "name": "walking.concrete.concrete_run",
+      "name": "walking.stone.stone_wander",
       "volume": {
         "min": 90.0,
         "max": 100.0
@@ -49,11 +13,51 @@
       "type": "basic"
     },
     {
-      "name": "walking.stone.stone_walk",
-      "volume": 50.0,
+      "name": "walking.concrete.concrete_wander",
+      "volume": {
+        "min": 40.0,
+        "max": 50.0
+      },
       "pitch": {
         "min": 95.0,
         "max": 104.99999
+      },
+      "type": "basic"
+    }
+  ],
+  "wander": [
+    {
+      "name": "walking.stone.stone_wander",
+      "volume": {
+        "min": 40.0,
+        "max": 50.0
+      },
+      "pitch": {
+        "min": 95.0,
+        "max": 104.99999
+      },
+      "type": "basic"
+    }
+  ],
+  "land": [
+    {
+      "name": "walking.concrete.concrete_run",
+      "volume": {
+        "min": 90.0,
+        "max": 100.0
+      },
+      "pitch": {
+        "min": 110.0,
+        "max": 130.0
+      },
+      "type": "basic"
+    },
+    {
+      "name": "walking.stone.stone_walk",
+      "volume": 50.0,
+      "pitch": {
+        "min": 150.0,
+        "max": 170.0
       },
       "type": "basic"
     },
@@ -65,8 +69,8 @@
           "max": 100.0
         },
         "pitch": {
-          "min": 95.0,
-          "max": 104.99999
+          "min": 150.0,
+          "max": 170.0
         },
         "type": "basic"
       },
@@ -74,26 +78,14 @@
       "type": "delayed"
     },
     {
-      "name": "walking.muffledice.muffledice_walk",
-      "volume": {
-        "min": 80.0,
-        "max": 100.0
-      },
-      "pitch": {
-        "min": 95.0,
-        "max": 104.99999
-      },
-      "type": "basic"
-    },
-    {
       "name": "walking.weakice.weakice_walk",
       "volume": {
-        "min": 50.0,
-        "max": 70.0
+        "min": 15.0,
+        "max": 25.0
       },
       "pitch": {
-        "min": 95.0,
-        "max": 104.99999
+        "min": 80.0,
+        "max": 90.0
       },
       "type": "basic"
     }
@@ -106,20 +98,66 @@
         "max": 100.0
       },
       "pitch": {
-        "min": 65.0,
-        "max": 70.0
+        "min": 150.0,
+        "max": 170.0
       },
       "type": "basic"
     },
     {
-      "name": "walking.muffledice.muffledice_walk",
+      "acoustic": {
+        "name": "walking.concrete.concrete_walk",
+        "volume": {
+          "min": 40.0,
+          "max": 50.0
+        },
+        "pitch": {
+          "min": 150.0,
+          "max": 170.0
+        },
+        "type": "basic"
+      },
+      "delay": 40,
+      "type": "delayed"
+    },
+    {
+      "name": "walking.weakice.weakice_walk",
+      "volume": {
+        "min": 0.0,
+        "max": 5.0
+      },
+      "pitch": {
+        "min": 80.0,
+        "max": 90.0
+      },
+      "type": "basic"
+    }
+  ],
+  "run": [
+    {
+      "acoustic": {
+        "name": "walking.stone.stone_run",
+        "volume": {
+          "min": 90.0,
+          "max": 100.0
+        },
+        "pitch": {
+          "min": 150.0,
+          "max": 170.0
+        },
+        "type": "basic"
+      },
+      "delay": 40,
+      "type": "delayed"
+    },
+    {
+      "name": "walking.concrete.concrete_run",
       "volume": {
         "min": 40.0,
         "max": 50.0
       },
       "pitch": {
-        "min": 95.0,
-        "max": 104.99999
+        "min": 150.0,
+        "max": 170.0
       },
       "type": "basic"
     },
@@ -130,46 +168,8 @@
         "max": 10.0
       },
       "pitch": {
-        "min": 95.0,
-        "max": 104.99999
-      },
-      "type": "basic"
-    }
-  ],
-  "run": [
-    {
-      "name": "walking.stone.stone_run",
-      "volume": {
-        "min": 90.0,
-        "max": 100.0
-      },
-      "pitch": {
-        "min": 65.0,
-        "max": 70.0
-      },
-      "type": "basic"
-    },
-    {
-      "name": "walking.muffledice.muffledice_walk",
-      "volume": {
-        "min": 60.000004,
-        "max": 70.0
-      },
-      "pitch": {
-        "min": 95.0,
-        "max": 104.99999
-      },
-      "type": "basic"
-    },
-    {
-      "name": "walking.weakice.weakice_walk",
-      "volume": {
-        "min": 0.0,
-        "max": 20.0
-      },
-      "pitch": {
-        "min": 95.0,
-        "max": 104.99999
+        "min": 80.0,
+        "max": 90.0
       },
       "type": "basic"
     }

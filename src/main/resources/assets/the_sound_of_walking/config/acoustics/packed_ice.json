@@ -1,0 +1,59 @@
+{
+  "jump": [
+    {
+      "name": "minecraft:block.packed_ice.step",
+      "volume": { "min": 40.0, "max": 50.0 },
+      "pitch": { "min": 95.0, "max": 104.99999 },
+      "type": "basic"
+    }
+  ],
+  "wander": {
+    "name": "minecraft:block.packed_ice.step",
+    "volume": { "min": 40.0, "max": 50.0 },
+    "pitch": { "min": 95.0, "max": 104.99999 },
+    "type": "basic"
+  },
+  "land": [
+    {
+      "name": "minecraft:block.packed_ice.fall",
+      "volume": { "min": 80.0, "max": 100.0 },
+      "pitch": { "min": 95.0, "max": 104.99999 },
+      "type": "basic"
+    },
+    {
+      "name": "walking.weakice.weakice_walk",
+      "volume": { "min": 15.0, "max": 25.0 },
+      "pitch": { "min": 80.0, "max": 90.0 },
+      "type": "basic"
+    }
+  ],
+  "walk": [
+    {
+      "name": "minecraft:block.packed_ice.step",
+      "volume": { "min": 60.0, "max": 75.0 },
+      "pitch": { "min": 95.0, "max": 104.99999 },
+      "type": "basic"
+    },
+    {
+      "name": "walking.weakice.weakice_walk",
+      "volume": { "min": 0.0, "max": 5.0 },
+      "pitch": { "min": 80.0, "max": 90.0 },
+      "type": "basic"
+    }
+  ],
+  "run": [
+    {
+      "name": "minecraft:block.packed_ice.step",
+      "volume": { "min": 85.0, "max": 100.0 },
+      "pitch": { "min": 95.0, "max": 104.99999 },
+      "type": "basic"
+    },
+    {
+      "name": "walking.weakice.weakice_walk",
+      "volume": { "min": 0.0, "max": 10.0 },
+      "pitch": { "min": 80.0, "max": 90.0 },
+      "type": "basic"
+    }
+  ],
+  "type": "events"
+}
