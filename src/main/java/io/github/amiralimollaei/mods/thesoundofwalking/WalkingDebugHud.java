@@ -7,13 +7,18 @@ import org.jetbrains.annotations.Nullable;
 import io.github.amiralimollaei.mods.thesoundofwalking.api.DerivedBlock;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.BlockSounds;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.PrimitiveLookup;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.SoundsKey;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 //? if >1.21.1 {
 import net.minecraft.client.gui.components.debug.DebugScreenDisplayer;
+//? if >=26.4-* {
+/*import net.minecraft.client.gui.components.debug.DebugGroups;*/
+//?} else {
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
+//?}
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 //?}
 import net.minecraft.core.BlockPos;
@@ -50,16 +55,28 @@ public class WalkingDebugHud implements DebugScreenEntry {
     @Override
     public void display(DebugScreenDisplayer finalList, @Nullable Level world, @Nullable LevelChunk clientChunk, @Nullable LevelChunk chunk) {
         Minecraft client = Minecraft.getInstance();
+        //? if >=26.4-* {
+        /*finalList.addToGroup(DebugGroups.MISC, statusLines(client));*/
+        //?} else {
         finalList.addToGroup(DebugScreenEntries.SOUND_MOOD, statusLines(client));
+        //?}
         Level clientLevel = client.level;
         if (clientLevel == null) {
             return;
         }
         if (client.hitResult instanceof BlockHitResult block && block.getType() == HitResult.Type.BLOCK) {
+            //? if >=26.4-* {
+            /*finalList.addToGroup(DebugGroups.LOOKING_AT_BLOCK, blockLines(clientLevel, block));*/
+            //?} else {
             //~ if >=26.1 'LOOKING_AT_BLOCK,' -> 'LOOKING_AT_BLOCK_STATE,'
             finalList.addToGroup(DebugScreenEntries.LOOKING_AT_BLOCK_STATE, blockLines(clientLevel, block));
+            //?}
         } else if (client.hitResult instanceof EntityHitResult entity) {
+            //? if >=26.4-* {
+            /*finalList.addToGroup(DebugGroups.LOOKING_AT_ENTITY, entityLines(entity));*/
+            //?} else {
             finalList.addToGroup(DebugScreenEntries.LOOKING_AT_ENTITY, entityLines(entity));
+            //?}
         }
     }
     //?} else {
@@ -123,12 +140,16 @@ public class WalkingDebugHud implements DebugScreenEntry {
         if (!base.isAir()) {
             lines.add(BuiltInRegistries.BLOCK.getKey(base.getBlock()).toString());
         }
-        lines.add(String.format(Locale.ENGLISH, "Primitive Key: %s", PrimitiveLookup.getKey(state.getSoundType())));
+        var soundSet = BlockSounds.get(state, level);
+        lines.add(String.format(Locale.ENGLISH, "Primitive Key: %s", PrimitiveLookup.getKey(soundSet)));
         lines.add("Surface Condition: " + (hasLava ? ChatFormatting.RED + "LAVA"
                 : hasWater ? ChatFormatting.BLUE + "WET"
                 : hasRain ? ChatFormatting.GRAY + "SHELTERED" : ChatFormatting.GRAY + "DRY"));
         lines.addAll(renderSoundList("Step Sounds[B]", engine.getIsolator().globalBlocks().getAssociations(state)));
-        lines.addAll(renderSoundList("Step Sounds[P]", engine.getIsolator().primitives().getAssociations(state.getSoundType().getStepSound())));
+        var stepSound = BlockSounds.stepSound(soundSet);
+        if (stepSound != null) {
+            lines.addAll(renderSoundList("Step Sounds[P]", engine.getIsolator().primitives().getAssociations(stepSound)));
+        }
         lines.add("");
         return lines;
     }

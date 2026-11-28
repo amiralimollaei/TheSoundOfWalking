@@ -5,7 +5,6 @@ import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
@@ -110,7 +109,9 @@ public final class AssociationPool {
         if (Substrates.isSupplimentary(substrate)) {
             return false;
         }
-        SoundType sounds = state.getSoundType();
-        return (association = engine.getIsolator().primitives().getAssociation(sounds.getStepSound(), PrimitiveLookup.getSubstrate(sounds))).isResult();
+        var sounds = BlockSounds.get(state, entity.level());
+        var step = BlockSounds.stepSound(sounds);
+        if (step == null) return false;
+        return (association = engine.getIsolator().primitives().getAssociation(step, PrimitiveLookup.getSubstrate(sounds))).isResult();
     }
 }

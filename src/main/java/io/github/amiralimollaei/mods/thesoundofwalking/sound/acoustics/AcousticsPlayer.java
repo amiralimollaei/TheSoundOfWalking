@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.Association;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.BlockSounds;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.SoundsKey;
 
 import java.util.HashSet;
@@ -88,21 +89,23 @@ public class AcousticsPlayer implements AcousticLibrary {
         if (association.state().liquid()) {
             return;
         }
-        SoundType soundType = association.state().getSoundType();
-        BlockState above = association.source().level().getBlockState(association.pos().above());
-
-        if (above.is(Blocks.SNOW)) {
-            soundType = above.getSoundType();
-        }
+        var level = association.source().level();
+        BlockState above = level.getBlockState(association.pos().above());
+        var soundType = BlockSounds.get(above.is(Blocks.SNOW) ? above : association.state(), level);
 
         playVanillaStep(association.source(), soundType, options);
     }
 
     private void playVanillaStep(LivingEntity source, SoundType soundType, Options options) {
+        var step = BlockSounds.stepSound(soundType);
+        if (step == null) {
+            return;
+        }
         soundPlayer.playSound(source,
-                soundType.getStepSound().location().toString(),
-                soundType.getVolume() * 0.15F,
-                soundType.getPitch(),
+                //~ if >1.21.1 getLocation -> location
+                step.location().toString(),
+                BlockSounds.volume(soundType) * 0.15F,
+                BlockSounds.pitch(soundType),
                 options
         );
     }
@@ -112,7 +115,7 @@ public class AcousticsPlayer implements AcousticLibrary {
         for (String acousticName : sounds.names()) {
             Acoustic acoustic = acoustics.get(acousticName);
             if (acoustic == null) {
-                TheSoundOfWalking.logger.warn("Tried to play a missing acoustic: " + acousticName);
+                TheSoundOfWalking.logger.warn("Tried to play a missing acoustic: {}", acousticName);
             } else {
                 acoustic.playSound(soundPlayer, location, event, inputOptions);
             }

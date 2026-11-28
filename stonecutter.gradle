@@ -17,6 +17,13 @@ stonecutter.parameters {
         replace('net.minecraft.world.entity.vehicle.AbstractMinecart', 'net.minecraft.world.entity.vehicle.minecart.AbstractMinecart')
         replace('net.minecraft.world.entity.animal.horse.AbstractHorse', 'net.minecraft.world.entity.animal.equine.AbstractHorse')
     }
+
+    replacements.regex(current.parsed.matches('>=26.4-*')) {
+        include('**/*.java')
+        replace 'net\\.minecraft\\.world\\.level\\.block\\.SoundType', 'net.minecraft.world.level.block.sounds.BlockSoundSet',
+                'net\\.minecraft\\.world\\.level\\.block\\.sounds\\.BlockSoundSet', 'net.minecraft.world.level.block.SoundType'
+        replace '(?<!\\.)\\bSoundType\\b(?!\\.)', 'BlockSoundSet', '(?<!\\.)\\bBlockSoundSet\\b(?!\\.)', 'SoundType'
+    }
 }
 
 if (Boolean.getBoolean('idea.sync.active')) {

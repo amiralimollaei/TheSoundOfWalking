@@ -13,10 +13,12 @@ import com.google.gson.JsonObject;
 
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.Isolator;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack.SoundEvents;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.BlockSounds;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.Lookup;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.PrimitiveLookup;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.SoundsKey;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.Substrates;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.SoundManager;
 //? if >1.21.1 {
 import net.minecraft.core.component.DataComponents;
@@ -104,6 +106,7 @@ final class MissingSoundReport {
 
     @SuppressWarnings("deprecation")
     private void collectBlockSounds(Isolator isolator, Set<String> reachable) {
+        var level = Minecraft.getInstance().level;
         var soundTypes = new HashSet<SoundType>();
         for (var block : BuiltInRegistries.BLOCK) {
             String source = "block:" + BuiltInRegistries.BLOCK.getKey(block);
@@ -115,8 +118,8 @@ final class MissingSoundReport {
                 for (var lookup : isolator.blocks().values()) {
                     addMappedAcoustics(reachable, lookup, state);
                 }
-                SoundType group = state.getSoundType();
-                var event = group.getStepSound();
+                var group = BlockSounds.get(state, level);
+                var event = BlockSounds.stepSound(group);
                 if (event != null) {
                     //~ if >1.21.1 getLocation -> location
                     checkEvent(event.location(), source);
@@ -137,8 +140,15 @@ final class MissingSoundReport {
             /*var equipment = Equipable.get(item.getDefaultInstance());
             if (equipment != null && equipment.getEquipmentSlot() == EquipmentSlot.FEET) {*/
             //?}
+                //? if >=26.4-* {
+                /*var sound = equipment.equipSound().orElse(null);*/
+                //?} else {
                 //~ if >1.21.1 getEquipSound -> equipSound
-                addAcoustics(reachable, isolator.primitives().getAssociation(equipment.equipSound().value(), Substrates.DEFAULT));
+                var sound = equipment.equipSound();
+                //?}
+                if (sound != null) {
+                    addAcoustics(reachable, isolator.primitives().getAssociation(sound.value(), Substrates.DEFAULT));
+                }
             }
         }
     }

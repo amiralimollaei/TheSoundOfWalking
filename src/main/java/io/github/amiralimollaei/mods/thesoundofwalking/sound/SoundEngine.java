@@ -22,6 +22,7 @@ import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.LegacySoundPack;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.player.ImmediateSoundPlayer;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.PlayerUtil;
+import io.github.amiralimollaei.mods.thesoundofwalking.world.BlockSounds;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.Solver;
 import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
@@ -222,12 +223,18 @@ public class SoundEngine implements PreparableReloadListener {
             return false;
         }
 
-        var stepAtPos = world.getBlockState(BlockPos.containing(packet.getX(), packet.getY() - 1, packet.getZ())).getSoundType().getStepSound();
         var sound = Either.unwrap(event.unwrap().mapBoth(ResourceKey::identifier, SoundEvent::location));
 
-        return BLOCKED_PLAYER_SOUNDS.contains(sound)
-                //~ if >1.21.1 getLocation -> location
-                || (packet.getSource() == SoundSource.PLAYERS && sound.equals(stepAtPos.location()));
+        if (BLOCKED_PLAYER_SOUNDS.contains(sound)) {
+            return true;
+        }
+        if (packet.getSource() != SoundSource.PLAYERS) {
+            return false;
+        }
+        var state = world.getBlockState(BlockPos.containing(packet.getX(), packet.getY() - 1, packet.getZ()));
+        var stepAtPos = BlockSounds.stepSound(BlockSounds.get(state, world));
+        //~ if >1.21.1 getLocation -> location
+        return stepAtPos != null && sound.equals(stepAtPos.location());
     }
 
     //? if 1.21.1 && fabric {

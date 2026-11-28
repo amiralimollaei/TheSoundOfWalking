@@ -15,6 +15,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.SoundType;
 
 import java.io.IOException;
@@ -56,7 +57,7 @@ public class LocomotionLookup implements Index<Entity, Locomotion> {
     }
 
     @Override
-    public void writeToReport(boolean full, JsonObjectWriter writer, Map<String, SoundType> groups) throws IOException {
+    public void writeToReport(LevelReader level, boolean full, JsonObjectWriter writer, Map<String, SoundType> groups) throws IOException {
         writer.each(BuiltInRegistries.ENTITY_TYPE, type -> {
             Identifier id = EntityType.getKey(type);
             if (full || !contains(id)) {

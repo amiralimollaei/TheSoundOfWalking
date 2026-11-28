@@ -10,7 +10,9 @@ import io.github.amiralimollaei.mods.thesoundofwalking.sound.player.ImmediateSou
 import net.minecraft.client.Options;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundEngine;
+//? if <26.4-* {
 import net.minecraft.util.Mth;
+//?}
 
 @Mixin(SoundEngine.class)
 abstract class MSoundSystem {
@@ -20,8 +22,12 @@ abstract class MSoundSystem {
     @ModifyReturnValue(method = "calculateVolume(Lnet/minecraft/client/resources/sounds/SoundInstance;)F", at = @At("RETURN"))
     private float adjustSoundVolume(float volume, SoundInstance sound) {
         if (sound instanceof ImmediateSoundPlayer.UncappedSoundInstance t) {
+            //? if >=26.4-* {
+            /*return Math.clamp(sound.getVolume() * options.getFinalSoundSourceVolume(sound.getSource()), 0, t.getMaxVolume());*/
+            //?} else {
             //~ if >1.21.1 getSoundSourceVolume -> getFinalSoundSourceVolume
             return Mth.clamp(sound.getVolume() * options.getFinalSoundSourceVolume(sound.getSource()), 0, t.getMaxVolume());
+            //?}
         }
         return volume;
     }

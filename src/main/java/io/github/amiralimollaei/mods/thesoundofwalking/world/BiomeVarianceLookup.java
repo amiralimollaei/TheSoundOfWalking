@@ -11,6 +11,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import io.github.amiralimollaei.mods.thesoundofwalking.util.JsonObjectWriter;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.SoundType;
 
 public class BiomeVarianceLookup implements Index<Identifier, BiomeVarianceLookup.BiomeVariance> {
@@ -36,7 +37,7 @@ public class BiomeVarianceLookup implements Index<Identifier, BiomeVarianceLooku
     }
 
     @Override
-    public void writeToReport(boolean full, JsonObjectWriter writer, Map<String, SoundType> groups) throws IOException {
+    public void writeToReport(LevelReader level, boolean full, JsonObjectWriter writer, Map<String, SoundType> groups) throws IOException {
     }
 
     public record BiomeVariance(float volume, float pitch) {

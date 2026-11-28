@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import org.jetbrains.annotations.Nullable;
 import com.google.gson.stream.JsonWriter;
 import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.platform.PlatformService;
@@ -16,13 +17,15 @@ import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.SoundType;
 
 public interface BlockReport {
     static CompletableFuture<?> execute(Reportable reportable, String baseName, boolean full) {
+        var level = Minecraft.getInstance().level;
         return execute(loc -> {
             try (var writer = JsonObjectWriter.of(new JsonWriter(Files.newBufferedWriter(loc)))) {
-                reportable.writeToReport(full, writer, new Object2ObjectOpenHashMap<>());
+                reportable.writeToReport(level, full, writer, new Object2ObjectOpenHashMap<>());
             }
         }, baseName, ".json");
     }
@@ -71,7 +74,7 @@ public interface BlockReport {
     }
 
     interface Reportable {
-        void writeToReport(boolean full, JsonObjectWriter writer, Map<String, SoundType> groups) throws IOException;
+        void writeToReport(@Nullable LevelReader level, boolean full, JsonObjectWriter writer, Map<String, SoundType> groups) throws IOException;
     }
 
     interface UnsafeConsumer<T> {

@@ -11,7 +11,12 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 //? if >1.21.1 {
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+//? if >=26.4-* {
+/*import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;*/
+//?} else {
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
+//?}
 //?} else {
 /*import net.fabricmc.fabric.api.resource.ResourceManagerHelper;*/
 //?}
@@ -56,7 +61,11 @@ final class FabricPlatformService implements PlatformService {
         //? if >1.21.1 {
         //~ if >=26.1 registerReloader -> registerReloadListener
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(SoundEngine.ID, engine);
+        //? if >=26.4-* {
+        /*Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, WalkingDebugHud.ID, debugHud);*/
+        //?} else {
         DebugScreenEntries.register(WalkingDebugHud.ID, debugHud);
+        //?}
         //?} else {
         /*ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(engine);*/
         //?}

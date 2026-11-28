@@ -47,7 +47,7 @@ repositories {
 def metadata = [
     modId: modId,
     version: releaseVersion,
-    minecraftVersion: minecraftVersion,
+    minecraftVersion: findProperty('minecraft_dependency') ?: minecraftVersion,
     javaVersion: javaVersion,
     name: modDisplayName,
     description: project.description,
@@ -106,9 +106,16 @@ processResources {
     filesMatching(neoForge ? 'META-INF/neoforge.mods.toml' : 'fabric.mod.json') {
         expand(metadata) { escapeBackslash = true }
     }
-    if (sc.current.parsed.matches('>=1.21.11')) {
-        filesMatching('the_sound_of_walking.mixin.json') {
-            filter { String line -> line.trim() == '"MDebugScreenOverlay",' ? null : line }
+    def legacyDebugOverlay = sc.current.parsed.matches('<1.21.11')
+    def preparationSubtitles = sc.current.parsed.matches('>=26.4-*')
+    inputs.properties(legacyDebugOverlay: legacyDebugOverlay, preparationSubtitles: preparationSubtitles)
+    filesMatching('the_sound_of_walking.mixin.json') {
+        filter { String line ->
+            switch (line.trim()) {
+                case '"MDebugScreenOverlay",': return legacyDebugOverlay ? line : null
+                case '"MSoundPreparationSubtitles",': return preparationSubtitles ? line : null
+                default: return line
+            }
         }
     }
     filesMatching("assets/${modId}/lang/*.json") {

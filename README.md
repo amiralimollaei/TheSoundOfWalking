@@ -8,6 +8,8 @@ The Sound of Walking adds custom footstep sounds for players and mobs in Minecra
 
 Supported Minecraft versions: 1.21.1, 1.21.11, 26.1, 26.2, and 26.3, on both Fabric and NeoForge.
 
+Minecraft 26.4-pre-1 is supported on Fabric only, since NeoForge does not support it yet.
+
 ---
 
 - Wooden chests are creaky and old.

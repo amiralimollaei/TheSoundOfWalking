@@ -14,10 +14,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(WeighedSoundEvents.class)
-abstract class MWeighedSoundEvents {
+abstract class MWeighedSoundEvents
+        //? if >=26.4-*
+        /*implements LegacySoundPack.SubtitleFallback*/
+{
     @Unique
     private Component walking$subtitleFallback;
 
+    //? if <26.4-* {
     @Inject(method = "<init>", at = @At("RETURN"))
     private void setSubtitleFallback(Identifier event, String subtitle, CallbackInfo ci) {
         String key = LegacySoundPack.subtitleFallbackKey(event, subtitle);
@@ -25,6 +29,17 @@ abstract class MWeighedSoundEvents {
             walking$subtitleFallback = Component.translatable(key);
         }
     }
+    //?} else {
+    /*@Override
+    public void walking$setSubtitleFallback(Identifier event, Component subtitle) {
+        if (subtitle != null && subtitle.getContents() instanceof TranslatableContents original) {
+            String key = LegacySoundPack.subtitleFallbackKey(event, original.getKey());
+            if (key != null) {
+                walking$subtitleFallback = Component.translatable(key);
+            }
+        }
+    }*/
+    //?}
 
     @ModifyReturnValue(method = "getSubtitle", at = @At("RETURN"))
     private Component selectSubtitle(Component subtitle) {

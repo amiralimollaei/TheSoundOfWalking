@@ -72,8 +72,19 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
                 filtered.add(sample);
             }
         }
-        return filtered == null ? registration
-                : new SoundEventRegistration(filtered, registration.isReplace(), registration.getSubtitle());
+        if (filtered == null) {
+            return registration;
+        }
+        //? if >=26.4-* {
+        /*return new SoundEventRegistration(filtered, registration.isReplace(), null) {
+            @Override
+            public net.minecraft.network.chat.Component getSubtitle() {
+                return registration.getSubtitle();
+            }
+        };*/
+        //?} else {
+        return new SoundEventRegistration(filtered, registration.isReplace(), registration.getSubtitle());
+        //?}
     }
 
     @Nullable
@@ -84,6 +95,12 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
         }
         return null;
     }
+
+    //? if >=26.4-* {
+    /*public interface SubtitleFallback {
+        void walking$setSubtitleFallback(Identifier event, @Nullable net.minecraft.network.chat.Component subtitle);
+    }*/
+    //?}
 
     private LegacySoundPack(MinecraftSoundPack current, SoundManager sounds) {
         this.current = current;

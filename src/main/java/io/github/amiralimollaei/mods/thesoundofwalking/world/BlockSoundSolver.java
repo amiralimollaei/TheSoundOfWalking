@@ -18,7 +18,6 @@ import net.minecraft.world.level.Level;
 //? if >1.21.1 {
 import net.minecraft.world.level.block.SegmentableBlock;
 //?}
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 //? if 1.21.1 {
 /*import net.minecraft.world.level.block.state.properties.BlockStateProperties;*/
@@ -252,7 +251,7 @@ public class BlockSoundSolver implements Solver {
         boolean hasCarpetSound = carpetSound.isResult() && carpetSound.isEmitter();
         int groundCoverSegments = hasCarpetSound ? getGroundCoverSegments(carpet) : 0;
         SoundsKey groundCover = groundCoverSegments > 0 ? carpetSound : SoundsKey.UNASSIGNED;
-        SoundType groundCoverVanillaSound = groundCover.isVanilla() ? carpet.getSoundType() : null;
+        var groundCoverVanillaSound = groundCover.isVanilla() ? BlockSounds.get(carpet, entity.level()) : null;
 
         if (hasCarpetSound && groundCoverSegments == 0) {
             association = carpetSound;

@@ -362,9 +362,14 @@ class TerrestrialStepSoundGenerator implements StepSoundGenerator {
             //?} else {
             /*Equipable equipable = Equipable.get(entity.getItemBySlot(EquipmentSlot.FEET));*/
             //?}
-            if (equipable != null) {
-                //~ if >1.21.1 getEquipSound -> equipSound
-                SoundsKey bootSound = engine.getIsolator().primitives().getAssociation(equipable.equipSound().value(), Substrates.DEFAULT);
+            //? if >=26.4-* {
+            /*var sound = equipable == null ? null : equipable.equipSound().orElse(null);*/
+            //?} else {
+            //~ if >1.21.1 getEquipSound -> equipSound
+            var sound = equipable == null ? null : equipable.equipSound();
+            //?}
+            if (sound != null) {
+                SoundsKey bootSound = engine.getIsolator().primitives().getAssociation(sound.value(), Substrates.DEFAULT);
                 if (bootSound.isEmitter()) {
                     engine.getIsolator().acoustics().playStep(association, eventType, Options.singular("volume_percentage", 0.5F));
                     engine.getIsolator().acoustics().playAcoustic(entity, bootSound, eventType, Options.EMPTY);

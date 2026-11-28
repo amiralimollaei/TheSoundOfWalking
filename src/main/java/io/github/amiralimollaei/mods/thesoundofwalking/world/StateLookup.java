@@ -8,13 +8,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 
 import java.io.IOException;
 import java.util.Collection;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -77,14 +77,14 @@ public record StateLookup(Map<String, Bucket> substrates) implements Lookup.Data
         return substrates.isEmpty();
     }
 
-    public static void writeToReport(Lookup<BlockState> lookup, boolean full, JsonObjectWriter writer, Map<String, SoundType> groups) throws IOException {
+    public static void writeToReport(@Nullable LevelReader level, Lookup<BlockState> lookup, boolean full, JsonObjectWriter writer, Map<String, SoundType> groups) throws IOException {
         writer.each(BuiltInRegistries.BLOCK, block -> {
             BlockState state = block.defaultBlockState();
 
-            var group = state.getSoundType();
-            if (group != null && group.getStepSound() != null) {
-                String substrate = String.format(Locale.ENGLISH, "%.2f_%.2f", group.volume, group.pitch);
-                groups.put(group.getStepSound().location().toString() + "@" + substrate, group);
+            var group = BlockSounds.get(state, level);
+            var step = group == null ? null : BlockSounds.stepSound(group);
+            if (step != null) {
+                groups.put(PrimitiveLookup.getKey(group), group);
             }
 
             boolean excludeFromExport = false;
@@ -103,7 +103,8 @@ public record StateLookup(Map<String, Bucket> substrates) implements Lookup.Data
                 writer.object(BuiltInRegistries.BLOCK.getKey(block).toString(), () -> {
                     writer.field("class", getClassData(state));
                     writer.field("tags", getTagData(state));
-                    writer.field("sound", getSoundData(group));
+                    //~ if >1.21.1 getLocation -> location
+                    writer.field("sound", group == null ? "NULL" : step == null ? "NO_SOUND" : step.location().getPath());
                     writer.object("associations", () -> {
                         lookup.getSubstrates().forEach(substrate -> {
                             try {
@@ -117,16 +118,6 @@ public record StateLookup(Map<String, Bucket> substrates) implements Lookup.Data
                 });
             }
         });
-    }
-
-    private static String getSoundData(@Nullable SoundType group) {
-        if (group == null) {
-            return "NULL";
-        }
-        if (group.getStepSound() == null) {
-            return "NO_SOUND";
-        }
-        return group.getStepSound().location().getPath();
     }
 
     private static String getClassData(BlockState state) {

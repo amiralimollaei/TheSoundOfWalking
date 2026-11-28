@@ -28,6 +28,7 @@ import net.minecraft.world.entity.EntityType;
 //? if >=26.2 {
 import net.minecraft.world.entity.EntityTypes;
 //?}
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -67,11 +68,11 @@ public record Isolator (
     }
 
     @Override
-    public void writeToReport(boolean full, JsonObjectWriter writer, Map<String, SoundType> groups) throws IOException {
+    public void writeToReport(LevelReader level, boolean full, JsonObjectWriter writer, Map<String, SoundType> groups) throws IOException {
         writer.object(() -> {
-            writer.object("blocks", () -> StateLookup.writeToReport(globalBlocks(), full, writer, groups));
+            writer.object("blocks", () -> StateLookup.writeToReport(level, globalBlocks(), full, writer, groups));
             writer.object("golems", () -> GolemLookup.writeToReport(golems(), full, writer, groups));
-            writer.object("entities", () -> locomotions().writeToReport(full, writer, groups));
+            writer.object("entities", () -> locomotions().writeToReport(level, full, writer, groups));
             writer.object("primitives", () -> PrimitiveLookup.writeToReport(primitives(), full, writer, groups));
         });
     }
