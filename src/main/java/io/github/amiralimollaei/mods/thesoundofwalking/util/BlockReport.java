@@ -1,10 +1,12 @@
 package io.github.amiralimollaei.mods.thesoundofwalking.util;
 
 import java.io.IOException;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import org.jetbrains.annotations.Nullable;
 import com.google.gson.stream.JsonWriter;
@@ -43,7 +45,7 @@ public interface BlockReport {
                 action.accept(loc);
                 return loc;
             } catch (Exception e) {
-                throw new RuntimeException("Could not generate report", e);
+                throw new CompletionException(e);
             }
         }, Util.ioPool()).thenAcceptAsync(loc -> {
             //~ if >=26.1 'hud.addMessage' -> 'hud.addClientSystemMessage'
@@ -54,23 +56,27 @@ public interface BlockReport {
                 .withStyle(s -> s
                     .withColor(ChatFormatting.GREEN)));
         }, client).exceptionallyAsync(e -> {
+            Throwable cause = e instanceof CompletionException && e.getCause() != null ? e.getCause() : e;
             //~ if >=26.1 'hud.addMessage' -> 'hud.addClientSystemMessage'
-            hud.addClientSystemMessage(Component.translatable("the_sound_of_walking.report.error", e.getMessage()).withStyle(s -> s.withColor(ChatFormatting.RED)));
+            hud.addClientSystemMessage(Component.translatable("the_sound_of_walking.report.error", cause.toString()).withStyle(s -> s.withColor(ChatFormatting.RED)));
             return null;
         }, client);
     }
 
     private static Path getUniqueFileName(Path directory, String baseName, String ext) throws IOException {
-        Path loc = null;
-
-        int counter = 0;
-        while (loc == null || Files.exists(loc)) {
-            loc = directory.resolve(baseName + (counter == 0 ? "" : "_" + counter) + ext);
-            counter++;
+        Files.createDirectories(directory);
+        for (int counter = 0; ; counter++) {
+            Path loc = directory.resolve(baseName + (counter == 0 ? "" : "_" + counter) + ext);
+            if (ext.isEmpty()) {
+                try {
+                    return Files.createDirectory(loc);
+                } catch (FileAlreadyExistsException ignored) {
+                    // directory exists
+                }
+            } else if (!Files.exists(loc)) {
+                return loc;
+            }
         }
-
-        Files.createDirectories(ext.isEmpty() ? loc : loc.getParent());
-        return loc;
     }
 
     interface Reportable {

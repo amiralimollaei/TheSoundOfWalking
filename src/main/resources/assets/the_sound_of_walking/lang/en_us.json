@@ -53,7 +53,7 @@
 	"menu.the_sound_of_walking.report.missing_sounds": "Missing sound report",
 	"menu.the_sound_of_walking.report.missing_sounds.tooltip": "Finds missing sounds that footsteps can use on this game version, and shows which still need a fallback.",
 	"menu.the_sound_of_walking.report.acoustics": "Dump Acoustics",
-  "menu.the_sound_of_walking.report.acoustics.tooltip": "Exports the acoustics file in the current format. Use this to update your resource pack.",
+  "menu.the_sound_of_walking.report.acoustics.tooltip": "Exports acoustic presets from enabled resource packs as individual JSON files in the current format.",
 	"menu.the_sound_of_walking.group.volume": "Volume",
 	"menu.the_sound_of_walking.group.footsteps": "Footsteps",
 	"menu.the_sound_of_walking.group.debugging": "Debugging",

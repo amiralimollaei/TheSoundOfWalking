@@ -3,6 +3,7 @@ package io.github.amiralimollaei.mods.thesoundofwalking.sound;
 import java.io.Reader;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -76,7 +77,8 @@ final class SoundPackLoader {
         var presets = selectPresets(pack, playable, blockFallbacks.keySet());
         presets.forEach(target.acoustics()::addAcoustic);
         var names = presets.keySet();
-        var blockDecoder = mapDecoder(StateLookup::new, names, blockFallbacks);
+        var unknownBlocks = new LinkedHashSet<Identifier>();
+        var blockDecoder = mapDecoder(json -> new StateLookup(json, unknownBlocks::add), names, blockFallbacks);
 
         boolean loaded = !presets.isEmpty();
         loaded |= target.globalBlocks().load(pack.configObjects(BLOCK_MAP, blockDecoder));
@@ -87,6 +89,14 @@ final class SoundPackLoader {
         loaded |= target.primitives().load(pack.configObjects(PRIMITIVE_MAP, mapDecoder(PrimitiveLookup::new, names, Map.of())));
         loaded |= forEachLayer(pack, LOCOMOTION_MAP, target.locomotions().createLoader());
         loaded |= forEachLayer(pack, VARIATOR, target.variator()::load);
+        var unknownEntities = new LinkedHashSet<Identifier>();
+        target.locomotions().forEachUnknownType(unknownEntities::add);
+        if (!unknownBlocks.isEmpty() || !unknownEntities.isEmpty()) {
+            TheSoundOfWalking.logger.warn(
+                    "Sound pack mappings reference {} unavailable block IDs and {} unavailable entity IDs. This is normal for packs that support other game versions or mods.",
+                    unknownBlocks.size(), unknownEntities.size());
+            TheSoundOfWalking.logger.debug("Unavailable mapping IDs: blocks={}, entities={}", unknownBlocks, unknownEntities);
+        }
         return loaded;
     }
 

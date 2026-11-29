@@ -8,7 +8,6 @@ import io.github.amiralimollaei.mods.thesoundofwalking.WalkingConfig;
 import io.github.amiralimollaei.mods.thesoundofwalking.config.Variator;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.AcousticLibrary;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.AcousticsPlayer;
-import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.player.DelayedSoundPlayer;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.player.SoundPlayer;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.JsonObjectWriter;
@@ -23,7 +22,6 @@ import io.github.amiralimollaei.mods.thesoundofwalking.world.PrimitiveLookup;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.StateLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 //? if >=26.2 {
 import net.minecraft.world.entity.EntityTypes;
@@ -34,7 +32,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public record Isolator (
         Variator variator,
-        Index<Entity, Locomotion> locomotions,
+        LocomotionLookup locomotions,
         HeuristicStateLookup heuristics,
         Lookup<EntityType<?>> golems,
         Lookup<BlockState> globalBlocks,

@@ -5,7 +5,6 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.Range;
-import net.minecraft.resources.Identifier;
 
 import java.io.Reader;
 import java.util.function.BiConsumer;
@@ -22,7 +21,6 @@ public record AcousticsFile (
         Range defaultPitch,
         String soundRoot
 ) {
-    public static final Identifier FILE_LOCATION = TheSoundOfWalking.id("config/acoustics.json");
     private static final int ENGINE_VERSION = 2;
 
     @Deprecated

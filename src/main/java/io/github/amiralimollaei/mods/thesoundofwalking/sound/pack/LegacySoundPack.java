@@ -105,20 +105,29 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
     private LegacySoundPack(MinecraftSoundPack current, SoundManager sounds) {
         this.current = current;
         this.sounds = sounds;
-        var namespaces = current.resources().getNamespaces();
-        hasLegacyResources = namespaces.contains(STEREO) || namespaces.contains(MONO);
+        hasLegacyResources = hasLegacyResources(current.resources());
         if (!hasLegacyResources) {
             packPriorities = Map.of();
             eventPriorities = Map.of();
             return;
         }
-        packPriorities = new HashMap<>();
+        packPriorities = packPriorities(current.resources());
         eventPriorities = new HashMap<>();
-        var packs = current.resources().listPacks().iterator();
-        for (int priority = 0; packs.hasNext(); priority++) {
-            packPriorities.put(packs.next().packId(), priority);
-        }
         indexSoundEvents();
+    }
+
+    private static boolean hasLegacyResources(ResourceManager resources) {
+        var namespaces = resources.getNamespaces();
+        return namespaces.contains(STEREO) || namespaces.contains(MONO);
+    }
+
+    private static Map<String, Integer> packPriorities(ResourceManager resources) {
+        var priorities = new HashMap<String, Integer>();
+        var packs = resources.listPacks().iterator();
+        for (int priority = 0; packs.hasNext(); priority++) {
+            priorities.put(packs.next().packId(), priority);
+        }
+        return priorities;
     }
 
     @Override
@@ -127,7 +136,7 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
             return current.config(id);
         }
         var legacy = Identifier.fromNamespaceAndPath(STEREO, id.getPath());
-        return merge(current.config(legacy), current.config(id));
+        return merge(current.config(legacy), current.config(id), packPriorities);
     }
 
     @Override
@@ -179,8 +188,18 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
         if (!hasLegacyResources) {
             return current.presets();
         }
+        return presets(current, packPriorities);
+    }
+
+    /** Reads preset definitions in pack order, without consulting the live sound manager. */
+    public static Stream<Preset> presets(ResourceManager resources) {
+        var current = new MinecraftSoundPack(resources);
+        return hasLegacyResources(resources) ? presets(current, packPriorities(resources)) : current.presets();
+    }
+
+    private static Stream<Preset> presets(MinecraftSoundPack current, Map<String, Integer> packPriorities) {
         var split = current.splitPresets(namespace -> namespace.equals(STEREO) || namespace.equals(TheSoundOfWalking.MOD_ID));
-        return merge(current.config(LIBRARY_V2), split).flatMap(layer -> {
+        return merge(current.config(LIBRARY_V2), split, packPriorities).flatMap(layer -> {
             if (layer.id().equals(LIBRARY_V2)) {
                 return upgradeLibraryV2(layer);
             }
@@ -196,13 +215,18 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
         return presets.build();
     }
 
-    private Stream<Layer> merge(Stream<Layer> first, Stream<Layer> second) {
+    private static Stream<Layer> merge(Stream<Layer> first, Stream<Layer> second, Map<String, Integer> packPriorities) {
         return Stream.concat(first, second).sorted(
-                Comparator.comparingInt(this::packPriority).thenComparing(layer -> !isLegacyConfig(layer))
+                Comparator.comparingInt((Layer layer) -> packPriority(layer, packPriorities))
+                        .thenComparing(layer -> !isLegacyConfig(layer))
         );
     }
 
     private int packPriority(Layer layer) {
+        return packPriority(layer, packPriorities);
+    }
+
+    private static int packPriority(Layer layer, Map<String, Integer> packPriorities) {
         return packPriorities.getOrDefault(layer.resource().sourcePackId(), -1);
     }
 

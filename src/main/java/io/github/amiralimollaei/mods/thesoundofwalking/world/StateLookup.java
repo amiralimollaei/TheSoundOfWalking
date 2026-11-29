@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import org.jetbrains.annotations.Nullable;
@@ -36,11 +37,11 @@ public record StateLookup(Map<String, Bucket> substrates) implements Lookup.Data
         this(new Object2ObjectLinkedOpenHashMap<>());
     }
 
-    public StateLookup(JsonObject json) {
+    public StateLookup(JsonObject json, Consumer<Identifier> unknownBlock) {
         this(new Object2ObjectLinkedOpenHashMap<>());
         json.entrySet().forEach(entry -> {
             SoundsKey sound = SoundsKey.of(entry.getValue().getAsString());
-            Key k = Key.of(entry.getKey(), sound);
+            Key k = Key.of(entry.getKey(), sound, unknownBlock);
 
             substrates.computeIfAbsent(k.substrate, Bucket.Substrate::new).add(k);
         });
@@ -259,7 +260,7 @@ public record StateLookup(Map<String, Bucket> substrates) implements Lookup.Data
     ) {
         public static final Key NULL = new Key(Identifier.withDefaultNamespace("air"), "", ObjectSets.emptySet(), Optional.empty(), true, false, false);
 
-        public static Key of(String key, SoundsKey value) {
+        public static Key of(String key, SoundsKey value, Consumer<Identifier> unknownBlock) {
             final boolean isTag = key.indexOf('#') == 0;
 
             if (isTag) {
@@ -279,7 +280,7 @@ public record StateLookup(Map<String, Bucket> substrates) implements Lookup.Data
                 }
 
                 if (!isTag && !BuiltInRegistries.BLOCK.containsKey(identifier)) {
-                    TheSoundOfWalking.logger.warn("Sound registered for unknown block id " + identifier);
+                    unknownBlock.accept(identifier);
                 }
             }
 

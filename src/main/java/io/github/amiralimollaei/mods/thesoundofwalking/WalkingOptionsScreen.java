@@ -1,19 +1,11 @@
 package io.github.amiralimollaei.mods.thesoundofwalking;
 
-import java.io.IOException;
 import java.nio.file.Files;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-//? if >1.21.1 {
-import com.google.gson.FormattingStyle;
-//?}
 import com.google.gson.internal.Streams;
 import com.google.gson.stream.JsonWriter;
-import com.mojang.serialization.JsonOps;
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
@@ -21,11 +13,8 @@ import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 
 import io.github.amiralimollaei.mods.thesoundofwalking.config.EntitySelector;
-import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.Acoustic;
-import io.github.amiralimollaei.mods.thesoundofwalking.sound.acoustics.AcousticsFile;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.BlockReport;
-import io.github.amiralimollaei.mods.thesoundofwalking.util.ResourceUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -172,31 +161,9 @@ class WalkingOptionsScreen {
                                         .description(OptionDescription.of(Component.translatable("menu.the_sound_of_walking.report.acoustics.tooltip")))
                                         .action((screen, opt) -> {
                                             opt.setAvailable(false);
-                                            BlockReport.execute(loc -> {
-                                                ResourceUtils.forEach(AcousticsFile.FILE_LOCATION, Minecraft.getInstance().getResourceManager(), reader -> {
-                                                    Map<String, Acoustic> acoustics = new HashMap<>();
-                                                    @SuppressWarnings("deprecation")
-                                                    AcousticsFile file = AcousticsFile.read(reader, acoustics::put, true);
-                                                    if (file != null) {
-                                                        for (var acoustic : acoustics.entrySet()) {
-                                                            Acoustic.CODEC.encodeStart(JsonOps.INSTANCE, acoustic.getValue()).resultOrPartial(error -> {
-                                                                TheSoundOfWalking.logger.error("Error whilst exporting acoustic: {}", error);
-                                                            }).ifPresent(json -> {
-                                                                try (var writer = new JsonWriter(Files.newBufferedWriter(loc.resolve(acoustic.getKey().toLowerCase(Locale.ROOT) + ".json")))) {
-                                                                    //? if >1.21.1 {
-                                                                    writer.setFormattingStyle(FormattingStyle.PRETTY);
-                                                                    //?} else {
-                                                                    /*writer.setIndent("  ");*/
-                                                                    //?}
-                                                                    Streams.write(json, writer);
-                                                                } catch (IOException e) {
-                                                                    TheSoundOfWalking.logger.error("Error whilst exporting acoustics", e);
-                                                                }
-                                                            });
-                                                        }
-                                                    }
-                                                });
-                                            }, "acoustics", "").thenRun(() -> opt.setAvailable(true));
+                                            var resources = Minecraft.getInstance().getResourceManager();
+                                            BlockReport.execute(loc -> AcousticExport.write(resources, loc), "acoustics", "")
+                                                    .thenRun(() -> opt.setAvailable(true));
                                         })
                                         .build())
                                 .build())

@@ -1,7 +1,6 @@
 package io.github.amiralimollaei.mods.thesoundofwalking.world;
 
 import io.github.amiralimollaei.mods.thesoundofwalking.WalkingConfig;
-import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.JsonObjectWriter;
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
@@ -20,6 +19,7 @@ import net.minecraft.world.level.block.SoundType;
 
 import java.io.IOException;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class LocomotionLookup implements Index<Entity, Locomotion> {
     private final Map<Identifier, Locomotion> values = new Object2ObjectLinkedOpenHashMap<>();
@@ -40,15 +40,15 @@ public class LocomotionLookup implements Index<Entity, Locomotion> {
 
     @Override
     public Loader createLoader() {
-        return (key, value) -> {
-            Identifier id = Identifier.parse(key);
+        return (key, value) -> values.put(Identifier.parse(key), Locomotion.byName(value.getAsString().toUpperCase()));
+    }
 
+    public void forEachUnknownType(Consumer<Identifier> consumer) {
+        for (Identifier id : values.keySet()) {
             if (!BuiltInRegistries.ENTITY_TYPE.containsKey(id)) {
-                TheSoundOfWalking.logger.warn("Locomotion registered for unknown entity type " + id);
+                consumer.accept(id);
             }
-
-            values.put(id, Locomotion.byName(value.getAsString().toUpperCase()));
-        };
+        }
     }
 
     @Override
