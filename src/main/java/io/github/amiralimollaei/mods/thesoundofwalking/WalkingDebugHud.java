@@ -100,16 +100,16 @@ public class WalkingDebugHud implements DebugScreenEntry {
                 "",
                 ChatFormatting.UNDERLINE + ModMetadata.NAME + " " + ModMetadata.VERSION,
                 String.format("Enabled: %s, Multiplayer: %s, Running: %s", config.getEnabled(), config.getEnabledMP(), engine.isRunning(client)),
-                String.format("Volume: Global[G: %s%%, W: %s%%, F: %s%%]",
-                        config.getGlobalVolume(),
-                        config.getWetSoundsVolume(),
-                        config.getFoliageSoundsVolume()
+                String.format("Volume: Global[G: %.0f%%, W: %.0f%%, F: %.0f%%]",
+                        config.getGlobalVolume() * 100F,
+                        config.getWetSoundsVolume() * 100F,
+                        config.getFoliageSoundsVolume() * 100F
                 ),
-                String.format("Entities[H: %s%%, P: %s%%], Players[U: %s%%, T: %s%% ]",
-                        config.getHostileEntitiesVolume(),
-                        config.getPassiveEntitiesVolume(),
-                        config.getClientPlayerVolume(),
-                        config.getOtherPlayerVolume()
+                String.format("Entities[H: %.0f%%, P: %.0f%%], Players[U: %.0f%%, T: %.0f%% ]",
+                        config.getHostileEntitiesVolume() * 100F,
+                        config.getPassiveEntitiesVolume() * 100F,
+                        config.getClientPlayerVolume() * 100F,
+                        config.getOtherPlayerVolume() * 100F
                 ),
                 String.format("Stepping Mode: %s, Targeting Mode: %s, Footwear: %s", config.getLocomotion() == Locomotion.NONE
                         ? String.format("AUTO (%sDETECTED %s%s)", ChatFormatting.BOLD, Locomotion.forPlayer(client.player, Locomotion.NONE), ChatFormatting.RESET)

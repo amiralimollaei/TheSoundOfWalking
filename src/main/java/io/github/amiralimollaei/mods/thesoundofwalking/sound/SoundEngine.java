@@ -87,25 +87,25 @@ public class SoundEngine implements PreparableReloadListener {
     }
 
     public float getVolumeForSource(LivingEntity source) {
-        float volume = config.getGlobalVolume() / 100F;
+        float volume = config.getGlobalVolume();
 
         if (source instanceof Player) {
             if (PlayerUtil.isClientPlayer(source)) {
-                volume *= config.getClientPlayerVolume() * 0.01F;
+                volume *= config.getClientPlayerVolume();
             } else {
-                volume *= config.getOtherPlayerVolume() * 0.01F;
+                volume *= config.getOtherPlayerVolume();
             }
         } else if (source instanceof Monster) {
-            volume *= config.getHostileEntitiesVolume() * 0.01F;
+            volume *= config.getHostileEntitiesVolume();
         } else {
-            volume *= config.getPassiveEntitiesVolume() * 0.01F;
+            volume *= config.getPassiveEntitiesVolume();
         }
 
         float runningProgress = ((StepSoundSource) source).getStepGenerator(this)
                 .map(generator -> generator.getMotionTracker().getSpeedScalingRatio(source))
                 .orElse(0F);
 
-        return volume * (1F + ((config.getRunningVolumeIncrease() / 100F) * runningProgress));
+        return volume * (1F + config.getRunningVolumeIncrease() * runningProgress);
     }
 
     public Isolator getIsolator() {

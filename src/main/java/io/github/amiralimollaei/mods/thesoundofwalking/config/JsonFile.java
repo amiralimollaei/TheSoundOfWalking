@@ -45,6 +45,10 @@ public abstract class JsonFile {
     }
 
     public final void load(Reader reader) {
+        readJson(gson, reader);
+    }
+
+    protected void readJson(Gson gson, Reader reader) {
         gson.fromJson(reader, getClass());
     }
 

@@ -1,7 +1,13 @@
 package io.github.amiralimollaei.mods.thesoundofwalking;
 
+import java.io.Reader;
 import java.nio.file.Path;
 import java.util.Set;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+
 import io.github.amiralimollaei.mods.thesoundofwalking.config.EntitySelector;
 import io.github.amiralimollaei.mods.thesoundofwalking.config.JsonFile;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
@@ -10,19 +16,22 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 
 public class WalkingConfig extends JsonFile {
+    private static final int CURRENT_CONFIG_VERSION = 1;
+
+    private int configVersion = CURRENT_CONFIG_VERSION;
 
     private boolean disabled = false;
 
-    private int volume = 70;
-    private int runningVolumeIncrease = 0;
+    private float volume = 0.7F;
+    private float runningVolumeIncrease = 0F;
 
-    private int clientPlayerVolume = 100;
-    private int otherPlayerVolume = 100;
-    private int hostileEntitiesVolume = 100;
-    private int passiveEntitiesVolume = 100;
+    private float clientPlayerVolume = 1F;
+    private float otherPlayerVolume = 1F;
+    private float hostileEntitiesVolume = 1F;
+    private float passiveEntitiesVolume = 1F;
 
-    private int wetSoundsVolume = 100;
-    private int foliageSoundsVolume = 100;
+    private float wetSoundsVolume = 0.5F;
+    private float foliageSoundsVolume = 1F;
 
     private int maxSteppingEntities = 50;
 
@@ -46,8 +55,41 @@ public class WalkingConfig extends JsonFile {
         super(file);
     }
 
+    @Override
+    protected void readJson(Gson gson, Reader reader) {
+        JsonObject json = gson.fromJson(reader, JsonObject.class);
+        if (json == null) {
+            return;
+        }
+
+        JsonElement version = json.get("configVersion");
+        int storedVersion = version == null || version.isJsonNull() ? 0 : version.getAsInt();
+        float scale = storedVersion < 1 ? 100F : 1F;
+        normalizeVolume(json, "volume", scale, 0F);
+        normalizeVolume(json, "runningVolumeIncrease", scale, -1F);
+        normalizeVolume(json, "clientPlayerVolume", scale, 0F);
+        normalizeVolume(json, "otherPlayerVolume", scale, 0F);
+        normalizeVolume(json, "hostileEntitiesVolume", scale, 0F);
+        normalizeVolume(json, "passiveEntitiesVolume", scale, 0F);
+        normalizeVolume(json, "wetSoundsVolume", scale, 0F);
+        normalizeVolume(json, "foliageSoundsVolume", scale, 0F);
+        json.addProperty("configVersion", Math.max(storedVersion, CURRENT_CONFIG_VERSION));
+        gson.fromJson(json, getClass());
+    }
+
+    private static void normalizeVolume(JsonObject json, String key, float scale, float min) {
+        JsonElement value = json.get(key);
+        if (value != null && !value.isJsonNull()) {
+            json.addProperty(key, clampVolume(value.getAsFloat() / scale, min));
+        }
+    }
+
+    private static float clampVolume(float value, float min) {
+        return Float.isNaN(value) ? 0F : Math.clamp(value, min, 1F);
+    }
+
     public boolean isDisabled() {
-        return disabled || getGlobalVolume() < 3;
+        return disabled || getGlobalVolume() < 0.01F;
     }
 
     public boolean getEnabled() {
@@ -62,68 +104,68 @@ public class WalkingConfig extends JsonFile {
         disabled = value;
     }
 
-    public int getGlobalVolume() {
-        return Math.clamp(volume, 0, 100);
+    public float getGlobalVolume() {
+        return volume;
     }
 
-    public void setGlobalVolume(int value) {
-        volume = Math.clamp(value, 0, 100);
+    public void setGlobalVolume(float value) {
+        volume = clampVolume(value, 0F);
     }
 
-    public int getRunningVolumeIncrease() {
-        return Math.clamp(runningVolumeIncrease, -100, 100);
+    public float getRunningVolumeIncrease() {
+        return runningVolumeIncrease;
     }
 
-    public void setRunningVolumeIncrease(int value) {
-        runningVolumeIncrease = Math.clamp(value, -100, 100);
+    public void setRunningVolumeIncrease(float value) {
+        runningVolumeIncrease = clampVolume(value, -1F);
     }
 
-    public int getClientPlayerVolume() {
-        return Math.clamp(clientPlayerVolume, 0, 100);
+    public float getClientPlayerVolume() {
+        return clientPlayerVolume;
     }
 
-    public void setClientPlayerVolume(int value) {
-        clientPlayerVolume = Math.clamp(value, 0, 100);
+    public void setClientPlayerVolume(float value) {
+        clientPlayerVolume = clampVolume(value, 0F);
     }
 
-    public int getOtherPlayerVolume() {
-        return Math.clamp(otherPlayerVolume, 0, 100);
+    public float getOtherPlayerVolume() {
+        return otherPlayerVolume;
     }
 
-    public void setOtherPlayerVolume(int value) {
-        otherPlayerVolume = Math.clamp(value, 0, 100);
+    public void setOtherPlayerVolume(float value) {
+        otherPlayerVolume = clampVolume(value, 0F);
     }
 
-    public int getHostileEntitiesVolume() {
-        return Math.clamp(hostileEntitiesVolume, 0, 100);
+    public float getHostileEntitiesVolume() {
+        return hostileEntitiesVolume;
     }
 
-    public void setHostileEntitiesVolume(int value) {
-        hostileEntitiesVolume = Math.clamp(value, 0, 100);
+    public void setHostileEntitiesVolume(float value) {
+        hostileEntitiesVolume = clampVolume(value, 0F);
     }
 
-    public int getPassiveEntitiesVolume() {
-        return Math.clamp(passiveEntitiesVolume, 0, 100);
+    public float getPassiveEntitiesVolume() {
+        return passiveEntitiesVolume;
     }
 
-    public void setPassiveEntitiesVolume(int value) {
-        passiveEntitiesVolume = Math.clamp(value, 0, 1000);
+    public void setPassiveEntitiesVolume(float value) {
+        passiveEntitiesVolume = clampVolume(value, 0F);
     }
 
-    public int getWetSoundsVolume() {
-        return Math.clamp(wetSoundsVolume, 0, 100);
+    public float getWetSoundsVolume() {
+        return wetSoundsVolume;
     }
 
-    public void setWetSoundsVolume(int value) {
-        wetSoundsVolume = Math.clamp(value, 0, 100);
+    public void setWetSoundsVolume(float value) {
+        wetSoundsVolume = clampVolume(value, 0F);
     }
 
-    public int getFoliageSoundsVolume() {
-        return Math.clamp(foliageSoundsVolume, 0, 100);
+    public float getFoliageSoundsVolume() {
+        return foliageSoundsVolume;
     }
 
-    public void setFoliageSoundsVolume(int value) {
-        foliageSoundsVolume = Math.clamp(value, 0, 100);
+    public void setFoliageSoundsVolume(float value) {
+        foliageSoundsVolume = clampVolume(value, 0F);
     }
 
     public int getMaxSteppingEntities() {

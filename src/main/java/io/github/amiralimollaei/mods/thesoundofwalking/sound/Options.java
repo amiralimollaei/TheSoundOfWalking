@@ -14,8 +14,8 @@ public interface Options {
             return 0;
         }
     };
-    Options WET_VOLUME_OPTIONS = ofGetter("volume_percentage", () -> TheSoundOfWalking.getInstance().getConfig().getWetSoundsVolume() * 0.01F);
-    Options FOLIAGE_VOLUME_OPTIONS = ofGetter("volume_percentage", () -> TheSoundOfWalking.getInstance().getConfig().getFoliageSoundsVolume() * 0.01F);
+    Options WET_VOLUME_OPTIONS = ofGetter("volume_percentage", () -> TheSoundOfWalking.getInstance().getConfig().getWetSoundsVolume());
+    Options FOLIAGE_VOLUME_OPTIONS = ofGetter("volume_percentage", () -> TheSoundOfWalking.getInstance().getConfig().getFoliageSoundsVolume());
 
     static Options singular(String key, float value) {
         return ofGetter(key, () -> value);

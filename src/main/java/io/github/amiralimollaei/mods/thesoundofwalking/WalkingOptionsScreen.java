@@ -9,7 +9,7 @@ import com.google.gson.stream.JsonWriter;
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
-import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
+import dev.isxander.yacl3.api.controller.FloatSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 
 import io.github.amiralimollaei.mods.thesoundofwalking.config.EntitySelector;
@@ -57,14 +57,14 @@ class WalkingOptionsScreen {
                         .group(OptionGroup.createBuilder()
                                 .name(Component.translatable("menu.the_sound_of_walking.group.volume"))
                                 .description(OptionDescription.of(Component.literal("Volume settings for footstep sounds.")))
-                                .option(createVolumeOption("volume", 70, 0, 100, config::getGlobalVolume, config::setGlobalVolume))
-                                .option(createVolumeOption("volume.player", 100, 0, 100, config::getClientPlayerVolume, config::setClientPlayerVolume))
-                                .option(createVolumeOption("volume.other_players", 100, 0, 100, config::getOtherPlayerVolume, config::setOtherPlayerVolume))
-                                .option(createVolumeOption("volume.hostile_entities", 100, 0, 100, config::getHostileEntitiesVolume, config::setHostileEntitiesVolume))
-                                .option(createVolumeOption("volume.passive_entities", 100, 0, 100, config::getPassiveEntitiesVolume, config::setPassiveEntitiesVolume))
-                                .option(createVolumeOption("volume.wet", 50, 0, 100, config::getWetSoundsVolume, config::setWetSoundsVolume))
-                                .option(createVolumeOption("volume.foliage", 100, 0, 100, config::getFoliageSoundsVolume, config::setFoliageSoundsVolume))
-                                .option(createVolumeOption("volume.running", 0, -100, 100, config::getRunningVolumeIncrease, config::setRunningVolumeIncrease))
+                                .option(createVolumeOption("volume", 0.7F, 0F, config::getGlobalVolume, config::setGlobalVolume))
+                                .option(createVolumeOption("volume.player", 1F, 0F, config::getClientPlayerVolume, config::setClientPlayerVolume))
+                                .option(createVolumeOption("volume.other_players", 1F, 0F, config::getOtherPlayerVolume, config::setOtherPlayerVolume))
+                                .option(createVolumeOption("volume.hostile_entities", 1F, 0F, config::getHostileEntitiesVolume, config::setHostileEntitiesVolume))
+                                .option(createVolumeOption("volume.passive_entities", 1F, 0F, config::getPassiveEntitiesVolume, config::setPassiveEntitiesVolume))
+                                .option(createVolumeOption("volume.wet", 0.5F, 0F, config::getWetSoundsVolume, config::setWetSoundsVolume))
+                                .option(createVolumeOption("volume.foliage", 1F, 0F, config::getFoliageSoundsVolume, config::setFoliageSoundsVolume))
+                                .option(createVolumeOption("volume.running", 0F, -1F, config::getRunningVolumeIncrease, config::setRunningVolumeIncrease))
                                 .build())
                         .group(OptionGroup.createBuilder()
                                 .name(Component.translatable("menu.the_sound_of_walking.group.footsteps"))
@@ -175,15 +175,15 @@ class WalkingOptionsScreen {
                 .generateScreen(parentScreen);
     }
 
-    private Option<Integer> createVolumeOption(String key, Integer def, Integer min, Integer max, Supplier<Integer> getter, Consumer<Integer> setter) {
-        return Option.<Integer>createBuilder()
+    private Option<Float> createVolumeOption(String key, float def, float min, Supplier<Float> getter, Consumer<Float> setter) {
+        return Option.<Float>createBuilder()
                 .name(Component.translatable("menu.the_sound_of_walking." + key))
                 .description(OptionDescription.of(Component.translatable("menu.the_sound_of_walking." + key + ".tooltip")))
                 .binding(def, getter, setter)
-                .controller(opt -> IntegerSliderControllerBuilder.create(opt)
-                        .range(min, max)
-                        .step(5)
-                )
+                .controller(opt -> FloatSliderControllerBuilder.create(opt)
+                        .range(min, 1F)
+                        .step(0.05F)
+                        .formatValue(value -> Component.literal(Integer.toString(Math.round(value * 100F)))))
                 .build();
     }
 
