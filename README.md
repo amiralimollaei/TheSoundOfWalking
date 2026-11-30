@@ -1,6 +1,6 @@
-# The Sound of Walking
+# The Sound of Walking (A.K.A. Presence Footsteps Lite)
 
-Formerly Presence Footsteps Lite. A fork of Presence Footsteps, originally created by Hurricaaane (Ha3) and later maintained by Sollace.
+A fork of Presence Footsteps, originally created by Hurricaaane (Ha3) and later maintained by Sollace.
 
 ---
 
@@ -37,12 +37,12 @@ or used together with packs from the community.
 
 Note that you need **at least one** sounds pack enabled for the mod to function.
 
-Presence Footsteps packs can still work. Within a pack, usable `the_sound_of_walking` resources take priority over the legacy equivalents, so adapting a Presence Footsteps pack only requires overriding the broken ones via `the_sound_of_walking` resources.
+Presence Footsteps packs can still work. Within a pack, usable `the_sound_of_walking` resources take priority over the upstream equivalents, so adapting a Presence Footsteps pack only requires overriding the broken ones via `the_sound_of_walking` resources.
 
 ![image](https://github.com/Sollace/Presence-Footsteps/assets/6429283/9c50aa59-0f59-4324-aab7-cb360acac2ad)
 
 ## Mod Support
 
 The Sound of Walking infers sounds for modded blocks from their vanilla material and sound types.
-If your mod uses unique sounds, you can add mappings to control what sounds The Sound of Walking uses for your blocks, 
-documentation of the new format is still pending, refer to the [guide on Sollace's wiki](https://github.com/Sollace/Presence-Footsteps/wiki/Information-for-Resourcepack-Creators) for the legacy format.
+If your mod uses unique sounds, you can add mappings to control what sounds The Sound of Walking uses for your blocks,
+documentation of the new format is still pending, refer to the [guide on Sollace's wiki](https://github.com/Sollace/Presence-Footsteps/wiki/Information-for-Resourcepack-Creators) for the original format.
