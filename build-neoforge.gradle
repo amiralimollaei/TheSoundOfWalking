@@ -22,7 +22,3 @@ neoForge {
 dependencies {
     implementation "maven.modrinth:yacl:${property('yacl_version')}"
 }
-
-repositories {
-    mavenCentral()
-}

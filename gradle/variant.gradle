@@ -32,6 +32,7 @@ tasks.withType(AbstractArchiveTask).configureEach {
 }
 
 repositories {
+    mavenCentral()
     // why are older YACL releases are available on Modrinth... but not on YACL's own Maven repo?
     exclusiveContent {
         forRepository {
@@ -42,6 +43,10 @@ repositories {
         }
         filter { includeModule('maven.modrinth', 'yacl') }
     }
+}
+
+dependencies {
+    compileOnly 'org.jetbrains:annotations:26.0.2'
 }
 
 def metadata = [
