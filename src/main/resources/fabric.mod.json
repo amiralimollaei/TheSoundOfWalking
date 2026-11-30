@@ -16,10 +16,10 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "io.github.amiralimollaei.mods.thesoundofwalking.FabricClient"
+      "io.github.amiralimollaei.mods.thesoundofwalking.platform.fabric.FabricClient"
     ],
     "modmenu": [
-      "io.github.amiralimollaei.mods.thesoundofwalking.ModMenuFactory"
+      "io.github.amiralimollaei.mods.thesoundofwalking.platform.fabric.ModMenuFactory"
     ]
   },
   "mixins": [

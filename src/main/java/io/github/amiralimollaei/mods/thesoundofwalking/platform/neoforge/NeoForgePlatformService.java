@@ -1,10 +1,11 @@
-package io.github.amiralimollaei.mods.thesoundofwalking.platform;
+package io.github.amiralimollaei.mods.thesoundofwalking.platform.neoforge;
 
 //? if neoforge {
 /*import java.nio.file.Path;
 import java.util.function.Consumer;
 
 import io.github.amiralimollaei.mods.thesoundofwalking.WalkingDebugHud;
+import io.github.amiralimollaei.mods.thesoundofwalking.platform.PlatformService;
 import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 import net.minecraft.client.KeyMapping;
@@ -17,13 +18,13 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterDebugEntriesEvent;
 //?} else {
-/^import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;^/
-//?}
+/^import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+^///?}
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-final class NeoForgePlatformService implements PlatformService {
+public final class NeoForgePlatformService implements PlatformService {
     @Override
     public Path getConfigDir() {
         return FMLPaths.CONFIGDIR.get();
@@ -57,9 +58,9 @@ final class NeoForgePlatformService implements PlatformService {
         modBus.addListener((AddClientReloadListenersEvent event) -> event.addListener(SoundEngine.ID, engine));
         modBus.addListener((RegisterDebugEntriesEvent event) -> event.register(WalkingDebugHud.ID, debugHud));
         //?} else {
-        /^modBus.addListener((RegisterClientReloadListenersEvent event) -> event.registerReloadListener(engine));^/
-        //?}
+        /^modBus.addListener((RegisterClientReloadListenersEvent event) -> event.registerReloadListener(engine));
+        ^///?}
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> onTick.accept(Minecraft.getInstance()));
     }
-}*/
-//?}
+}
+*///?}

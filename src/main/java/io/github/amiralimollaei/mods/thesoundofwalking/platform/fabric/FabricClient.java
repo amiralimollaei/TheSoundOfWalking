@@ -1,6 +1,7 @@
-package io.github.amiralimollaei.mods.thesoundofwalking;
+package io.github.amiralimollaei.mods.thesoundofwalking.platform.fabric;
 
 //? if fabric {
+import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import net.fabricmc.api.ClientModInitializer;
 
 public final class FabricClient implements ClientModInitializer {

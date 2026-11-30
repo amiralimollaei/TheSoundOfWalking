@@ -10,8 +10,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 
 public interface PlatformService {
-    //~ if fabric NeoForgePlatformService -> FabricPlatformService
-    PlatformService INSTANCE = new FabricPlatformService();
+    //? if fabric {
+    PlatformService INSTANCE = new io.github.amiralimollaei.mods.thesoundofwalking.platform.fabric.FabricPlatformService();
+    //?} else {
+    /*PlatformService INSTANCE = new io.github.amiralimollaei.mods.thesoundofwalking.platform.neoforge.NeoForgePlatformService();
+    *///?}
 
     Path getConfigDir();
 
