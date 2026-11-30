@@ -6,7 +6,7 @@ plugins {
 
 def minecraftVersion = sc.current.version
 def remapped = sc.current.parsed.matches('<26.1')
-def useYaclMaven = minecraftVersion == '1.21.11'
+def useYaclMaven = remapped
 apply plugin: (remapped ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom')
 
 apply from: rootProject.file('gradle/variant.gradle')
