@@ -73,6 +73,10 @@ public class TheSoundOfWalking {
         return optionsKeyBinding;
     }
 
+    public WalkingDebugHud getDebugHud() {
+        return debugHud;
+    }
+
     public static void initializeClient() {
         if (instance != null) {return;}
         instance = new TheSoundOfWalking();
