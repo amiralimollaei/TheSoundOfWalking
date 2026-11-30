@@ -55,8 +55,6 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Shulker;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.boat.Boat;
-import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.BlockSoundSolver;
 
 //? if 1.21.1 && fabric {
@@ -152,33 +150,34 @@ public class SoundEngine implements PreparableReloadListener {
                 && (PlayerUtil.isUnpublishedSingleplayer(client) || config.getEnabledMP());
     }
 
+    public boolean isWaterCreature(final Entity entity) {
+        return
+                //? if >1.21.1 {
+                entity instanceof AgeableWaterCreature;
+                //?} else {
+                /*entity instanceof Dolphin || entity instanceof Squid;
+                *///?}
+    }
+
     private Stream<? extends Entity> getTargets(final Entity localPlayer) {
         var golems = getIsolator().golems();
-        final List<? extends Entity> entities = localPlayer.level().getEntities((Entity)null, localPlayer.getBoundingBox().inflate(16), e -> {
-            return e instanceof LivingEntity
-                    && !config.isIgnoredForFootsteps(e.getType())
-                    //? if >1.21.1 {
-                    && !(e instanceof AgeableWaterCreature)
-                    //?} else {
-                    /*&& !(e instanceof Dolphin || e instanceof Squid)*/
-                    //?}
-                    && !(e instanceof Shulker
-                            || e instanceof ArmorStand
-                            || e instanceof Boat
-                            || e instanceof AbstractMinecart)
-                        && !golems.contains(e.getType())
-                        && !e.isPassenger()
-                        && !((LivingEntity)e).isSleeping()
-                        && (!(e instanceof Player) || !e.isSpectator())
-                        && e.distanceToSqr(localPlayer) <= 256
-                        && config.getEntitySelector().test(e);
-        });
-
-        final Comparator<Entity> nearest = Comparator.comparingDouble(e -> e.distanceToSqr(localPlayer));
+        final List<? extends Entity> entities = localPlayer.level().getEntities((Entity)null, localPlayer.getBoundingBox().inflate(16),
+                e -> e instanceof LivingEntity
+                && !config.isIgnoredForFootsteps(e.getType())
+                && !isWaterCreature(e)
+                && !(e instanceof Shulker || e instanceof ArmorStand) // these never produce walking sounds
+                && !golems.contains(e.getType())
+                && !e.isPassenger()
+                && !((LivingEntity)e).isSleeping()
+                && (!(e instanceof Player) || !e.isSpectator())
+                && e.distanceToSqr(localPlayer) <= 256
+                && config.getEntitySelector().test(e));
 
         if (entities.size() < config.getMaxSteppingEntities()) {
             return entities.stream();
         }
+
+        final Comparator<Entity> nearest = Comparator.comparingDouble(e -> e.distanceToSqr(localPlayer));
         Set<Integer> alreadyVisited = new HashSet<>();
         return entities.stream()
             .sorted(nearest)
