@@ -1,7 +1,9 @@
 package io.github.amiralimollaei.mods.thesoundofwalking.sound;
 
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -9,6 +11,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.stream.Stream;
 
+import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.StepSoundGenerator;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack;
 import net.minecraft.client.sounds.SoundManager;
 import org.jetbrains.annotations.Nullable;
@@ -56,6 +59,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Shulker;
 import net.minecraft.world.entity.player.Player;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.BlockSoundSolver;
+import org.jspecify.annotations.NonNull;
 
 //? if 1.21.1 && fabric {
 /*public class SoundEngine implements net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener {*/
@@ -72,6 +76,7 @@ public class SoundEngine implements PreparableReloadListener {
 
     private final Solver solver = new BlockSoundSolver(this);
     private final ImmediateSoundPlayer soundPlayer = new ImmediateSoundPlayer(this);
+    private final Set<Entity> stepTargets = Collections.newSetFromMap(new IdentityHashMap<>());
 
     private final WalkingConfig config;
 
@@ -97,7 +102,7 @@ public class SoundEngine implements PreparableReloadListener {
             volume *= config.getPassiveEntitiesVolume();
         }
 
-        float runningProgress = ((StepSoundSource) source).getStepGenerator(this)
+        float runningProgress = ((StepSoundSource) source).theSoundOfWalking$getStepGenerator(this)
                 .map(generator -> generator.getMotionTracker().getSpeedScalingRatio(source))
                 .orElse(0F);
 
@@ -182,16 +187,20 @@ public class SoundEngine implements PreparableReloadListener {
             .filter(e -> e == localPlayer || e instanceof Player || (alreadyVisited.size() < config.getMaxSteppingEntities() && alreadyVisited.add(Objects.hash(e.getType(), e.blockPosition()))));
     }
 
+    public boolean isStepTarget(Entity entity) {
+        return stepTargets.contains(entity);
+    }
+
     public void onFrame(Minecraft client) {
         var isolator = getIsolator();
         var player = client.player;
         boolean running = player != null && !player.isRemoved() && isRunning(client);
+        stepTargets.clear();
         if (running) {
             getTargets(player).forEach(e -> {
+                stepTargets.add(e);
                 try {
-                    ((StepSoundSource) e).getStepGenerator(this).ifPresent(generator -> {
-                        generator.generateFootsteps();
-                    });
+                    ((StepSoundSource) e).theSoundOfWalking$getStepGenerator(this).ifPresent(StepSoundGenerator::generateFootsteps);
                 } catch (Throwable t) {
                     CrashReport report = CrashReport.forThrowable(t, "The Sound of Walking: generating entity footstep sounds");
                     CrashReportCategory section = report.addCategory("Entity being ticked");
@@ -210,7 +219,7 @@ public class SoundEngine implements PreparableReloadListener {
         isolator.acoustics().think(client.level, running);
     }
 
-    public boolean onSoundRecieved(ClientboundSoundPacket packet) {
+    public boolean onSoundReceived(ClientboundSoundPacket packet) {
         @Nullable Holder<SoundEvent> event = packet.getSound();
         @Nullable ClientLevel world = Minecraft.getInstance().level;
 
@@ -240,7 +249,7 @@ public class SoundEngine implements PreparableReloadListener {
 
     @Override
     //? if >1.21.1 {
-    public CompletableFuture<Void> reload(SharedState store, Executor prepareExecutor, PreparableReloadListener.PreparationBarrier fence, Executor applyExecutor) {
+    public @NonNull CompletableFuture<Void> reload(@NonNull SharedState store, @NonNull Executor prepareExecutor, PreparableReloadListener.PreparationBarrier fence, @NonNull Executor applyExecutor) {
         return fence.wait(Unit.INSTANCE).thenRunAsync(() -> reloadResources(store.resourceManager(), Profiler.get()), applyExecutor);
     }
     //?} else {

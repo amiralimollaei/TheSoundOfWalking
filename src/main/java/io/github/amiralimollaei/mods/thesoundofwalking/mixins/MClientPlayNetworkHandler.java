@@ -22,7 +22,7 @@ public abstract class MClientPlayNetworkHandler {
             shift = Shift.BEFORE),
         cancellable = true)
     public void onHandleSoundEffect(ClientboundSoundPacket packet, CallbackInfo info) {
-        if (TheSoundOfWalking.getInstance().getEngine().onSoundRecieved(packet)) {
+        if (TheSoundOfWalking.getInstance().getEngine().onSoundReceived(packet)) {
             info.cancel();
         }
     }

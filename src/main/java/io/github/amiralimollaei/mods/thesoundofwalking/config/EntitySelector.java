@@ -29,8 +29,6 @@ public enum EntitySelector implements Predicate<Entity> {
         }
     };
 
-    public static final EntitySelector[] VALUES = values();
-
     private final String translationKey = "menu.the_sound_of_walking.global." + name().toLowerCase(Locale.ROOT);
 
     public Component getOptionName() {

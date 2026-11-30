@@ -35,7 +35,11 @@ abstract class AbstractSubstrateLookup<T> implements Lookup.DataSegment<T> {
             return Optional.empty();
         }
         final Identifier id = getId(key);
-        return getSubstrateMap(id, substrate).getOrDefault(id, Optional.empty());
+        Map<Identifier, Optional<SoundsKey>> substrateMap = getSubstrateMap(id, substrate);
+        if (substrateMap == null || !substrateMap.containsKey(id)) {
+            return Optional.empty();
+        }
+        return substrateMap.get(id);
     }
 
     @Nullable

@@ -170,7 +170,7 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
                 replacement = "minecraft:short_grass" + key.substring("minecraft:grass".length());
             }
 
-            if (replacement == key || !map.has(replacement)) {
+            if (Objects.equals(replacement, key) || !map.has(replacement)) {
                 upgraded.add(replacement, entry.getValue());
             }
         });
@@ -191,7 +191,6 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
         return presets(current, packPriorities);
     }
 
-    /** Reads preset definitions in pack order, without consulting the live sound manager. */
     public static Stream<Preset> presets(ResourceManager resources) {
         var current = new MinecraftSoundPack(resources);
         return hasLegacyResources(resources) ? presets(current, packPriorities(resources)) : current.presets();
@@ -203,7 +202,6 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
             if (layer.id().equals(LIBRARY_V2)) {
                 return upgradeLibraryV2(layer);
             }
-            // Split presets already use the current schema; only their namespace differs.
             return Stream.ofNullable(MinecraftSoundPack.decodePreset(layer, !isLegacyConfig(layer)));
         });
     }

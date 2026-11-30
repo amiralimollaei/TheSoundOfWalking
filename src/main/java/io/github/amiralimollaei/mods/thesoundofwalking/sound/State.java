@@ -3,6 +3,7 @@ package io.github.amiralimollaei.mods.thesoundofwalking.sound;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.util.StringRepresentable;
+import org.jspecify.annotations.NonNull;
 
 public enum State implements StringRepresentable {
     /**
@@ -70,7 +71,7 @@ public enum State implements StringRepresentable {
     }
 
     @Override
-    public String getSerializedName() {
+    public @NonNull String getSerializedName() {
         return jsonName;
     }
 

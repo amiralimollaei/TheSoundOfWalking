@@ -67,7 +67,7 @@ public final class ImmediateSoundPlayer implements SoundPlayer {
         volume *= engine.getVolumeForSource(location);
         pitch /= ((PlayerUtil.getScale(location) - 1) * 0.6F) + 1;
 
-        StepSoundGenerator generator = ((StepSoundSource) location).getStepGenerator(engine).orElse(null);
+        StepSoundGenerator generator = ((StepSoundSource) location).theSoundOfWalking$getStepGenerator(engine).orElse(null);
         if (generator != null) {
             //~ if >1.21.1 getTimer -> getDeltaTracker
             float tickDelta = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);

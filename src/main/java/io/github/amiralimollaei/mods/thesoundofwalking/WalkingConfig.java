@@ -14,6 +14,7 @@ import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotio
 import net.minecraft.CrashReportCategory;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
+import org.jetbrains.annotations.Nullable;
 
 public class WalkingConfig extends JsonFile {
     private static final int CURRENT_CONFIG_VERSION = 1;
@@ -56,10 +57,11 @@ public class WalkingConfig extends JsonFile {
     }
 
     @Override
-    protected void readJson(Gson gson, Reader reader) {
+    @Nullable
+    protected JsonFile readJson(Gson gson, Reader reader) {
         JsonObject json = gson.fromJson(reader, JsonObject.class);
         if (json == null) {
-            return;
+            return null;
         }
 
         JsonElement version = json.get("configVersion");
@@ -74,7 +76,7 @@ public class WalkingConfig extends JsonFile {
         normalizeVolume(json, "wetSoundsVolume", scale, 0F);
         normalizeVolume(json, "foliageSoundsVolume", scale, 0F);
         json.addProperty("configVersion", Math.max(storedVersion, CURRENT_CONFIG_VERSION));
-        gson.fromJson(json, getClass());
+        return gson.fromJson(json, getClass());
     }
 
     private static void normalizeVolume(JsonObject json, String key, float scale, float min) {

@@ -20,9 +20,9 @@ abstract class MSoundManager {
                     target = "Lnet/minecraft/client/sounds/SoundManager$Preparations;handleRegistration(Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/resources/sounds/SoundEventRegistration;)V"
             )
     )
-    private void adaptSoundRegistration(@Coerce Object preparations, Identifier event,
-            SoundEventRegistration registration, Operation<Void> register) {
+    private void adaptSoundRegistration(@Coerce Object preparations, Identifier eventLocation,
+                                        SoundEventRegistration soundEventRegistration, Operation<Void> original) {
         var soundFiles = ((MSoundPreparations) preparations).walking$getSoundCache();
-        register.call(preparations, event, LegacySoundPack.adaptRegistration(event, registration, soundFiles));
+        original.call(preparations, eventLocation, LegacySoundPack.adaptRegistration(eventLocation, soundEventRegistration, soundFiles));
     }
 }

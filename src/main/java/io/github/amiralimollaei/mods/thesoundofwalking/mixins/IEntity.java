@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 abstract class IEntity {
     @Inject(method = "walkingStepSound", at = @At("HEAD"), cancellable = true)
     private void onPlayStepSounds(BlockPos pos, BlockState state, CallbackInfo info) {
-        if (((Entity)(Object)this).level().isClientSide() && this instanceof StepSoundSource s && s.isStepBlocked()) {
+        if (((Entity)(Object)this).level().isClientSide() && this instanceof StepSoundSource s && s.theSoundOfWalking$isStepBlocked()) {
             info.cancel();
         }
     }

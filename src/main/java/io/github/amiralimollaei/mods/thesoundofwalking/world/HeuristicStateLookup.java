@@ -5,7 +5,7 @@ import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -23,16 +23,16 @@ public class HeuristicStateLookup {
         .flatMap(part -> BuiltInRegistries.BLOCK.getOptional(Identifier.parse(part + "_leaves")).stream())
         .findFirst());
 
-    @Nullable
-    public Block getMostSimilar(Block block) {
+    @NotNull
+    public Block getMostSimilar(Block block, Block fallback) {
         var state = block.defaultBlockState();
         //? if >=26.4-* {
         /*if (state.getSounds().orElse(null) == BlockSoundSets.GRASS) {*/
         //?} else {
         if (state.getSoundType().getStepSound() == SoundEvents.GRASS_STEP) {
         //?}
-            return leafBlockCache.apply(block).orElse(null);
+            return leafBlockCache.apply(block).orElse(fallback);
         }
-        return null;
+        return fallback;
     }
 }

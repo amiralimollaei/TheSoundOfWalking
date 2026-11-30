@@ -13,7 +13,7 @@ import com.google.gson.InstanceCreator;
 import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 
 /**
- * Very simple file loaded from and to json.
+ * Very simple file loaded from and to JSON.
  *
  * @author Sollace
  */
@@ -35,7 +35,8 @@ public abstract class JsonFile {
     public final void load() {
         if (Files.isReadable(file)) {
             try (Reader reader = Files.newBufferedReader(file)) {
-                load(reader);
+                //~ if >=26.1 'ignored' -> '_'
+                var _ = load(reader);
             } catch (Exception e) {
                 TheSoundOfWalking.logger.error("Invalid config", e);
             }
@@ -44,12 +45,12 @@ public abstract class JsonFile {
         save();
     }
 
-    public final void load(Reader reader) {
-        readJson(gson, reader);
+    public final JsonFile load(Reader reader) {
+        return readJson(gson, reader);
     }
 
-    protected void readJson(Gson gson, Reader reader) {
-        gson.fromJson(reader, getClass());
+    protected JsonFile readJson(Gson gson, Reader reader) {
+        return gson.fromJson(reader, getClass());
     }
 
     public final void save() {
@@ -59,7 +60,7 @@ public abstract class JsonFile {
                 gson.toJson(this, writer);
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            TheSoundOfWalking.logger.error(e);
         }
     }
 }

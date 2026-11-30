@@ -22,6 +22,7 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 
 public class AcousticsPlayer implements AcousticLibrary {
+
     private final Map<String, Acoustic> acoustics = new Object2ObjectOpenHashMap<>();
 
     private final SoundPlayer soundPlayer;
@@ -33,7 +34,7 @@ public class AcousticsPlayer implements AcousticLibrary {
     @Override
     public void addAcoustic(String name, Acoustic acoustic) {
         if (acoustics.put(name, acoustic) != null) {
-            TheSoundOfWalking.logger.info("Duplicate acoustic: " + name);
+            TheSoundOfWalking.logger.info("Duplicate acoustic: {}", name);
         }
     }
 
@@ -87,7 +88,7 @@ public class AcousticsPlayer implements AcousticLibrary {
 
     @SuppressWarnings("deprecation")
     private void playVanillaStep(Association association, Options options) {
-        if (association.state().liquid()) {
+        if (association.state().liquid() || association.source() == null) {
             return;
         }
         var level = association.source().level();
@@ -111,15 +112,18 @@ public class AcousticsPlayer implements AcousticLibrary {
     }
 
     @Override
-    public void playAcoustic(LivingEntity location, SoundsKey sounds, State event, Options inputOptions) {
+    public boolean playAcoustic(LivingEntity location, SoundsKey sounds, State event, Options inputOptions) {
+        boolean handled = false;
         for (String acousticName : sounds.names()) {
             Acoustic acoustic = acoustics.get(acousticName);
             if (acoustic == null) {
                 TheSoundOfWalking.logger.warn("Tried to play a missing acoustic: {}", acousticName);
             } else {
                 acoustic.playSound(soundPlayer, location, event, inputOptions);
+                handled = true;
             }
         }
+        return handled;
     }
 
     @Override

@@ -1,5 +1,7 @@
 package io.github.amiralimollaei.mods.thesoundofwalking.sound.generator;
 
+import net.minecraft.world.level.block.state.BlockState;
+
 /**
  * Has the ability to generate footsteps based on a Player.
  *
@@ -20,4 +22,6 @@ public interface StepSoundGenerator {
      * Generate footsteps sounds of the Entity.
      */
     void generateFootsteps();
+
+    boolean recoverStep(BlockState state);
 }

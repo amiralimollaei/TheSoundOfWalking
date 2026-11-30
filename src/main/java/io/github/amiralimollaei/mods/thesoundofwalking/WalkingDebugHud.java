@@ -183,18 +183,6 @@ public class WalkingDebugHud implements DebugScreenEntry {
         combinedList.append(" ]");
         list.add(combinedList.toString());
 
-        if (!list.isEmpty()) {
-            return list;
-        }
-
-        if (sounds.isEmpty()) {
-            list.add(SoundsKey.UNASSIGNED.raw());
-        } else {
-            sounds.forEach((key, value) -> {
-                list.add((key.isEmpty() ? "default" : key) + ": " + value.raw());
-            });
-        }
-
         return list;
     }
 }

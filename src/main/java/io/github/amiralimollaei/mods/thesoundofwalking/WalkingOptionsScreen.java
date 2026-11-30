@@ -168,9 +168,7 @@ public class WalkingOptionsScreen {
                                         .build())
                                 .build())
                         .build())
-                .save(() -> {
-                    TheSoundOfWalking.getInstance().saveAndReloadConfig();
-                })
+                .save(() -> TheSoundOfWalking.getInstance().saveAndReloadConfig())
                 .build()
                 .generateScreen(parentScreen);
     }

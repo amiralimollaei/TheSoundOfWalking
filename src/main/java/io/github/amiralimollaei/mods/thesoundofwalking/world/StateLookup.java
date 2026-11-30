@@ -93,7 +93,7 @@ public record StateLookup(Map<String, Bucket> substrates) implements Lookup.Data
             if (!full) {
                 for (String substrate : lookup.getSubstrates()) {
                     if (!Substrates.WET.equals(substrate)) {
-                        excludeFromExport |= lookup.contains(state, substrate);
+                        excludeFromExport = lookup.contains(state, substrate);
                         if (excludeFromExport) {
                             break;
                         }
@@ -273,7 +273,7 @@ public record StateLookup(Map<String, Bucket> substrates) implements Lookup.Data
             if (!isWildcard) {
                 if (id.indexOf('^') > -1) {
                     identifier = Identifier.parse(id.split("\\^")[0]);
-                    TheSoundOfWalking.logger.warn("Metadata entry for " + key + "=" + value.raw() + " was ignored");
+                    TheSoundOfWalking.logger.warn("Metadata entry for {}={} was ignored", key, value.raw());
                 } else {
                     identifier = Identifier.parse(id);
                 }

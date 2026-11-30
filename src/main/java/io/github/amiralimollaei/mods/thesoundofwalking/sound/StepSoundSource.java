@@ -9,13 +9,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
 public interface StepSoundSource {
-    Optional<StepSoundGenerator> getStepGenerator(SoundEngine engine);
+    Optional<StepSoundGenerator> theSoundOfWalking$getStepGenerator(SoundEngine engine);
 
-    boolean isStepBlocked();
+    boolean theSoundOfWalking$isStepBlocked();
 
     final class Container implements StepSoundSource {
         private Locomotion locomotion;
-        private Optional<StepSoundGenerator> stepSoundGenerator;
+        private Optional<StepSoundGenerator> stepSoundGenerator = Optional.empty();
 
         private final LivingEntity entity;
 
@@ -24,7 +24,7 @@ public interface StepSoundSource {
         }
 
         @Override
-        public Optional<StepSoundGenerator> getStepGenerator(SoundEngine engine) {
+        public Optional<StepSoundGenerator> theSoundOfWalking$getStepGenerator(SoundEngine engine) {
             Locomotion loco = engine.getIsolator().locomotions().lookup(entity);
 
             if (stepSoundGenerator == null || loco != locomotion) {
@@ -35,12 +35,12 @@ public interface StepSoundSource {
         }
 
         @Override
-        public boolean isStepBlocked() {
+        public boolean theSoundOfWalking$isStepBlocked() {
             SoundEngine engine = TheSoundOfWalking.getInstance().getEngine();
             if (!engine.getConfig().isExclusiveMode() && !(entity instanceof Player)) {
                 return false;
             }
-            return engine.isEnabledFor(entity) && getStepGenerator(engine).isPresent();
+            return engine.isEnabledFor(entity) && theSoundOfWalking$getStepGenerator(engine).isPresent();
         }
     }
 }

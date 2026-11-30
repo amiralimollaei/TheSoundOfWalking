@@ -93,9 +93,9 @@ public final class Lookup<T> {
         public static <T> DataSegment<T> of(Stream<? extends DataSegment<T>> entries) {
             var data = entries.filter(i -> !i.isEmpty()).toList().reversed();
             if (data.size() == 1) {
-                return data.get(0);
+                return data.getFirst();
             }
-            if (data.size() == 0) {
+            if (data.isEmpty()) {
                 return empty();
             }
             var substrates = data.stream().flatMap(i -> i.getSubstrates().stream()).distinct().collect(Collectors.toUnmodifiableSet());

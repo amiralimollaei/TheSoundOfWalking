@@ -4,15 +4,11 @@ import io.github.amiralimollaei.mods.thesoundofwalking.WalkingConfig;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.JsonObjectWriter;
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
-//? if >1.21.1 {
-import net.minecraft.world.entity.EntitySpawnReason;
-//?}
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.SoundType;
@@ -60,11 +56,8 @@ public class LocomotionLookup implements Index<Entity, Locomotion> {
     public void writeToReport(LevelReader level, boolean full, JsonObjectWriter writer, Map<String, SoundType> groups) throws IOException {
         writer.each(BuiltInRegistries.ENTITY_TYPE, type -> {
             Identifier id = EntityType.getKey(type);
-            if (full || !contains(id)) {
-                //~ if >1.21.1 'create(Minecraft.getInstance().level)' -> 'create(Minecraft.getInstance().level, EntitySpawnReason.CHUNK_GENERATION)'
-                if (type.create(Minecraft.getInstance().level, EntitySpawnReason.CHUNK_GENERATION) instanceof LivingEntity) {
-                    writer.field(id.toString(), values.getOrDefault(id, Locomotion.NONE).name());
-                }
+            if ((full || !contains(id)) && DefaultAttributes.hasSupplier(type)) {
+                writer.field(id.toString(), values.getOrDefault(id, Locomotion.NONE).name());
             }
         });
     }

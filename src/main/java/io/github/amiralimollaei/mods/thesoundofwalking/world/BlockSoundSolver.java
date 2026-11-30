@@ -1,6 +1,5 @@
 package io.github.amiralimollaei.mods.thesoundofwalking.world;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.compat.ContraptionCollidable;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.PlayerUtil;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
@@ -41,11 +40,6 @@ public class BlockSoundSolver implements Solver {
     private BlockState getBlockStateAt(Entity entity, BlockPos pos) {
         Level world = entity.level();
         BlockState state = world.getBlockState(pos);
-
-        if (state.isAir() && (entity instanceof ContraptionCollidable collidable)) {
-            state = collidable.getCollidedStateAt(pos);
-        }
-
         return state.getAppearance(world, pos, Direction.UP, state, pos);
     }
 

@@ -13,11 +13,11 @@ import org.jetbrains.annotations.Nullable;
 
 public class DelayedSoundPlayer implements SoundPlayer {
     private static final boolean USING_LATENESS = true;
-    private static final boolean USING_EARLYNESS = true;
+    private static final boolean USING_EARLINESS = true;
 
     private static final float LATENESS_THRESHOLD = 1.5F;
 
-    private static final double EARLYNESS_THRESHOLD_POW = 0.75D;
+    private static final double EARLINESS_THRESHOLD_POW = 0.75D;
 
     private final List<PendingSound> pending = new ObjectArrayList<>();
 
@@ -105,22 +105,23 @@ public class DelayedSoundPlayer implements SoundPlayer {
             if (location.isRemoved() || location.level() != level) {
                 return true;
             }
-            switch (nextState(currentTime)) {
-                case PLAYING:
+            return switch (nextState(currentTime)) {
+                case PLAYING -> {
                     immediate.playSound(location, soundName, volume, pitch, options);
-                    return true;
-                case SKIPPING:
-                    return true;
-                default:
+                    yield true;
+                }
+                case SKIPPING -> true;
+                default -> {
                     nextPlayTime = Math.min(nextPlayTime, timeToPlay);
-                    return false;
-            }
+                    yield false;
+                }
+            };
         }
 
         private State nextState(long time) {
-            if (time >= timeToPlay || USING_EARLYNESS && time >= timeToPlay - Math.pow(maximum, EARLYNESS_THRESHOLD_POW)) {
-                if (USING_EARLYNESS && time < timeToPlay) {
-                    TheSoundOfWalking.logger.debug("Playing early sound (early by " + (timeToPlay - time) + "ms, tolerence is " + Math.pow(maximum, EARLYNESS_THRESHOLD_POW));
+            if (time >= timeToPlay || USING_EARLINESS && time >= timeToPlay - Math.pow(maximum, EARLINESS_THRESHOLD_POW)) {
+                if (USING_EARLINESS && time < timeToPlay) {
+                    TheSoundOfWalking.logger.debug("Playing early sound (early by {}ms, tolerance is {}", timeToPlay - time, Math.pow(maximum, EARLINESS_THRESHOLD_POW));
                 }
 
                 long lateness = time - timeToPlay;
@@ -131,7 +132,7 @@ public class DelayedSoundPlayer implements SoundPlayer {
                     return State.PLAYING;
                 }
 
-                TheSoundOfWalking.logger.debug("Skipped late sound (late by " + lateness + "ms, tolerence is " + maximum / LATENESS_THRESHOLD + "ms)");
+                TheSoundOfWalking.logger.debug("Skipped late sound (late by {}ms, tolerance is {}ms)", lateness, maximum / LATENESS_THRESHOLD);
 
                 return State.SKIPPING;
             }

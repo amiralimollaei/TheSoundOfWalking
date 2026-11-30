@@ -7,15 +7,15 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public interface DerivedBlock {
     static BlockState getBaseOf(BlockState state) {
-        return ((DerivedBlock)state.getBlock()).getBaseBlockState();
+        return ((DerivedBlock)state.getBlock()).theSoundOfWalking$getBaseBlockState();
     }
 
-    BlockState getBaseBlockState();
+    BlockState theSoundOfWalking$getBaseBlockState();
 
     interface Settings {
         @Nullable
-        Block getBaseBlock();
+        Block theSoundOfWalking$getBaseBlock();
 
-        void setBaseBlock(Block block);
+        void theSoundOfWalking$setBaseBlock(Block block);
     }
 }

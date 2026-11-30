@@ -19,7 +19,12 @@ public class GolemLookup extends AbstractSubstrateLookup<EntityType<?>> {
 
     @Override
     public Optional<SoundsKey> getAssociation(EntityType<?> key, String substrate) {
-        return getSubstrateMap(getId(key), substrate).getOrDefault(getId(key), Optional.empty());
+        var id = getId(key);
+        Map<Identifier, Optional<SoundsKey>> substrateMap = getSubstrateMap(id, substrate);
+        if (substrateMap == null || !substrateMap.containsKey(id)) {
+            return Optional.empty();
+        }
+        return substrateMap.get(id);
     }
 
     @Override

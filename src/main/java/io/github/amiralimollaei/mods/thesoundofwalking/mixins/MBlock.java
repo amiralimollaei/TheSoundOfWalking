@@ -2,6 +2,7 @@ package io.github.amiralimollaei.mods.thesoundofwalking.mixins;
 
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -21,12 +22,12 @@ abstract class MAbstractBlock extends BlockBehaviour implements DerivedBlock {
     MAbstractBlock() { super(null); }
 
     @Override
-    public BlockState getBaseBlockState() {
-        Block baseBlock = ((DerivedBlock.Settings)properties).getBaseBlock();
+    public BlockState theSoundOfWalking$getBaseBlockState() {
+        Block baseBlock = ((DerivedBlock.Settings)properties).theSoundOfWalking$getBaseBlock();
         if (baseBlock == null) {
-            baseBlock = TheSoundOfWalking.getInstance().getEngine().getIsolator().heuristics().getMostSimilar((Block)(Object)this);
+            baseBlock = TheSoundOfWalking.getInstance().getEngine().getIsolator().heuristics().getMostSimilar((Block)(Object)this, Blocks.AIR);
         }
-        return (baseBlock == null ? Blocks.AIR : baseBlock).defaultBlockState();
+        return baseBlock.defaultBlockState();
     }
 }
 
@@ -34,29 +35,30 @@ abstract class MAbstractBlock extends BlockBehaviour implements DerivedBlock {
 abstract class MStairsBlock implements DerivedBlock {
     @Accessor("baseState")
     @Override
-    public abstract BlockState getBaseBlockState();
+    public abstract BlockState theSoundOfWalking$getBaseBlockState();
 }
 
 @Mixin(BlockBehaviour.Properties.class)
 abstract class MBlockSettings implements DerivedBlock.Settings {
+    @Unique
     @Nullable
     private Block baseBlock;
 
     @Override
-    public void setBaseBlock(Block baseBlock) {
+    public void theSoundOfWalking$setBaseBlock(Block baseBlock) {
         this.baseBlock = baseBlock;
     }
 
     @Override
     @Nullable
-    public Block getBaseBlock() {
+    public Block theSoundOfWalking$getBaseBlock() {
         return baseBlock;
     }
 
     @Inject(method = "ofLegacyCopy", at = @At("RETURN"))
     private static void onCopy(BlockBehaviour block, CallbackInfoReturnable<BlockBehaviour.Properties> info) {
         if (block instanceof Block b) {
-            ((DerivedBlock.Settings)info.getReturnValue()).setBaseBlock(b);
+            ((DerivedBlock.Settings)info.getReturnValue()).theSoundOfWalking$setBaseBlock(b);
         }
     }
 }

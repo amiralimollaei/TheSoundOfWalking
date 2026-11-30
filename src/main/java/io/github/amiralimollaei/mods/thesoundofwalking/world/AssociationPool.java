@@ -64,15 +64,20 @@ public final class AssociationPool {
      * @return The matching acoustic names or {@link Emitter#UNASSIGNED} if no match could be determined.
      */
     public SoundsKey get(BlockPos pos, BlockState state, String substrate) {
-        for (Entity golem : entity.level().getEntities(entity, new AABB(pos).inflate(0.5, 0, 0.5), e -> {
-            return !e.canCollideWith(entity) || e.getBoundingBox().maxY < entity.getY() + 0.2F;
-        })) {
+        final var golems = entity.level().getEntities(
+                entity, new AABB(pos).inflate(0.5, 0, 0.5),
+                e -> !e.canCollideWith(entity) || e.getBoundingBox().maxY < entity.getY() + 0.2F
+        );
+        for (Entity golem : golems) {
             if ((association = engine.getIsolator().golems().getAssociation(golem.getType(), substrate)).isEmitter()) {
                 wasGolem = true;
                 return association;
             }
         }
+        return getForBlock(state, substrate);
+    }
 
+    public SoundsKey getForBlock(BlockState state, String substrate) {
         BlockState baseState = DerivedBlock.getBaseOf(state);
 
         if (state.isAir()) {

@@ -121,18 +121,18 @@ public class MotionTracker {
         return (float)Math.clamp(relativeSpeed / maxSpeed, 0, 1);
     }
 
-    private void accumulateSimulatedDistance(LivingEntity ply, boolean flying) {
-        if (ply.level().getGameTime() % 1 != 0) {
+    private void accumulateSimulatedDistance(LivingEntity entity, boolean flying) {
+        /*if (entity.level().getGameTime() % 1 != 0) {
             return;
-        }
+        }*/
 
         if (motionX != 0 || motionZ != 0) {
-            distanceTraveled += Math.sqrt(Math.pow(motionX, 2) + Math.pow(motionY, 2) + Math.pow(motionZ, 2)) * 0.8;
+            distanceTraveled = (float) (distanceTraveled + Math.sqrt(Math.pow(motionX, 2) + Math.pow(motionY, 2) + Math.pow(motionZ, 2)) * 0.8);
         } else {
-            distanceTraveled += Math.sqrt(Math.pow(motionX, 2) + Math.pow(motionZ, 2)) * 0.8;
+            distanceTraveled = (float) (distanceTraveled + Math.sqrt(Math.pow(motionX, 2) + Math.pow(motionZ, 2)) * 0.8);
         }
 
-        if (ply.onGround() || ply.isPassenger() || flying || motionY > 0) {
+        if (entity.onGround() || entity.isPassenger() || flying || motionY > 0) {
             fallDistance = 0;
         } else if (motionY < 0) {
             fallDistance -= motionY;

@@ -22,6 +22,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import net.minecraft.world.level.block.state.BlockState;
 
 class TerrestrialStepSoundGenerator implements StepSoundGenerator {
     // Footsteps
@@ -249,6 +250,23 @@ class TerrestrialStepSoundGenerator implements StepSoundGenerator {
         }
 
         stepThisFrame = true;
+    }
+
+    @Override
+    public boolean recoverStep(BlockState state) {
+        SoundsKey sound = associations.getForBlock(state, Substrates.DEFAULT);
+        if (!sound.isResult() || sound.isSilent() || sound.isVanilla()) {
+            return false;
+        }
+        Association surface = associations.findAssociation(0d, isRightFoot);
+        if (surface.isResult() && !surface.isSilent()) {
+            return false;
+        }
+        return engine.getIsolator().acoustics().playAcoustic(
+                entity, sound,
+                motionTracker.pickState(entity, State.WALK, State.RUN),
+                Options.EMPTY
+        );
     }
 
     protected boolean hasStoppingConditions() {

@@ -19,9 +19,9 @@ public interface AcousticLibrary {
 
     void forEachSound(Set<String> names, BiConsumer<String, String> consumer);
 
-    void playStep(Association assos, State eventType, Options options);
+    void playStep(Association association, State eventType, Options options);
 
-    void playAcoustic(LivingEntity location, SoundsKey acousticName, State event, Options options);
+    boolean playAcoustic(LivingEntity location, SoundsKey acousticName, State event, Options options);
 
     void think(@Nullable Level level, boolean playSounds);
 }

@@ -5,7 +5,7 @@ package io.github.amiralimollaei.mods.thesoundofwalking.config;
  */
 public class Variator extends JsonFile {
     /**
-     * The maximum time a player can me immobile before PF picks it up as stopped
+     * The maximum time a player can be immobile before PF picks it up as stopped
      */
     public int IMMOBILE_DURATION = 200;
 
@@ -25,7 +25,7 @@ public class Variator extends JsonFile {
     public boolean EVENT_ON_JUMP = true;
 
     /**
-     * The maximum distance a player must fall before it is recognised as a hard fall
+     * The maximum distance a player must fall before it is recognized as a hard fall
      */
     public float LAND_HARD_DISTANCE_MIN = 0.9f;
 
@@ -35,7 +35,7 @@ public class Variator extends JsonFile {
     public float SPEED_TO_JUMP_AS_MULTIFOOT = 0.005F;
 
     /**
-     * The speed a play must be going for PF to recognise it as running
+     * The speed a play must be going for PF to recognize it as running
      */
     public float SPEED_TO_RUN = 0.022F;
 

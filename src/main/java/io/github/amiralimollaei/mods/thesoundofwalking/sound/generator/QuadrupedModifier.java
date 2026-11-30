@@ -8,6 +8,9 @@ import net.minecraft.world.entity.LivingEntity;
 public class QuadrupedModifier extends Modifier<TerrestrialStepSoundGenerator> {
     //private static final int STEPPING_FUNCTION = 2;
 
+    private static final float OVERALL_MULTIPLIER = 1.85f / 2;
+    private static final float NDM = 0.2f;
+
     private int hoof = 0;
 
     private float nextWalkDistanceMultiplier = 0.05f;
@@ -29,50 +32,24 @@ public class QuadrupedModifier extends Modifier<TerrestrialStepSoundGenerator> {
 
     @Override
     protected float reevaluateDistance(State event, float distance) {
-
-        if (event == State.WALK) {
-            /*switch (STEPPING_FUNCTION) {
-            case 0: {
-                final float overallMultiplier = 1.5f;
-                final float ndm = 0.425f + nextWalkDistanceMultiplier * 0.15f;
-
+        switch (event) {
+            case WALK -> {
+                double pond = Math.pow(nextWalkDistanceMultiplier, 2) * NDM;
                 if (hoof == 1 || hoof == 3) {
-                    return distance * ndm * overallMultiplier;
+                    return (float) (distance * pond * OVERALL_MULTIPLIER);
                 }
-                return distance * (1 - ndm) * overallMultiplier;
+                return (float) (distance * (1 - pond) * OVERALL_MULTIPLIER);
             }
-            case 1: {
-                final float overallMultiplier = 1.4f;
-                final float ndm = 0.5f;
-
-                if (hoof == 1 || hoof == 3) {
-                    return distance * (ndm + nextWalkDistanceMultiplier * ndm * 0.5f) * overallMultiplier;
+            case RUN -> {
+                if (hoof == 0) {
+                    return distance * 0.8f;
+                } else {
+                    return distance * 0.3f;
                 }
-                return distance * (1 - ndm) * overallMultiplier;
             }
-            case 2: {*/
-                final float overallMultiplier = 1.85f / 2;
-                final float ndm = 0.2f;
-
-                float pond = nextWalkDistanceMultiplier;
-                pond *= pond;
-                pond *= ndm;
-                if (hoof == 1 || hoof == 3) {
-                    return distance * pond * overallMultiplier;
-                }
-                return distance * (1 - pond) * overallMultiplier;
-            //}
-            //}
+            default -> {
+                return distance;
+            }
         }
-
-        if (event == State.RUN && hoof == 0) {
-            return distance * 0.8f;
-        }
-
-        if (event == State.RUN) {
-            return distance * 0.3f;
-        }
-
-        return distance;
     }
 }

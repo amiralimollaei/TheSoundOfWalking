@@ -1,12 +1,6 @@
 package io.github.amiralimollaei.mods.thesoundofwalking.sound.player;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.TreeMap;
-import java.util.TreeSet;
+import java.util.*;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -141,9 +135,7 @@ final class MissingSoundReport {
     }
 
     private static void addAcoustics(Set<String> reachable, SoundsKey association) {
-        for (String name : association.names()) {
-            reachable.add(name);
-        }
+        Collections.addAll(reachable, association.names());
     }
 
     private void checkUnqualified(String name, boolean local, String source) {
