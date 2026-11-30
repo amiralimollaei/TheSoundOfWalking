@@ -4,6 +4,7 @@
     "package": "io.github.amiralimollaei.mods.thesoundofwalking.mixins",
     "compatibilityLevel": "JAVA_17",
     "client": [
+      "compat.MCreateEntity",
       "MAbstractBlock",
       "MStairsBlock",
       "MBlockSettings",
