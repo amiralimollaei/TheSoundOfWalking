@@ -21,6 +21,7 @@ import io.github.amiralimollaei.mods.thesoundofwalking.WalkingConfig;
 import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.LegacySoundPack;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.player.ImmediateSoundPlayer;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.Multiversion;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.PlayerUtil;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.BlockSounds;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.Solver;
@@ -32,7 +33,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -64,14 +64,10 @@ public class SoundEngine implements PreparableReloadListener {
 //?}
     public static final Identifier ID = TheSoundOfWalking.id("sounds");
     private static final Set<Identifier> BLOCKED_PLAYER_SOUNDS = Set.of(
-            //~ if >1.21.1 getLocation -> location
-            SoundEvents.PLAYER_SWIM.location(),
-            //~ if >1.21.1 getLocation -> location
-            SoundEvents.PLAYER_SPLASH.location(),
-            //~ if >1.21.1 getLocation -> location
-            SoundEvents.PLAYER_BIG_FALL.location(),
-            //~ if >1.21.1 getLocation -> location
-            SoundEvents.PLAYER_SMALL_FALL.location()
+            Multiversion.soundId(SoundEvents.PLAYER_SWIM),
+            Multiversion.soundId(SoundEvents.PLAYER_SPLASH),
+            Multiversion.soundId(SoundEvents.PLAYER_BIG_FALL),
+            Multiversion.soundId(SoundEvents.PLAYER_SMALL_FALL)
     );
 
     private final Solver solver = new BlockSoundSolver(this);
@@ -222,7 +218,7 @@ public class SoundEngine implements PreparableReloadListener {
             return false;
         }
 
-        var sound = Either.unwrap(event.unwrap().mapBoth(ResourceKey::identifier, SoundEvent::location));
+        var sound = Either.unwrap(event.unwrap().mapBoth(Multiversion::keyId, Multiversion::soundId));
 
         if (BLOCKED_PLAYER_SOUNDS.contains(sound)) {
             return true;
@@ -232,8 +228,7 @@ public class SoundEngine implements PreparableReloadListener {
         }
         var state = world.getBlockState(BlockPos.containing(packet.getX(), packet.getY() - 1, packet.getZ()));
         var stepAtPos = BlockSounds.stepSound(BlockSounds.get(state, world));
-        //~ if >1.21.1 getLocation -> location
-        return stepAtPos != null && sound.equals(stepAtPos.location());
+        return stepAtPos != null && sound.equals(Multiversion.soundId(stepAtPos));
     }
 
     //? if 1.21.1 && fabric {

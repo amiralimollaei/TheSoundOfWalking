@@ -7,6 +7,7 @@ import io.github.amiralimollaei.mods.thesoundofwalking.config.Variator;
 import io.github.amiralimollaei.mods.thesoundofwalking.mixins.ILivingEntity;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.State;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.Lerp;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.Multiversion;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.PlayerUtil;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.Options;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
@@ -18,18 +19,9 @@ import io.github.amiralimollaei.mods.thesoundofwalking.world.SoundsKey;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.Substrates;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.core.BlockPos;
-//? if >1.21.1 {
-import net.minecraft.core.component.DataComponents;
-//?}
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
-//? if >1.21.1 {
-import net.minecraft.world.item.equipment.Equippable;
-//?} else {
-/*import net.minecraft.world.item.Equipable;*/
-//?}
 
 class TerrestrialStepSoundGenerator implements StepSoundGenerator {
     // Footsteps
@@ -93,7 +85,7 @@ class TerrestrialStepSoundGenerator implements StepSoundGenerator {
 
     @Override
     public void generateFootsteps() {
-        BiomeVarianceLookup.BiomeVariance variance = entity.level().getBiome(entity.blockPosition()).unwrapKey().map(ResourceKey::identifier).map(key -> {
+        BiomeVarianceLookup.BiomeVariance variance = entity.level().getBiome(entity.blockPosition()).unwrapKey().map(Multiversion::keyId).map(key -> {
             return engine.getIsolator().biomes().lookup(key);
         }).orElse(BiomeVarianceLookup.BiomeVariance.DEFAULT);
 
@@ -356,20 +348,9 @@ class TerrestrialStepSoundGenerator implements StepSoundGenerator {
 
     protected void playStep(Association association, State eventType) {
         if (engine.getConfig().getEnabledFootwear()) {
-
-            //? if >1.21.1 {
-            Equippable equipable = entity.getItemBySlot(EquipmentSlot.FEET).get(DataComponents.EQUIPPABLE);
-            //?} else {
-            /*Equipable equipable = Equipable.get(entity.getItemBySlot(EquipmentSlot.FEET));*/
-            //?}
-            //? if >=26.4-* {
-            /*var sound = equipable == null ? null : equipable.equipSound().orElse(null);*/
-            //?} else {
-            //~ if >1.21.1 getEquipSound -> equipSound
-            var sound = equipable == null ? null : equipable.equipSound();
-            //?}
+            var sound = Multiversion.equipSound(entity.getItemBySlot(EquipmentSlot.FEET));
             if (sound != null) {
-                SoundsKey bootSound = engine.getIsolator().primitives().getAssociation(sound.value(), Substrates.DEFAULT);
+                SoundsKey bootSound = engine.getIsolator().primitives().getAssociation(sound, Substrates.DEFAULT);
                 if (bootSound.isEmitter()) {
                     engine.getIsolator().acoustics().playStep(association, eventType, Options.singular("volume_percentage", 0.5F));
                     engine.getIsolator().acoustics().playAcoustic(entity, bootSound, eventType, Options.EMPTY);

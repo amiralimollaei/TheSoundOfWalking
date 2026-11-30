@@ -3,6 +3,7 @@ package io.github.amiralimollaei.mods.thesoundofwalking.world;
 import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.platform.PlatformService;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.JsonObjectWriter;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.Multiversion;
 import it.unimi.dsi.fastutil.objects.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -104,8 +105,7 @@ public record StateLookup(Map<String, Bucket> substrates) implements Lookup.Data
                 writer.object(BuiltInRegistries.BLOCK.getKey(block).toString(), () -> {
                     writer.field("class", getClassData(state));
                     writer.field("tags", getTagData(state));
-                    //~ if >1.21.1 getLocation -> location
-                    writer.field("sound", group == null ? "NULL" : step == null ? "NO_SOUND" : step.location().getPath());
+                    writer.field("sound", group == null ? "NULL" : step == null ? "NO_SOUND" : Multiversion.soundId(step).getPath());
                     writer.object("associations", () -> {
                         lookup.getSubstrates().forEach(substrate -> {
                             try {
@@ -182,9 +182,8 @@ public record StateLookup(Map<String, Bucket> substrates) implements Lookup.Data
 
             private Bucket getTile(BlockState state) {
                 //~ if >=26.1 'getBlockHolder()' -> 'typeHolder()'
-                //~ if >=1.21.11 'unwrapKey().get().location()' -> 'unwrapKey().get().identifier()'
                 //~ if >=26.1 'ignored' -> '_'
-                return blocks.computeIfAbsent(state.typeHolder().unwrapKey().get().identifier(), _ -> {
+                return blocks.computeIfAbsent(Multiversion.keyId(state.typeHolder().unwrapKey().get()), _ -> {
                     for (Identifier tag : tags.keySet()) {
                         if (state.is(TagKey.create(Registries.BLOCK, tag))) {
                             return tags.get(tag);

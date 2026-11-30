@@ -1,25 +1,21 @@
 package io.github.amiralimollaei.mods.thesoundofwalking;
 
 import java.nio.file.Path;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-//? if <=26.2 {
- import org.lwjgl.glfw.GLFW;
-//?}
 
 import com.mojang.blaze3d.platform.InputConstants;
 
 import io.github.amiralimollaei.mods.thesoundofwalking.platform.PlatformService;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.Multiversion;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.Edge;
 
 public class TheSoundOfWalking {
@@ -59,15 +55,10 @@ public class TheSoundOfWalking {
         }
     });
 
-    private final AtomicBoolean configChanged = new AtomicBoolean();
     private boolean prevEnabled = config.getEnabled();
 
 
     private TheSoundOfWalking() {
-    }
-
-    public WalkingDebugHud getDebugHud() {
-        return debugHud;
     }
 
     public SoundEngine getEngine() {
@@ -97,17 +88,9 @@ public class TheSoundOfWalking {
 
     private void onTick(Minecraft client) {
         if (client.player != null && !client.player.isRemoved()) {
-            //? if >=26.2 {
-            if (client.gui.screen() == null) {
-            //?} else {
-            /*if (client.screen == null) {*/
-            //?}
+            if (Multiversion.screen() == null) {
                 if (optionsKeyBinding.isDown()) {
-                    //? if >=26.2 {
-                    client.gui.setScreen(new WalkingOptionsScreen().build(client.gui.screen()));
-                    //?} else {
-                    /*client.setScreen(new WalkingOptionsScreen().build(client.screen));*/
-                    //?}
+                    Multiversion.setScreen(new WalkingOptionsScreen().build(null));
                 }
                 toggler.accept(toggleKeyBinding.isDown());
             }
@@ -117,21 +100,11 @@ public class TheSoundOfWalking {
 
     void onEnabledStateChange(boolean enabled) {
         engine.reload();
-        showSystemToast(
+        Multiversion.showSystemToast(
                 MOD_NAME,
-                Component.translatable("key.the_sound_of_walking.toggle." + (enabled ? "enabled" : "disabled")).withStyle(enabled ? ChatFormatting.GREEN : ChatFormatting.GRAY)
+                Component.translatable("key.the_sound_of_walking.toggle." + (enabled ? "enabled" : "disabled"))
+                        .withStyle(enabled ? ChatFormatting.GREEN : ChatFormatting.GRAY)
         );
-    }
-
-    public void showSystemToast(Component title, Component body) {
-        Minecraft client = Minecraft.getInstance();
-        //? if >=26.2 {
-        client.gui.toastManager().addToast(new SystemToast(SystemToast.SystemToastId.PACK_LOAD_FAILURE, title, body));
-        //?} else if >1.21.1 {
-        /*client.getToastManager().addToast(SystemToast.multiline(client, SystemToast.SystemToastId.PACK_LOAD_FAILURE, title, body));*/
-        //?} else {
-        /*client.getToasts().addToast(SystemToast.multiline(client, SystemToast.SystemToastId.PACK_LOAD_FAILURE, title, body));*/
-        //?}
     }
 
     public void saveAndReloadConfig() {

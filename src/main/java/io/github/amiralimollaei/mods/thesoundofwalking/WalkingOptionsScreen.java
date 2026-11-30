@@ -20,10 +20,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-class WalkingOptionsScreen {
+public class WalkingOptionsScreen {
     public static final Component TITLE = Component.translatable("menu.the_sound_of_walking.title");
 
-    Screen build(Screen parentScreen) {
+    public Screen build(Screen parentScreen) {
         WalkingConfig config = TheSoundOfWalking.getInstance().getConfig();
 
         return YetAnotherConfigLib.createBuilder()

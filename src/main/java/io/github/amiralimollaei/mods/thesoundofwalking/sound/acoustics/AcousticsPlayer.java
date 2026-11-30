@@ -4,6 +4,7 @@ import io.github.amiralimollaei.mods.thesoundofwalking.TheSoundOfWalking;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.Options;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.State;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.player.SoundPlayer;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.Multiversion;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
@@ -102,8 +103,7 @@ public class AcousticsPlayer implements AcousticLibrary {
             return;
         }
         soundPlayer.playSound(source,
-                //~ if >1.21.1 getLocation -> location
-                step.location().toString(),
+                Multiversion.soundId(step).toString(),
                 BlockSounds.volume(soundType) * 0.15F,
                 BlockSounds.pitch(soundType),
                 options

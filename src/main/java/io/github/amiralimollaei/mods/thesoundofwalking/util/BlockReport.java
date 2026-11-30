@@ -15,7 +15,6 @@ import io.github.amiralimollaei.mods.thesoundofwalking.platform.PlatformService;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
@@ -34,11 +33,6 @@ public interface BlockReport {
 
     static CompletableFuture<?> execute(UnsafeConsumer<Path> action, String baseName, String ext) {
         Minecraft client = Minecraft.getInstance();
-        //? if >=26.2 {
-        ChatComponent hud = client.gui.hud.getChat();
-        //?} else {
-        /*ChatComponent hud = client.gui.getChat();*/
-        //?}
         return CompletableFuture.supplyAsync(() -> {
             try {
                 Path loc = getUniqueFileName(PlatformService.INSTANCE.getConfigDir().resolve(TheSoundOfWalking.MOD_ID), baseName, ext);
@@ -48,8 +42,7 @@ public interface BlockReport {
                 throw new CompletionException(e);
             }
         }, Util.ioPool()).thenAcceptAsync(loc -> {
-            //~ if >=26.1 'hud.addMessage' -> 'hud.addClientSystemMessage'
-            hud.addClientSystemMessage(Component.translatable("the_sound_of_walking.report.save", Component.literal(loc.getFileName().toString()).withStyle(s -> s
+            Multiversion.addSystemChatMessage(Component.translatable("the_sound_of_walking.report.save", Component.literal(loc.getFileName().toString()).withStyle(s -> s
                     //~ if >1.21.1 'new ClickEvent(ClickEvent.Action.OPEN_FILE, loc.toString())' -> 'new ClickEvent.OpenFile(loc.toString())'
                     .withClickEvent(new ClickEvent.OpenFile(loc.toString()))
                     .withUnderlined(true)))
@@ -57,8 +50,7 @@ public interface BlockReport {
                     .withColor(ChatFormatting.GREEN)));
         }, client).exceptionallyAsync(e -> {
             Throwable cause = e instanceof CompletionException && e.getCause() != null ? e.getCause() : e;
-            //~ if >=26.1 'hud.addMessage' -> 'hud.addClientSystemMessage'
-            hud.addClientSystemMessage(Component.translatable("the_sound_of_walking.report.error", cause.toString()).withStyle(s -> s.withColor(ChatFormatting.RED)));
+            Multiversion.addSystemChatMessage(Component.translatable("the_sound_of_walking.report.error", cause.toString()).withStyle(s -> s.withColor(ChatFormatting.RED)));
             return null;
         }, client);
     }

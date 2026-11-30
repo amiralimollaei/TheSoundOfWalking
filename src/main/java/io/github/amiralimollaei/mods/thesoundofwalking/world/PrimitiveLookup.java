@@ -7,6 +7,7 @@ import java.util.Map;
 import com.google.gson.JsonObject;
 
 import io.github.amiralimollaei.mods.thesoundofwalking.util.JsonObjectWriter;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.Multiversion;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.SoundType;
@@ -18,8 +19,7 @@ public class PrimitiveLookup extends AbstractSubstrateLookup<SoundEvent> {
 
     @Override
     protected Identifier getId(SoundEvent key) {
-        //~ if >1.21.1 getLocation -> location
-        return key.location();
+        return Multiversion.soundId(key);
     }
 
     public static void writeToReport(Lookup<SoundEvent> lookup, boolean full, JsonObjectWriter writer, Map<String, SoundType> groups) throws IOException {
@@ -37,7 +37,6 @@ public class PrimitiveLookup extends AbstractSubstrateLookup<SoundEvent> {
 
     public static String getKey(SoundType group) {
         var step = BlockSounds.stepSound(group);
-        //~ if >1.21.1 getLocation -> location
-        return step == null ? "NO_SOUND" : step.location().toString() + "@" + getSubstrate(group);
+        return step == null ? "NO_SOUND" : Multiversion.soundId(step) + "@" + getSubstrate(group);
     }
 }

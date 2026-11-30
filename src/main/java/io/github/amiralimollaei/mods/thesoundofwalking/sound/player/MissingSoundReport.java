@@ -13,6 +13,7 @@ import com.google.gson.JsonObject;
 
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.Isolator;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.SoundPack.SoundEvents;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.Multiversion;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.BlockSounds;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.Lookup;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.PrimitiveLookup;
@@ -20,14 +21,8 @@ import io.github.amiralimollaei.mods.thesoundofwalking.world.SoundsKey;
 import io.github.amiralimollaei.mods.thesoundofwalking.world.Substrates;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.SoundManager;
-//? if >1.21.1 {
-import net.minecraft.core.component.DataComponents;
-//?} else {
-/*import net.minecraft.world.item.Equipable;*/
-//?}
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.level.block.SoundType;
 
 final class MissingSoundReport {
@@ -121,8 +116,7 @@ final class MissingSoundReport {
                 var group = BlockSounds.get(state, level);
                 var event = BlockSounds.stepSound(group);
                 if (event != null) {
-                    //~ if >1.21.1 getLocation -> location
-                    checkEvent(event.location(), source);
+                    checkEvent(Multiversion.soundId(event), source);
                     if (soundTypes.add(group)) {
                         addAcoustics(reachable, isolator.primitives().getAssociation(event, PrimitiveLookup.getSubstrate(group)));
                     }
@@ -133,22 +127,9 @@ final class MissingSoundReport {
 
     private static void collectFootwearSounds(Isolator isolator, Set<String> reachable) {
         for (var item : BuiltInRegistries.ITEM) {
-            //? if >1.21.1 {
-            var equipment = item.components().get(DataComponents.EQUIPPABLE);
-            if (equipment != null && equipment.slot() == EquipmentSlot.FEET) {
-            //?} else {
-            /*var equipment = Equipable.get(item.getDefaultInstance());
-            if (equipment != null && equipment.getEquipmentSlot() == EquipmentSlot.FEET) {*/
-            //?}
-                //? if >=26.4-* {
-                /*var sound = equipment.equipSound().orElse(null);*/
-                //?} else {
-                //~ if >1.21.1 getEquipSound -> equipSound
-                var sound = equipment.equipSound();
-                //?}
-                if (sound != null) {
-                    addAcoustics(reachable, isolator.primitives().getAssociation(sound.value(), Substrates.DEFAULT));
-                }
+            var sound = Multiversion.footwearSound(item);
+            if (sound != null) {
+                addAcoustics(reachable, isolator.primitives().getAssociation(sound, Substrates.DEFAULT));
             }
         }
     }
