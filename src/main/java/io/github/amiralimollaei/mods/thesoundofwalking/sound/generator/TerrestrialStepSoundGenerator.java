@@ -26,16 +26,15 @@ import net.minecraft.world.level.block.state.BlockState;
 
 class TerrestrialStepSoundGenerator implements StepSoundGenerator {
     // Footsteps
-    protected float dmwBase;
-    protected float dwmYChange;
-    protected double yPosition;
+    protected float lastStepDistance;
+    protected float distanceAtHeightChange;
+    protected double lastGroundedY;
 
     // Airborne
     protected boolean isAirborne;
 
     protected double lastFallDistance;
-    protected float distanceReference;
-    protected float lastReference;
+    protected float prevMovementDistance;
     protected boolean isImmobile;
     protected long timeImmobile;
 
@@ -44,9 +43,9 @@ class TerrestrialStepSoundGenerator implements StepSoundGenerator {
 
     protected boolean isRightFoot;
 
-    protected double xMovec;
-    protected double zMovec;
-    protected boolean scalStat;
+    protected double prevMotionX;
+    protected double prevMotionZ;
+    protected boolean isLowMotionDotProduct;
 
     private boolean stepThisFrame;
 
@@ -103,10 +102,10 @@ class TerrestrialStepSoundGenerator implements StepSoundGenerator {
 
     protected void simulateStationary() {
         if (isImmobile && (entity.onGround() || !entity.isInWater()) && playbackImmobile()) {
-            Association assos = associations.findAssociation(0d, isRightFoot);
+            Association association = associations.findAssociation(0d, isRightFoot);
 
-            if (assos.isResult() && (!assos.isSilent() || !isImmobile)) {
-                playStep(assos, State.STAND);
+            if (association.isResult() && (!association.isSilent() || !isImmobile)) {
+                playStep(association, State.STAND);
             }
         }
     }
@@ -123,9 +122,9 @@ class TerrestrialStepSoundGenerator implements StepSoundGenerator {
         return false;
     }
 
-    protected boolean updateImmobileState(float reference) {
-        float diff = lastReference - reference;
-        lastReference = reference;
+    protected boolean updateImmobileState(float movementDistance) {
+        float diff = prevMovementDistance - movementDistance;
+        prevMovementDistance = movementDistance;
         if (!isImmobile && diff == 0f) {
             timeImmobile = System.currentTimeMillis();
             isImmobile = true;
@@ -138,60 +137,61 @@ class TerrestrialStepSoundGenerator implements StepSoundGenerator {
     }
 
     protected void simulateFootsteps() {
-        final float distanceReference = motionTracker.getDistanceTraveled();
+        final float movementDistance = motionTracker.getDistanceTraveled();
 
         stepThisFrame = false;
 
-        if (dmwBase > distanceReference) {
-            dmwBase = 0;
-            dwmYChange = 0;
+        if (lastStepDistance > movementDistance) {
+            lastStepDistance = 0;
+            distanceAtHeightChange = 0;
         }
 
-        double movX = motionTracker.getMotionX();
-        double movZ = motionTracker.getMotionZ();
+        double motionX = motionTracker.getMotionX();
+        double motionZ = motionTracker.getMotionZ();
 
-        double scal = movX * xMovec + movZ * zMovec;
-        if (scalStat != scal < 0.001f) {
-            scalStat = !scalStat;
+        // check for sharp turns or starting motion
+        double motionDotProduct = motionX * prevMotionX + motionZ * prevMotionZ;
+        if (isLowMotionDotProduct != (motionDotProduct < 0.001f)) {
+            isLowMotionDotProduct = !isLowMotionDotProduct;
 
-            if (scalStat && engine.getIsolator().variator().PLAY_WANDER && !hasStoppingConditions()) {
+            if (isLowMotionDotProduct && engine.getIsolator().variator().PLAY_WANDER && !hasStoppingConditions()) {
                 playStep(associations.findAssociation(0, isRightFoot), State.WANDER);
             }
         }
-        xMovec = movX;
-        zMovec = movZ;
+        prevMotionX = motionX;
+        prevMotionZ = motionZ;
 
-        float dwm = distanceReference - dmwBase;
-        boolean immobile = updateImmobileState(distanceReference);
-        boolean climbing = entity.getLastClimbablePos().isPresent();
-        if (immobile && !climbing) {
-            dwm = 0;
-            dmwBase = distanceReference;
+        float distanceSinceLastStep = movementDistance - lastStepDistance;
+        boolean wasImmobile = updateImmobileState(movementDistance);
+        boolean isClimbing = entity.getLastClimbablePos().isPresent();
+        if (wasImmobile && !isClimbing) {
+            distanceSinceLastStep = 0;
+            lastStepDistance = movementDistance;
         }
 
-        if (entity.onGround() || entity.isUnderWater() || climbing) {
+        if (entity.onGround() || entity.isUnderWater() || isClimbing) {
             State event = null;
 
-            float distance = 0f;
+            float stepDistance = 0f;
             double verticalOffsetAsMinus = 0f;
             Variator variator = engine.getIsolator().variator();
 
-            if (climbing && !entity.onGround()) {
-                distance = variator.DISTANCE_LADDER;
-            } else if (!entity.isUnderWater() && Math.abs(yPosition - entity.getY()) > 0.4) {
+            if (isClimbing && !entity.onGround()) {
+                stepDistance = variator.DISTANCE_LADDER;
+            } else if (!entity.isUnderWater() && Math.abs(lastGroundedY - entity.getY()) > 0.4) {
                 // This ensures this does not get recorded as landing, but as a step
-                if (yPosition < entity.getY()) { // Going upstairs
-                    distance = variator.DISTANCE_STAIR;
+                if (lastGroundedY < entity.getY()) { // Going upstairs
+                    stepDistance = variator.DISTANCE_STAIR;
                     event = motionTracker.pickState(entity, State.UP, State.UP_RUN);
                 } else if (!entity.isSuppressingSlidingDownLadder()) { // Going downstairs
-                    distance = -1f;
+                    stepDistance = -1f;
                     verticalOffsetAsMinus = 0f;
                     event = motionTracker.pickState(entity, State.DOWN, State.DOWN_RUN);
                 }
 
-                dwmYChange = distanceReference;
+                distanceAtHeightChange = movementDistance;
             } else {
-                distance = variator.DISTANCE_HUMAN;
+                stepDistance = variator.DISTANCE_HUMAN;
             }
 
             if (event == null) {
@@ -200,25 +200,25 @@ class TerrestrialStepSoundGenerator implements StepSoundGenerator {
 
             // Fix high speed footsteps (i.e. horse riding)
             if ((entity instanceof AbstractHorse) && motionTracker.getHorizontalSpeed() > 0.1) {
-                distance *= 3;
+                stepDistance *= 3;
             }
 
-            distance = modifier.reevaluateDistance(event, distance);
+            stepDistance = modifier.reevaluateDistance(event, stepDistance);
+
             // if the player is larger than normal, slow down footsteps further
+            stepDistance = (float) (stepDistance * (0.4 + 0.6 * PlayerUtil.getScale(entity)));
 
-            distance *= ((PlayerUtil.getScale(entity) - 1) * 0.6F) + 1;
-
-            if (dwm > distance) {
+            if (distanceSinceLastStep > stepDistance) {
                 produceStep(event, verticalOffsetAsMinus);
                 modifier.stepped(this, entity, event);
-                dmwBase = distanceReference;
+                lastStepDistance = movementDistance;
             }
         }
 
         if (entity.onGround()) {
             // This fixes an issue where the value is evaluated while the player is between
             // two steps in the air while descending stairs
-            yPosition = entity.getY();
+            lastGroundedY = entity.getY();
         }
     }
 

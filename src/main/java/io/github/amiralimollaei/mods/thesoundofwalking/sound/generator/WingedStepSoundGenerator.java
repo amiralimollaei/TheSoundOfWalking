@@ -37,13 +37,13 @@ class WingedStepSoundGenerator extends TerrestrialStepSoundGenerator {
     }
 
     @Override
-    protected boolean updateImmobileState(float reference) {
+    protected boolean updateImmobileState(float movementDistance) {
 
         if (isAirborne) {
             final Vec3 vel = entity.getDeltaMovement();
 
             boolean stationary = vel.x != 0 && vel.z != 0;
-            lastReference = reference;
+            prevMovementDistance = movementDistance;
             if (!isImmobile && stationary) {
                 timeImmobile = System.currentTimeMillis();
                 isImmobile = true;
@@ -55,7 +55,7 @@ class WingedStepSoundGenerator extends TerrestrialStepSoundGenerator {
             return false;
         }
 
-        return super.updateImmobileState(reference);
+        return super.updateImmobileState(movementDistance);
     }
 
     protected int getWingSpeed() {
