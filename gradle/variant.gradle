@@ -1,4 +1,5 @@
 import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
 
 apply plugin: 'maven-publish'
 
@@ -13,6 +14,9 @@ if (!(modId ==~ /[a-z][a-z0-9_]*/)) {
 def modDisplayName = providers.gradleProperty('displayname').get()
 def repositoryUrl = property('repository_url')
 def modrinthId = property('modrinth_project_id')
+def minecraftDependency = findProperty('minecraft_dependency') ?: (neoForge ? "[${minecraftVersion}]" : minecraftVersion)
+def modrinthGameVersions = findProperty('modrinth_game_versions')?.split(',')?.toList() ?: [minecraftVersion]
+def modrinthGameVersionPattern = findProperty('modrinth_game_version_pattern')
 
 version = rootProject.version
 group = rootProject.group
@@ -53,7 +57,7 @@ dependencies {
 def metadata = [
     modId: modId,
     version: releaseVersion,
-    minecraftVersion: findProperty('minecraft_dependency') ?: minecraftVersion,
+    minecraftVersion: minecraftDependency,
     javaVersion: javaVersion,
     name: modDisplayName,
     description: project.description,
@@ -144,8 +148,22 @@ modrinth {
     versionNumber = minecraftReleaseVersion
     versionName = "${modDisplayName} ${releaseVersion} for Minecraft ${minecraftVersion}" + (neoForge ? ' (NeoForge)' : '')
     changelog = "[Changelog](${repositoryUrl}/releases/tag/${releaseVersion})"
-    loaders = [loader]
-    gameVersions = [minecraftVersion]
+    loaders = neoForge ? [loader] : [loader, 'quilt']
+    if (modrinthGameVersionPattern) {
+        gameVersions.set(apiUrl.map { url ->
+            def connection = URI.create("${url}/tag/game_version").toURL().openConnection()
+            connection.connectTimeout = 10_000
+            connection.readTimeout = 10_000
+            def tags = connection.inputStream.withCloseable { new JsonSlurper().parse(it) }
+            def matches = tags*.version.findAll { it ==~ modrinthGameVersionPattern }
+            if (matches.isEmpty()) {
+                throw new GradleException("No Modrinth game versions match ${modrinthGameVersionPattern}")
+            }
+            matches
+        })
+    } else {
+        gameVersions.set(modrinthGameVersions)
+    }
     uploadFile = tasks.named(plugins.hasPlugin('net.fabricmc.fabric-loom-remap') ? 'remapJar' : 'jar').get()
     dependencies {
         required.project '1eAoo2KR' // YACL

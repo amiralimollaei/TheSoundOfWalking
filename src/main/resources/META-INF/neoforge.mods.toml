@@ -23,7 +23,7 @@ config = "the_sound_of_walking.mixin.json"
 [[dependencies.${modId}]]
 modId = "minecraft"
 type = "required"
-versionRange = "[${minecraftVersion}]"
+versionRange = "${minecraftVersion}"
 side = "CLIENT"
 
 [[dependencies.${modId}]]

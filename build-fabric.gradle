@@ -1,6 +1,6 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.15.5' apply false
-    id 'net.fabricmc.fabric-loom-remap' version '1.15.5' apply false
+    id 'net.fabricmc.fabric-loom' version '1.19.7' apply false
+    id 'net.fabricmc.fabric-loom-remap' version '1.19.7' apply false
     id 'com.modrinth.minotaur' version '2.10.0'
 }
 
@@ -14,9 +14,9 @@ apply from: rootProject.file('gradle/variant.gradle')
 loom {
     runs {
         client {
-            name "${project.name} - Client"
-            appendProjectPathToConfigName.set(false)
-            ideConfigGenerated true
+            displayName.set("${project.name} - Client")
+            appendProjectPathToDisplayName.set(false)
+            generateRunConfig.set(true)
         }
     }
 }
@@ -65,7 +65,7 @@ repositories {
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${minecraftVersion}"
+    minecraft "com.mojang:minecraft:${findProperty('minecraft_build_version') ?: minecraftVersion}"
     if (remapped) {
         mappings loom.officialMojangMappings()
         modImplementation "net.fabricmc:fabric-loader:${property('loader_version')}"
