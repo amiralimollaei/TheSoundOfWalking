@@ -46,8 +46,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.profiling.Profiler;
 //?} else {
 /*import net.minecraft.world.entity.animal.Dolphin;
-import net.minecraft.world.entity.animal.Squid;*/
-//?}
+import net.minecraft.world.entity.animal.Squid;
+*///?}
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -62,8 +62,8 @@ import io.github.amiralimollaei.mods.thesoundofwalking.world.BlockSoundSolver;
 import org.jspecify.annotations.NonNull;
 
 //? if 1.21.1 && fabric {
-/*public class SoundEngine implements net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener {*/
-//?} else {
+/*public class SoundEngine implements net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener {
+*///?} else {
 public class SoundEngine implements PreparableReloadListener {
 //?}
     public static final Identifier ID = TheSoundOfWalking.id("sounds");
@@ -244,8 +244,8 @@ public class SoundEngine implements PreparableReloadListener {
     /*@Override
     public Identifier getFabricId() {
         return ID;
-    }*/
-    //?}
+    }
+    *///?}
 
     @Override
     //? if >1.21.1 {
@@ -256,8 +256,8 @@ public class SoundEngine implements PreparableReloadListener {
     /*public CompletableFuture<Void> reload(PreparationBarrier fence, ResourceManager manager, ProfilerFiller preparationProfiler,
             ProfilerFiller applyProfiler, Executor prepareExecutor, Executor applyExecutor) {
         return fence.wait(Unit.INSTANCE).thenRunAsync(() -> reloadResources(manager, applyProfiler), applyExecutor);
-    }*/
-    //?}
+    }
+    *///?}
 
     private void reloadResources(ResourceManager manager, ProfilerFiller profiler) {
         profiler.push("The Sound of Walking: reload sounds");

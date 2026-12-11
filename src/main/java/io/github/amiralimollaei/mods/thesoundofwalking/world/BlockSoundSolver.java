@@ -19,8 +19,8 @@ import net.minecraft.world.level.block.SegmentableBlock;
 //?}
 import net.minecraft.world.level.block.state.BlockState;
 //? if 1.21.1 {
-/*import net.minecraft.world.level.block.state.properties.BlockStateProperties;*/
-//?}
+/*import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+*///?}
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -309,7 +309,7 @@ public class BlockSoundSolver implements Solver {
         //? if >1.21.1 {
         return state.getBlock() instanceof SegmentableBlock cover ? state.getValue(cover.getSegmentAmountProperty()) : 0;
         //?} else {
-        /*return state.hasProperty(BlockStateProperties.FLOWER_AMOUNT) ? state.getValue(BlockStateProperties.FLOWER_AMOUNT) : 0;*/
-        //?}
+        /*return state.hasProperty(BlockStateProperties.FLOWER_AMOUNT) ? state.getValue(BlockStateProperties.FLOWER_AMOUNT) : 0;
+        *///?}
     }
 }

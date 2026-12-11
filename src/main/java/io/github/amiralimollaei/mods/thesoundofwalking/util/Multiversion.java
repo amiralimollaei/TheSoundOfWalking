@@ -15,8 +15,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.equipment.Equippable;
 //?} else {
-/*import net.minecraft.world.item.Equipable;*/
-//?}
+/*import net.minecraft.world.item.Equipable;
+*///?}
 import org.jetbrains.annotations.Nullable;
 
 public final class Multiversion {
@@ -56,8 +56,8 @@ public final class Multiversion {
         //? if >=26.2 {
         ChatComponent chat = client.gui.hud.getChat();
         //?} else {
-        /*ChatComponent chat = client.gui.getChat();*/
-        //?}
+        /*ChatComponent chat = client.gui.getChat();
+        *///?}
         //~ if >=26.1 addMessage -> addClientSystemMessage
         chat.addClientSystemMessage(message);
     }
@@ -77,8 +77,8 @@ public final class Multiversion {
         //? if >1.21.1 {
         return equipSound(stack.get(DataComponents.EQUIPPABLE), null);
         //?} else {
-        /*return equipSound(Equipable.get(stack), null);*/
-        //?}
+        /*return equipSound(Equipable.get(stack), null);
+        *///?}
     }
 
     @Nullable
@@ -86,8 +86,8 @@ public final class Multiversion {
         //? if >1.21.1 {
         return equipSound(item.components().get(DataComponents.EQUIPPABLE), EquipmentSlot.FEET);
         //?} else {
-        /*return equipSound(Equipable.get(item.getDefaultInstance()), EquipmentSlot.FEET);*/
-        //?}
+        /*return equipSound(Equipable.get(item.getDefaultInstance()), EquipmentSlot.FEET);
+        *///?}
     }
 
     @Nullable
@@ -98,8 +98,8 @@ public final class Multiversion {
             return null;
         }
         //? if >=26.4 {
-        /*var sound = equipment.equipSound().orElse(null);*/
-        //?} else {
+        /*var sound = equipment.equipSound().orElse(null);
+        *///?} else {
         //~ if >1.21.1 getEquipSound -> equipSound
         var sound = equipment.equipSound();
         //?}

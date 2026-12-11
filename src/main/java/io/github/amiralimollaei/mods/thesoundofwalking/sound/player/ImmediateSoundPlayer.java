@@ -59,10 +59,10 @@ public final class ImmediateSoundPlayer implements SoundPlayer {
         //? if >=26.2 {
         double distance = mc.gameRenderer.mainCamera().position().distanceToSqr(location.position());
         //?} else if >1.21.1 {
-        /*double distance = mc.gameRenderer.getMainCamera().position().distanceToSqr(location.position());*/
-        //?} else {
-        /*double distance = mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(location.position());*/
-        //?}
+        /*double distance = mc.gameRenderer.getMainCamera().position().distanceToSqr(location.position());
+        *///?} else {
+        /*double distance = mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(location.position());
+        *///?}
 
         volume *= engine.getVolumeForSource(location);
         pitch /= ((PlayerUtil.getScale(location) - 1) * 0.6F) + 1;

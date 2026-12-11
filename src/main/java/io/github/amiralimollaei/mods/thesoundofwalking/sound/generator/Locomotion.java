@@ -34,7 +34,7 @@ public enum Locomotion {
 
     Locomotion() {
         //~ if >=26.1 'entity, engine' -> '_, _'
-        constructor = (entity, engine) -> Optional.empty();
+        constructor = (_, _) -> Optional.empty();
     }
 
     Locomotion(BiFunction<LivingEntity, SoundEngine, StepSoundGenerator> gen) {

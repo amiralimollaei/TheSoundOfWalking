@@ -58,8 +58,8 @@ public record Isolator (
         //? if >=26.2 {
         if (sourceType == EntityTypes.PLAYER) {
         //?} else {
-        /*if (sourceType == EntityType.PLAYER) {*/
-        //?}
+        /*if (sourceType == EntityType.PLAYER) {
+        *///?}
             return globalBlocks();
         }
         return blocks.getOrDefault(sourceType, globalBlocks());

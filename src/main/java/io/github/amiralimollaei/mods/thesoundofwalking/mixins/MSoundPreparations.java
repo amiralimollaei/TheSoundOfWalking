@@ -14,8 +14,8 @@ import com.llamalad7.mixinextras.sugar.Local;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.pack.LegacySoundPack;
 import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.network.chat.Component;
-import org.spongepowered.asm.mixin.injection.At;*/
-//?}
+import org.spongepowered.asm.mixin.injection.At;
+*///?}
 
 @Mixin(targets = "net.minecraft.client.sounds.SoundManager$Preparations")
 public interface MSoundPreparations {
@@ -37,5 +37,5 @@ abstract class MSoundPreparationSubtitles {
         ((LegacySoundPack.SubtitleFallback) (Object) sounds).walking$setSubtitleFallback(event, subtitle);
         return sounds;
     }
-}*/
-//?}
+}
+*///?}

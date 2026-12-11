@@ -11,8 +11,8 @@ public final class BlockSounds {
 
     public static SoundType get(BlockState state, @Nullable LevelReader level) {
         //? if >=26.4 {
-        /*return level == null ? BlockSoundSet.EMPTY : state.getSounds(level);*/
-        //?} else {
+        /*return level == null ? BlockSoundSet.EMPTY : state.getSounds(level);
+        *///?} else {
         return state.getSoundType();
         //?}
     }
@@ -21,8 +21,8 @@ public final class BlockSounds {
     public static SoundEvent stepSound(SoundType sounds) {
         //? if >=26.4 {
         /*var step = sounds.stepSound().orElse(null);
-        return step == null ? null : step.value();*/
-        //?} else {
+        return step == null ? null : step.value();
+        *///?} else {
         return sounds.getStepSound();
         //?}
     }

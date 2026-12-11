@@ -23,8 +23,8 @@ abstract class MSoundSystem {
     private float adjustSoundVolume(float volume, SoundInstance sound) {
         if (sound instanceof ImmediateSoundPlayer.UncappedSoundInstance t) {
             //? if >=26.4 {
-            /*return Math.clamp(sound.getVolume() * options.getFinalSoundSourceVolume(sound.getSource()), 0, t.getMaxVolume());*/
-            //?} else {
+            /*return Math.clamp(sound.getVolume() * options.getFinalSoundSourceVolume(sound.getSource()), 0, t.getMaxVolume());
+            *///?} else {
             //~ if >1.21.1 getSoundSourceVolume -> getFinalSoundSourceVolume
             return Mth.clamp(sound.getVolume() * options.getFinalSoundSourceVolume(sound.getSource()), 0, t.getMaxVolume());
             //?}
