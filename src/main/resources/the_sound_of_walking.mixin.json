@@ -11,6 +11,8 @@
       "IEntity",
       "ILivingEntity",
       "MClientPlayNetworkHandler",
+      "MDebugHudGui",
+      "MDebugScreenEntries",
       "MDebugScreenOverlay",
       "MLivingEntity",
       "MSoundManager",

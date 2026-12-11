@@ -4,7 +4,6 @@ package io.github.amiralimollaei.mods.thesoundofwalking.platform.fabric;
 import java.nio.file.Path;
 import java.util.function.Consumer;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.WalkingDebugHud;
 import io.github.amiralimollaei.mods.thesoundofwalking.platform.PlatformService;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -12,12 +11,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 //? if >1.21.1 {
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
-//? if >=26.4-* {
-/*import net.minecraft.client.core.registries.BuiltInClientRegistries;
-import net.minecraft.core.Registry;
-*///?} else {
-import net.minecraft.client.gui.components.debug.DebugScreenEntries;
-//?}
 //?} else {
 /*import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 *///?}
@@ -53,8 +46,7 @@ public final class FabricPlatformService implements PlatformService {
     //?}
 
     @Override
-    public void registerClientHooks(Consumer<Minecraft> onTick, SoundEngine engine, WalkingDebugHud debugHud,
-            KeyMapping optionsKey, KeyMapping toggleKey) {
+    public void registerClientHooks(Consumer<Minecraft> onTick, SoundEngine engine, KeyMapping optionsKey, KeyMapping toggleKey) {
         //~ if >=26.1 'KeyBindingHelper.registerKeyBinding' -> 'KeyMappingHelper.registerKeyMapping'
         KeyMappingHelper.registerKeyMapping(optionsKey);
         //~ if >=26.1 'KeyBindingHelper.registerKeyBinding' -> 'KeyMappingHelper.registerKeyMapping'
@@ -62,11 +54,6 @@ public final class FabricPlatformService implements PlatformService {
         //? if >1.21.1 {
         //~ if >=26.1 registerReloader -> registerReloadListener
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(SoundEngine.ID, engine);
-        //? if >=26.4-* {
-        /*Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, WalkingDebugHud.ID, debugHud);
-        *///?} else {
-        DebugScreenEntries.register(WalkingDebugHud.ID, debugHud);
-        //?}
         //?} else {
         /*ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(engine);
         *///?}

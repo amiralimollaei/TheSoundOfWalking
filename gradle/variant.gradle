@@ -93,14 +93,14 @@ def generateModMetadata = tasks.register('generateModMetadata') {
         def file = outputFile.get().asFile
         file.parentFile.mkdirs()
         def constants = runtimeMetadata.collect { key, value ->
-            "    static final String ${key} = ${JsonOutput.toJson(value)};"
+            "    public static final String ${key} = ${JsonOutput.toJson(value)};"
         }.join('\n')
         file.setText("""package io.github.amiralimollaei.mods.thesoundofwalking;
 
-final class ModMetadata {
+public final class ModMetadata {
 ${constants}
 
-    private ModMetadata() {}
+    public ModMetadata() {}
 }
 """, 'UTF-8')
     }
@@ -122,6 +122,8 @@ processResources {
     filesMatching('the_sound_of_walking.mixin.json') {
         filter { String line ->
             switch (line.trim()) {
+                case '"MDebugScreenEntries",': return legacyDebugOverlay ? null : line
+                case '"MDebugHudGui",': return legacyDebugOverlay ? line : null
                 case '"MDebugScreenOverlay",': return legacyDebugOverlay ? line : null
                 case '"MSoundPreparationSubtitles",': return preparationSubtitles ? line : null
                 default: return line

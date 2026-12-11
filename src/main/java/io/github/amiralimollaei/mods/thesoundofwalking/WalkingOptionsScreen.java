@@ -12,9 +12,11 @@ import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.FloatSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 
+import io.github.amiralimollaei.mods.thesoundofwalking.config.DebugHudVisibility;
 import io.github.amiralimollaei.mods.thesoundofwalking.config.EntitySelector;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.BlockReport;
+import io.github.amiralimollaei.mods.thesoundofwalking.util.Hud;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -121,6 +123,13 @@ public class WalkingOptionsScreen {
                                 .build())
                         .group(OptionGroup.createBuilder()
                                 .name(Component.translatable("menu.the_sound_of_walking.group.debugging"))
+                                .option(Option.<DebugHudVisibility>createBuilder()
+                                        .name(Component.translatable("menu.the_sound_of_walking.debug_hud"))
+                                        .binding(Hud.DEFAULT_DEBUG_HUD_VISIBILITY, Hud::debugHudVisibility, Hud::setDebugHudVisibility)
+                                        .controller(opt -> EnumControllerBuilder.create(opt)
+                                                .enumClass(DebugHudVisibility.class)
+                                                .formatValue(DebugHudVisibility::label))
+                                        .build())
                                 .option(ButtonOption.createBuilder()
                                         .name(Component.translatable("menu.the_sound_of_walking.report.concise"))
                                         .description(OptionDescription.of(Component.translatable("menu.the_sound_of_walking.report.concise.tooltip")))

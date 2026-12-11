@@ -1,3 +1,5 @@
+import org.gradle.internal.DefaultTaskExecutionRequest
+
 version = property('mod_version')
 
 stonecutter.active '26.2-fabric'
@@ -15,7 +17,7 @@ stonecutter.parameters {
         replace('net.minecraft.world.entity.animal.horse.AbstractHorse', 'net.minecraft.world.entity.animal.equine.AbstractHorse')
     }
 
-    replacements.regex(current.parsed.matches('>=26.4-*')) {
+    replacements.regex(current.parsed.matches('>=26.4')) {
         include('**/*.java')
         replace 'net\\.minecraft\\.world\\.level\\.block\\.SoundType', 'net.minecraft.world.level.block.sounds.BlockSoundSet',
                 'net\\.minecraft\\.world\\.level\\.block\\.sounds\\.BlockSoundSet', 'net.minecraft.world.level.block.SoundType'
@@ -31,7 +33,7 @@ if (Boolean.getBoolean('idea.sync.active')) {
                     request.args == ["${request.projectPath}:stonecutterGenerate".toString(),
                                      "${request.projectPath}:stonecutterGenerateTest".toString()] &&
                     findProject(request.projectPath)?.projectDir == request.rootDir) {
-                return new org.gradle.internal.DefaultTaskExecutionRequest(request.args, request.projectPath, rootDir)
+                return new DefaultTaskExecutionRequest(request.args, request.projectPath, rootDir)
             }
             request
         })

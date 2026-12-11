@@ -3,7 +3,6 @@ package io.github.amiralimollaei.mods.thesoundofwalking.platform;
 import java.nio.file.Path;
 import java.util.function.Consumer;
 
-import io.github.amiralimollaei.mods.thesoundofwalking.WalkingDebugHud;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -24,6 +23,5 @@ public interface PlatformService {
     KeyMapping.Category createKeyMappingCategory(Identifier id);
     //?}
 
-    void registerClientHooks(Consumer<Minecraft> onTick, SoundEngine engine, WalkingDebugHud debugHud,
-            KeyMapping optionsKey, KeyMapping toggleKey);
+    void registerClientHooks(Consumer<Minecraft> onTick, SoundEngine engine, KeyMapping optionsKey, KeyMapping toggleKey);
 }

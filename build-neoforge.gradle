@@ -5,8 +5,14 @@ plugins {
 
 apply from: rootProject.file('gradle/variant.gradle')
 
+def debugEntryAccess = rootProject.file('gradle/accesstransformer.cfg')
+def needsDebugEntryAccess = sc.current.parsed.matches('>1.21.1') && sc.current.parsed.matches('<26.4-*')
+
 neoForge {
     version = property('neoforge_version')
+    if (needsDebugEntryAccess) {
+        accessTransformers.from(debugEntryAccess)
+    }
     runs {
         client {
             client()
@@ -16,6 +22,12 @@ neoForge {
     }
     mods {
         register(property('mod_id').toString()) { sourceSet sourceSets.main }
+    }
+}
+
+if (needsDebugEntryAccess) {
+    tasks.named('processResources') {
+        from(debugEntryAccess) { into 'META-INF' }
     }
 }
 

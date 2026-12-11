@@ -8,6 +8,9 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
+//? if 1.21.1 {
+/*import io.github.amiralimollaei.mods.thesoundofwalking.config.DebugHudVisibility;
+*///?}
 import io.github.amiralimollaei.mods.thesoundofwalking.config.EntitySelector;
 import io.github.amiralimollaei.mods.thesoundofwalking.config.JsonFile;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.generator.Locomotion;
@@ -41,6 +44,18 @@ public class WalkingConfig extends JsonFile {
     private boolean footwear = true;
     private boolean visualiser = false;
     private boolean exclusive = false;
+
+    //? if 1.21.1 {
+    /*private DebugHudVisibility debugHudVisibility = DebugHudVisibility.IN_OVERLAY;
+
+    public DebugHudVisibility getDebugHudVisibility() {
+        return debugHudVisibility;
+    }
+
+    public void setDebugHudVisibility(DebugHudVisibility visibility) {
+        this.debugHudVisibility = visibility;
+    }
+    *///?}
 
     private Locomotion stance = Locomotion.NONE;
 
