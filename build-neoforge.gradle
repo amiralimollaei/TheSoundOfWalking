@@ -6,7 +6,7 @@ plugins {
 apply from: rootProject.file('gradle/variant.gradle')
 
 def debugEntryAccess = rootProject.file('gradle/accesstransformer.cfg')
-def needsDebugEntryAccess = sc.current.parsed.matches('>1.21.1') && sc.current.parsed.matches('<26.4-*')
+def needsDebugEntryAccess = sc.current.parsed.matches('>1.21.1') && sc.current.parsed.matches('<26.4')
 
 neoForge {
     version = property('neoforge_version')

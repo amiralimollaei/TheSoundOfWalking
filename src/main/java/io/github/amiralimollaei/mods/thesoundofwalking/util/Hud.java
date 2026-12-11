@@ -17,7 +17,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.client.gui.components.debug.DebugScreenEntryStatus;
 import net.minecraft.resources.Identifier;
-//? if >=26.4-* {
+//? if >=26.4 {
 /*import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.core.Registry;
@@ -34,7 +34,7 @@ public final class Hud {
     *///?} else {
     public static final DebugHudVisibility DEFAULT_DEBUG_HUD_VISIBILITY = DebugHudVisibility.OFF;
     private static final Identifier WALKING_DEBUG_ID = Identifier.fromNamespaceAndPath(ModMetadata.ID, WalkingDebugScreenEntry.KEY);
-    //? if >=26.4-* {
+    //? if >=26.4 {
     /*private static final ResourceKey<DebugScreenEntry> WALKING_DEBUG_KEY = ResourceKey.create(ClientRegistries.DEBUG_SCREEN_ENTRY, WALKING_DEBUG_ID);
     *///?}
     //?}
@@ -45,7 +45,7 @@ public final class Hud {
         //? if 1.21.1 {
         /*return TheSoundOfWalking.getInstance().getConfig().getDebugHudVisibility();
         *///?} else {
-        //~ if >=26.4-* WALKING_DEBUG_ID -> WALKING_DEBUG_KEY
+        //~ if >=26.4 WALKING_DEBUG_ID -> WALKING_DEBUG_KEY
         return switch (Minecraft.getInstance().debugEntries.getStatus(WALKING_DEBUG_ID)) {
             case NEVER -> DebugHudVisibility.OFF;
             case IN_OVERLAY -> DebugHudVisibility.IN_OVERLAY;
@@ -64,7 +64,7 @@ public final class Hud {
             case IN_OVERLAY -> DebugScreenEntryStatus.IN_OVERLAY;
             case ALWAYS -> DebugScreenEntryStatus.ALWAYS_ON;
         };
-        //~ if >=26.4-* WALKING_DEBUG_ID -> WALKING_DEBUG_KEY
+        //~ if >=26.4 WALKING_DEBUG_ID -> WALKING_DEBUG_KEY
         var key = WALKING_DEBUG_ID;
         if (entries.getStatus(key) != status) {
             entries.setStatus(key, status);
@@ -79,7 +79,7 @@ public final class Hud {
         var id = Identifier.fromNamespaceAndPath(ModMetadata.ID, entry.getKey());
         DebugScreenEntry nativeEntry = (displayer, level, clientChunk, serverChunk) ->
                 entry.collect(new DebugFactCollector(displayer));
-        //? if >=26.4-* {
+        //? if >=26.4 {
         /*Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, id, nativeEntry);
         *///?} else {
         DebugScreenEntries.register(id, nativeEntry);

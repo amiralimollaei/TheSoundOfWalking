@@ -75,7 +75,7 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
         if (filtered == null) {
             return registration;
         }
-        //? if >=26.4-* {
+        //? if >=26.4 {
         /*return new SoundEventRegistration(filtered, registration.isReplace(), null) {
             @Override
             public net.minecraft.network.chat.Component getSubtitle() {
@@ -96,7 +96,7 @@ public final class LegacySoundPack implements SoundPack, SoundPack.SoundEvents {
         return null;
     }
 
-    //? if >=26.4-* {
+    //? if >=26.4 {
     /*public interface SubtitleFallback {
         void walking$setSubtitleFallback(Identifier event, @Nullable net.minecraft.network.chat.Component subtitle);
     }*/

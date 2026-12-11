@@ -2,7 +2,7 @@ package io.github.amiralimollaei.mods.thesoundofwalking.hud.impl;
 
 //? if 1.21.1 {
 /*import java.util.List;
-*///?} else if >=26.4-* {
+*///?} else if >=26.4 {
 /*import java.util.Map;
 import java.util.WeakHashMap;
 *///?} else {
@@ -15,7 +15,7 @@ import io.github.amiralimollaei.mods.thesoundofwalking.hud.IDebugFactCollector;
 //? if >1.21.1 {
 import net.minecraft.client.gui.components.debug.DebugScreenDisplayer;
 //?}
-//? if >=26.4-* {
+//? if >=26.4 {
 /*import net.minecraft.client.gui.components.debug.DebugGroup;
 *///?} else {
 import net.minecraft.ChatFormatting;
@@ -34,7 +34,7 @@ public final class DebugFactCollector implements IDebugFactCollector {
         this.systemLines = systemLines;
     }
     *///?} else {
-    //? if >=26.4-* {
+    //? if >=26.4 {
     /*// The overlay remembers each group's column by identity between frames.
     private static final Map<FactGroup, DebugGroup> NATIVE_GROUPS = new WeakHashMap<>();
     *///?} else {
@@ -49,7 +49,7 @@ public final class DebugFactCollector implements IDebugFactCollector {
 
     @Override
     public void addFactToGroup(FactGroup group, String name, String fact) {
-        //? if >=26.4-* {
+        //? if >=26.4 {
         /*var nativeGroup = NATIVE_GROUPS.computeIfAbsent(group, key -> DebugGroup.Builder.titled(key.title()).build());
         displayer.addFactToGroup(nativeGroup, name, value -> value.value(fact));
         *///?} else {

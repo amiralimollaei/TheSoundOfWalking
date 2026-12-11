@@ -7,7 +7,7 @@ import net.minecraft.server.packs.resources.Resource;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-//? if >=26.4-* {
+//? if >=26.4 {
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -23,7 +23,7 @@ public interface MSoundPreparations {
     Map<Identifier, Resource> walking$getSoundCache();
 }
 
-//? if >=26.4-* {
+//? if >=26.4 {
 /*@Mixin(targets = "net.minecraft.client.sounds.SoundManager$Preparations")
 abstract class MSoundPreparationSubtitles {
     @WrapOperation(

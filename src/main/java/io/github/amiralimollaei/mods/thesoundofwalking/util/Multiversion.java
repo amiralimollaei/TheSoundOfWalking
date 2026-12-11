@@ -97,7 +97,7 @@ public final class Multiversion {
         if (equipment == null || (requiredSlot != null && equipment.slot() != requiredSlot)) {
             return null;
         }
-        //? if >=26.4-* {
+        //? if >=26.4 {
         /*var sound = equipment.equipSound().orElse(null);*/
         //?} else {
         //~ if >1.21.1 getEquipSound -> equipSound

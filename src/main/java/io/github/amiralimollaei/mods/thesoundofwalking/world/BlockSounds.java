@@ -10,7 +10,7 @@ public final class BlockSounds {
     private BlockSounds() {}
 
     public static SoundType get(BlockState state, @Nullable LevelReader level) {
-        //? if >=26.4-* {
+        //? if >=26.4 {
         /*return level == null ? BlockSoundSet.EMPTY : state.getSounds(level);*/
         //?} else {
         return state.getSoundType();
@@ -19,7 +19,7 @@ public final class BlockSounds {
 
     @Nullable
     public static SoundEvent stepSound(SoundType sounds) {
-        //? if >=26.4-* {
+        //? if >=26.4 {
         /*var step = sounds.stepSound().orElse(null);
         return step == null ? null : step.value();*/
         //?} else {
@@ -28,12 +28,12 @@ public final class BlockSounds {
     }
 
     public static float volume(SoundType sounds) {
-        //~ if >=26.4-* 'getVolume()' -> 'volume()'
+        //~ if >=26.4 'getVolume()' -> 'volume()'
         return sounds.getVolume();
     }
 
     public static float pitch(SoundType sounds) {
-        //~ if >=26.4-* 'getPitch()' -> 'pitch()'
+        //~ if >=26.4 'getPitch()' -> 'pitch()'
         return sounds.getPitch();
     }
 }

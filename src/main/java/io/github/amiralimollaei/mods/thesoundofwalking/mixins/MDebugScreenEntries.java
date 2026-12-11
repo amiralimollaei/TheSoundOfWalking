@@ -8,14 +8,14 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-//? if >=26.4-* {
+//? if >=26.4 {
 /*import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.core.WritableRegistry;
 *///?}
 
 @Mixin(DebugScreenEntries.class)
 abstract class MDebugScreenEntries {
-    //? if >=26.4-* {
+    //? if >=26.4 {
     /*@Inject(method = "bootstrap", at = @At("HEAD"))
     private static void registerWalkingEntry(WritableRegistry<DebugScreenEntry> registry, CallbackInfo info) {
         Hud.registerDebugScreenEntry(new WalkingDebugScreenEntry());
