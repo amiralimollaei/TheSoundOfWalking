@@ -58,7 +58,6 @@
 	"menu.the_sound_of_walking.group.footsteps": "Footsteps",
 	"menu.the_sound_of_walking.group.debugging": "Debugging",
 	"menu.the_sound_of_walking.debug_hud": "Debug HUD",
-	"menu.the_sound_of_walking.debug_hud.off": "Off",
 	"menu.the_sound_of_walking.debug_hud.in_overlay": "In Overlay",
 	"menu.the_sound_of_walking.debug_hud.always": "Always",
 	"menu.the_sound_of_walking.group.sound_packs": "Sound Packs",
