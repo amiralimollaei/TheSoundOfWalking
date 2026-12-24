@@ -45,7 +45,10 @@ repositories {
                 url = 'https://api.modrinth.com/maven'
             }
         }
-        filter { includeModule('maven.modrinth', 'yacl') }
+        filter {
+            includeModule('maven.modrinth', 'yacl')
+            includeModule('maven.modrinth', 'sable')
+        }
     }
 }
 
@@ -116,14 +119,23 @@ processResources {
     filesMatching(neoForge ? 'META-INF/neoforge.mods.toml' : 'fabric.mod.json') {
         expand(metadata) { escapeBackslash = true }
     }
-    def legacyDebugOverlay = sc.current.parsed.matches('<1.21.11')
-    inputs.property('legacyDebugOverlay', legacyDebugOverlay)
+    inputs.property('legacyDebugOverlay', sc.current.parsed.matches('<1.21.11'))
     filesMatching('the_sound_of_walking.mixin.json') {
         filter { String line ->
             switch (line.trim()) {
-                case '"MDebugScreenEntries",': return legacyDebugOverlay ? null : line
-                case '"MDebugHudGui",': return legacyDebugOverlay ? line : null
-                case '"MDebugScreenOverlay",': return legacyDebugOverlay ? line : null
+                case '"MDebugScreenEntries",': return sc.current.parsed.matches('<1.21.11') ? null : line
+                case '"MDebugHudGui",': return sc.current.parsed.matches('<1.21.11') ? line : null
+                case '"MDebugScreenOverlay",': return sc.current.parsed.matches('<1.21.11') ? line : null
+                default: return line
+            }
+        }
+    }
+    inputs.property('legacyCompatMixins', sc.current.parsed.matches('<=1.21.1'))
+    filesMatching('the_sound_of_walking.compat.mixin.json') {
+        filter { String line ->
+            switch (line.trim()) {
+                case '"MCreateEntity",': return sc.current.parsed.matches('<=1.21.1') ? line : null
+                case '"MSable"': return sc.current.parsed.matches('<=1.21.1') ? line : null
                 default: return line
             }
         }

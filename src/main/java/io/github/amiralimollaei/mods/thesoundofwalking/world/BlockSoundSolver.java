@@ -1,5 +1,6 @@
 package io.github.amiralimollaei.mods.thesoundofwalking.world;
 
+import io.github.amiralimollaei.mods.thesoundofwalking.api.SubLevelExtension;
 import io.github.amiralimollaei.mods.thesoundofwalking.sound.SoundEngine;
 import io.github.amiralimollaei.mods.thesoundofwalking.util.PlayerUtil;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
@@ -25,10 +26,14 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class BlockSoundSolver implements Solver {
     private static final double TRAP_DOOR_OFFSET = 0.1;
 
     private final SoundEngine engine;
+    private static final List<SubLevelExtension> SubLevelExtensions = new ArrayList<>();
 
     private long lastUpdateTime;
     private final Long2ObjectOpenHashMap<Association> associationCache = new Long2ObjectOpenHashMap<>();
@@ -37,7 +42,17 @@ public class BlockSoundSolver implements Solver {
         this.engine = engine;
     }
 
+    public static void registerSubLevelExtension(SubLevelExtension extension) {
+        SubLevelExtensions.add(extension);
+    }
+
     private BlockState getBlockStateAt(Entity entity, BlockPos pos) {
+        for (SubLevelExtension extension : SubLevelExtensions) {
+            var result = extension.getBlockStateAt(entity, pos);
+            if (result.isPresent()) {
+                return result.get();
+            }
+        }
         Level world = entity.level();
         BlockState state = world.getBlockState(pos);
         return state.getAppearance(world, pos, Direction.UP, state, pos);
@@ -60,6 +75,12 @@ public class BlockSoundSolver implements Solver {
     }
 
     private boolean checkCollision(Level world, BlockState state, BlockPos pos, AABB collider) {
+        for (SubLevelExtension extension : SubLevelExtensions) {
+            var result = extension.checkCollision(world, state, pos, collider);
+            if (result.isPresent()) {
+                return result.get();
+            }
+        }
         VoxelShape shape = state.getCollisionShape(world, pos);
         if (shape.isEmpty()) {
             shape = state.getCollisionShape(world, pos);

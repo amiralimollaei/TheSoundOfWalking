@@ -1,0 +1,10 @@
+{
+  "required": false,
+  "minVersion": "0.7",
+  "package": "io.github.amiralimollaei.mods.thesoundofwalking.mixins.compat",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "MCreateEntity",
+    "MSable"
+  ]
+}

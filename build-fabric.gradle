@@ -62,6 +62,42 @@ repositories {
             filter { includeGroup('org.quiltmc.parsers') }
         }
     }
+    if (sc.current.version == '1.21.1') {
+        exclusiveContent { // Sable
+            forRepository {
+                maven {
+                    url = "https://maven.ryanhcode.dev/releases"
+                    name = "RyanHCode Maven"
+                }
+            }
+            filter {
+                includeGroup("dev.ryanhcode.sable")
+                includeGroup("dev.ryanhcode.sable-companion")
+            }
+        }
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Veil'
+                    url = 'https://maven.blamejared.com'
+                }
+            }
+            filter {
+                includeGroup('foundry.veil')
+                includeGroup('gg.moonflower')
+                includeGroup('io.github.ocelot')
+            }
+        }
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Fuzs Mod Resources'
+                    url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'
+                }
+            }
+            filter { includeGroup('fuzs.forgeconfigapiport') }
+        }
+    }
 }
 
 dependencies {
@@ -75,6 +111,13 @@ dependencies {
         def yacl = useYaclMaven ? 'dev.isxander:yet-another-config-lib' : 'maven.modrinth:yacl'
         modImplementation "${yacl}:${property('yacl_version')}"
         modImplementation("com.terraformersmc:modmenu:${property('modmenu_version')}") { transitive = false }
+        if (sc.current.version == '1.21.1') {
+            def sableArtifact = "dev.ryanhcode.sable:sable-fabric-${findProperty('minecraft_build_version') ?: minecraftVersion}:${project.sable_version}"
+            modCompileOnly(sableArtifact)
+            if (findProperty('withSable')?.toBoolean() == true) {
+                modRuntimeOnly(sableArtifact)
+            }
+        }
     } else {
         api "net.fabricmc:fabric-loader:${property('loader_version')}"
         implementation "net.fabricmc.fabric-api:fabric-api:${property('fabric_version')}"

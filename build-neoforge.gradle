@@ -8,6 +8,67 @@ apply from: rootProject.file('gradle/variant.gradle')
 def debugEntryAccess = rootProject.file('gradle/accesstransformer.cfg')
 def needsDebugEntryAccess = sc.current.parsed.matches('>1.21.1') && sc.current.parsed.matches('<26.4')
 
+repositories {
+    if (sc.current.version == '1.21.1') {
+        exclusiveContent { // Sable
+            forRepository {
+                maven {
+                    url = "https://maven.ryanhcode.dev/releases"
+                    name = "RyanHCode Maven"
+                }
+            }
+            filter {
+                includeGroup("dev.ryanhcode.sable")
+                includeGroup("dev.ryanhcode.sable-companion")
+            }
+        }
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Veil'
+                    url = 'https://maven.blamejared.com'
+                }
+            }
+            filter {
+                includeGroup('foundry.veil')
+                includeGroup('gg.moonflower')
+                includeGroup('io.github.ocelot')
+            }
+        }
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Fuzs Mod Resources'
+                    url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'
+                }
+            }
+            filter { includeGroup('fuzs.forgeconfigapiport') }
+        }
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Create Maven'
+                    url = 'https://maven.createmod.net'
+                }
+            }
+            filter {
+                includeGroup('com.simibubi.create')
+                includeGroup('net.createmod.ponder')
+                includeGroup('dev.engine-room.flywheel')
+            }
+        }
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Registrate Maven'
+                    url = 'https://maven.ithundxr.dev/snapshots'
+                }
+            }
+            filter { includeGroup('com.tterrag.registrate') }
+        }
+    }
+}
+
 neoForge {
     version = property('neoforge_version')
     if (needsDebugEntryAccess) {
@@ -33,4 +94,10 @@ if (needsDebugEntryAccess) {
 
 dependencies {
     implementation "maven.modrinth:yacl:${property('yacl_version')}"
+    if (sc.current.version == '1.21.1') {
+        compileOnly("dev.ryanhcode.sable:sable-common-${findProperty('minecraft_build_version') ?: sc.current.version}:${project.sable_version}")
+        if (findProperty('withSable')?.toBoolean() == true) {
+            runtimeOnly("dev.ryanhcode.sable:sable-neoforge-${sc.current.version}:${project.sable_version}")
+        }
+    }
 }

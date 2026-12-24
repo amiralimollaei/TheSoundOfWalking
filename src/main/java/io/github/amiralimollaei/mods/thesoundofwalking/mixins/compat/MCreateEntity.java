@@ -1,6 +1,7 @@
 package io.github.amiralimollaei.mods.thesoundofwalking.mixins.compat;
 
-import java.util.Set;
+//? if 1.21.1 {
+/*import java.util.Set;
 import java.util.function.Consumer;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -58,3 +59,4 @@ abstract class MCreateEntity {
         }
     }
 }
+*///?}

@@ -1,22 +1,21 @@
 {
-    "required": true,
-    "minVersion": "0.7",
-    "package": "io.github.amiralimollaei.mods.thesoundofwalking.mixins",
-    "compatibilityLevel": "JAVA_17",
-    "client": [
-      "compat.MCreateEntity",
-      "MAbstractBlock",
-      "MStairsBlock",
-      "MBlockSettings",
-      "IEntity",
-      "ILivingEntity",
-      "MClientPlayNetworkHandler",
-      "MDebugHudGui",
-      "MDebugScreenEntries",
-      "MDebugScreenOverlay",
-      "MLivingEntity",
-      "MSoundManager",
-      "MSoundPreparations",
-      "MSoundSystem"
-    ]
+  "required": true,
+  "minVersion": "0.7",
+  "package": "io.github.amiralimollaei.mods.thesoundofwalking.mixins",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "IEntity",
+    "ILivingEntity",
+    "MAbstractBlock",
+    "MBlockSettings",
+    "MClientPlayNetworkHandler",
+    "MDebugHudGui",
+    "MDebugScreenEntries",
+    "MDebugScreenOverlay",
+    "MLivingEntity",
+    "MSoundManager",
+    "MSoundPreparations",
+    "MSoundSystem",
+    "MStairsBlock"
+  ]
 }

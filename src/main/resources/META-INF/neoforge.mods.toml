@@ -20,6 +20,9 @@ javaVersion = "[${javaVersion},)"
 [[mixins]]
 config = "the_sound_of_walking.mixin.json"
 
+[[mixins]]
+config = "the_sound_of_walking.compat.mixin.json"
+
 [[dependencies.${modId}]]
 modId = "minecraft"
 type = "required"
@@ -36,4 +39,10 @@ side = "CLIENT"
 modId = "yet_another_config_lib_v3"
 type = "required"
 versionRange = "[${yaclVersion},)"
+side = "CLIENT"
+
+[[dependencies.${modId}]]
+modId = "sable"
+type = "optional"
+versionRange = "[2.0.7,)"
 side = "CLIENT"

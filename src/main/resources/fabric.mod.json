@@ -23,7 +23,8 @@
     ]
   },
   "mixins": [
-    "the_sound_of_walking.mixin.json"
+    "the_sound_of_walking.mixin.json",
+    "the_sound_of_walking.compat.mixin.json"
   ],
   "depends": {
     "minecraft": "${minecraftVersion}",
@@ -33,7 +34,8 @@
     "yet_another_config_lib_v3": "${yaclVersion}"
   },
   "suggests": {
-    "modmenu": "${modmenuVersion}"
+    "modmenu": "${modmenuVersion}",
+    "sable": ">=2.0.7"
   },
   "custom": {
     "modmenu": {
